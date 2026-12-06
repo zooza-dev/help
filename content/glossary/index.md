@@ -8,7 +8,7 @@ tags: ["glossary", "terminology", "definitions"]
 status: "published"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-20"
+last_converted: "2026-12-04"
 related_articles: ["getting-started-with-zooza", "settings-hub", "programme-settings"]
 ---
 
@@ -48,7 +48,14 @@ The choice is personal — saved to your account, carried between your devices, 
 ## B
 
 ### Billable session
-A session that counts towards the total used for price calculation in Programme or Class settings. Marking a session as non-billable (for example, public holidays) excludes it from the price formula. This is a pricing setting only, not an attendance feature.
+A session that counts towards the class price. Every session is billable unless somebody marks it non-billable, and sessions are created billable. Marking one non-billable — a bonus session, or a make-up added for someone from another class — takes it out of the price. A coin or € symbol marks the sessions that are charged for. This is a pricing setting only, not an attendance feature.
+
+> Before 1 December 2026, typing a number into a class's *Billable sessions* field switched the class into a mode where only flagged sessions were priced. That number no longer affects the price and is now called the **planned number of sessions**.
+
+### Billing period
+The term, semester or season a Class belongs to. It groups Classes for pricing and reporting, and a new one is created before Classes are rolled over into it.
+
+> Also referred to as: *Term*, *Semester*, *Season*
 
 ### Booking
 **Admin view:** A client's formal commitment to attend a Class. Creates a payment obligation.
@@ -175,6 +182,9 @@ An allowance granted to a specific booking that lets the client attend extra ses
 A card payment gateway, available to companies in the EU and EEA. Unlike the other gateways, you can connect **several merchant accounts** and route each billing profile to one of them, so each legal entity settles into its own account. Set up under **Team & Settings → Integrations → Global Payments**.
 
 > Do not confuse it with an [Invoice Profile](#invoice-profile). The invoice profile decides who *issues* the invoice; the Global Payments connection decides which merchant account *receives* the money. See [Accept card payments with Global Payments](../guides/global-payments.md).
+
+### Guest access to the booking
+A second email address on a Booking that gives that person the same access to it as the client, in their own client profile. It has its own switch for session reminders. Not to be confused with **Additional email for reminders before sessions**, which sends notifications but grants no access.
 
 ### Guest booking
 A booking for **one session** of a programme rather than the whole thing. Switch on `Allow bookings for one session` on the programme and clients can buy a single visit; the price is the programme price divided by the number of sessions, and the booking gets the status **Guest**.
@@ -358,8 +368,13 @@ An automatic email chasing an unpaid scheduled payment. Zooza has **two separate
 
 > A reminder does not stop when the class starts. The reminders follow the booking's **status**, so somebody left in *Awaiting payment* keeps being chased after the first session has been taught. "Before the start of the programme" describes where the countdown begins, not a deadline.
 
+### Planned number of sessions
+An optional number on a Class or Programme saying how many sessions the Class is meant to deliver — a package of 12 lessons, for example. Zooza compares it with the sessions the Class actually has and flags the ones with more or fewer. It does not change the price.
+
+> Also referred to as: *billable sessions*, the name it carried before 1 December 2026, when it also worked as a hidden pricing switch.
+
 ### Price per session
-The price of **one** session, set on the programme and overridable on the class. It is not what the client owes: that is price per session × billable sessions, reduced pro rata if they joined after the start and aliquot calculation is on. The two numbers differ by the session count, so they are usually ten to twenty times apart.
+The price of **one** session, set on the programme and overridable on the class. It is not what the client owes: that is price per session × the number of sessions charged for, reduced pro rata if they joined after the start and aliquot calculation is on. The two numbers differ by the session count, so they are usually ten to twenty times apart.
 
 > Also referred to as: *unit price*
 
@@ -375,6 +390,9 @@ A unique identifier included with bank transfer payments, used to automatically 
 > Formerly called: *Variable symbol*
 
 ---
+
+### REST API key
+A client ID and client secret the account owner creates in Developers → API keys, so their own software can read and change Zooza data through the API. The secret is shown once. It is not the [Widget key](#widget-key) — embedding Zooza on a website needs no API key at all.
 
 ### Refund
 Money genuinely returned to a client, recorded as its own transaction. Use it only when funds actually leave your account — correcting a wrong record is a different action, and using Refund for it creates a phantom transaction in your reports.

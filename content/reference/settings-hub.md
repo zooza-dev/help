@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-13"
+last_converted: "2026-12-04"
 related_articles: ["custom-holidays", "shared-sessions", "contact-form-setup", "custom-contact-fields", "setting-gtc-gdpr-consents", "labels", "notifications-center"]
 ---
 
@@ -119,6 +119,7 @@ Company-wide make-up rules, separate from the per-programme **Make-ups** tile.
 | `Default expiration of credits (in days)` | The fallback validity for a make-up credit. |
 | `Additional slots in classes` | Extra places in every class, reserved for make-up bookings. Can be overridden per class. |
 | `Make-ups only for fully paid bookings` | Clients who still owe money on a booking cannot book a make-up, move one, or request a custom one from their profile — they are told to pay first rather than shown an empty list. Credits are still granted and can be spent once the booking is paid. A booking inside its payment grace period counts as paid, and admins can always book a make-up in the app. Added November 2026. |
+| `Make-ups only for clients with an active booking` | Clients with no active booking cannot book a make-up, move one, or request a custom one from their profile. A booking counts as active when its status is Enrolled or pre-registered and its class ends today or later; bookings in your other companies do not count. Credits are not removed and become usable again once the client has an active booking, and admins can always book a make-up in the app. Added December 2026. |
 
 **Make-up sessions from partner companies** is on the same page, with its own
 *My requests* and *Requests received* lists.

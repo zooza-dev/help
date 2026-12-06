@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-13"
+last_converted: "2026-12-04"
 related_articles: ["matko-replacement-diagnostic","cancellation-log","replacement-hours-complete","capacity-and-extra-capacity"]
 ---
 
@@ -398,6 +398,81 @@ The **most common reason** is that the **cancellation sign-up deadline has passe
 
 **Admin workaround when a deadline-expired credit should still be used:** Manually change the client's attendance state on the missed session to "Did not attend", then change it back to "Cancelled". This regenerates a fresh make-up credit with a new creation date.
 
+> Worth knowing: because this creates a genuinely new credit, the Make-up sessions report counts it as newly **Issued** in the period you do it, on top of the original one it replaces. If your issued figures look higher than the make-ups you actually granted, this is one reason why.
+
+## Can I limit make-ups to clients who are currently enrolled?
+
+Yes, with a second company-wide switch next to the paid-only one: **Settings → Other →
+Make-up sessions → General settings**, `Make-ups only for clients with an active booking`.
+
+Credits outlive the class that earned them, so without this switch a family can finish a class
+holding four unused credits, never come back, and still book make-ups for as long as those
+credits are valid. Companies that treat make-ups as a members-only benefit turn this on.
+
+With it on, a client with no active booking cannot book or move a make-up, or request a custom
+one, **in their profile**. A booking counts as active when its status is *Enrolled* or
+*pre-registered* and its class ends today or later. Bookings in your other companies do not
+count.
+
+**The credits are not taken away.** They keep their expiry date and become usable again the
+moment the client has an active booking. And as with the paid-only rule, an admin can always
+book a make-up for someone in the app.
+
+### Letting one family through without turning the switch off
+
+Open the booking and switch on **Exempt this booking from the make-up rules**.
+
+![The Exempt this booking from the make-up rules switch on a booking, below the extra make-up session limit](../../assets/images/booking-exempt-from-make-up-rules.png)
+
+That exemption lifts **both** rules — paid-only and active-booking — for the credits earned on
+that booking, including credits transferred out of it. Credits from the client's *other*
+bookings still follow the rules. Use it for the long-standing family that happens to be between
+terms.
+
+## What do the credit states Expired and Forfeited mean?
+
+Until late November every unused credit ended up labelled *Cancelled*, whether somebody
+cancelled it or it simply lapsed. There are now separate states, so you can tell what actually
+happened:
+
+| State | What it means |
+|---|---|
+| **Used** | The client booked a make-up session with it. |
+| **Cancelled** | An admin or the client cancelled it. |
+| **Expired** | Its expiry date passed before it was used. |
+| **Forfeited** | It was lost unused when its class ended — either because your make-up settings do not carry credits over, or because it was above the transfer limit. |
+| **Open** | Not used yet and still valid, so it can still be spent. |
+
+Historical credits were corrected when this shipped, so old lapsed credits show as *Expired* or
+*Forfeited* rather than *Cancelled*.
+
+## How many make-ups did we give out, and what did they cost us?
+
+**Reports & Insights → Sessions → Make-up sessions** now opens on a dashboard instead of a list
+of every single credit. It counts credits and adds up their value, so you can see what make-ups
+cost as well as how many there were. Filter by billing period, programme, class or venue, and
+set the period and its granularity.
+
+The six figures are *Issued*, *Used*, *Cancelled*, *Expired*, *Forfeited* and *Open* — the
+states in the table above.
+
+![The make-up sessions dashboard with the six credit totals, a monthly chart and the View toggle set to Issued](../../assets/images/reports-make-up-sessions.png)
+
+There is a **View** toggle with two ways of reading the same data, and the difference matters:
+
+- **Issued** follows the credits handed out in each period and shows what became of them. Used,
+  cancelled, expired, forfeited and open add up to issued. Recent periods keep moving as open
+  credits resolve.
+- **Activity** counts what happened in each period, whenever the credit was issued. Closed
+  periods stay fixed, the figures do not add up, and *Open* is a snapshot of what was still open
+  at the end of the period.
+
+Two things to know before you reconcile it against anything:
+
+The dashboard counts **every** credit your company issued, including credits from bookings that
+have since been cancelled. The **List** tab does not, so the two will not match. Results are
+also kept per currency and never added across currencies.
+
 ## Does the client receive a confirmation email when they sign up for a make-up session?
 
 This depends on your **approval mode**:
@@ -510,7 +585,7 @@ What you see where:
 | Make-up class — session the student attended | Student appears in the **attendance list** as a make-up student |
 | Student's registration detail → Credits | The credit shows as **Used** with a link to the make-up session |
 
-If you want to see all make-up sessions across your account, go to **Calendar → Make-up sessions report**.
+If you want to see all make-up sessions across your account, go to **Reports & Insights → Sessions → Make-up sessions** and use its **List** tab.
 
 ## Can a client on a trial book a make-up session in the same class?
 

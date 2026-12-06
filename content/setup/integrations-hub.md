@@ -11,8 +11,8 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-06"
-related_articles: ["claude-plugin", "slack-integration", "whatsapp-integration"]
+last_converted: "2026-12-04"
+related_articles: ["claude-plugin", "slack-integration", "whatsapp-integration", "api-keys"]
 ---
 
 # Integrations
@@ -121,6 +121,10 @@ Go to **Team & Settings → Integrations** to see all available integrations and
 ---
 
 ## REST API & Custom Integrations
+
+Building your own software against your Zooza data starts with an API key, which you create in
+**Developers → API keys**. See [Create and manage API keys](./api-keys.md) for what the access
+and rate limit choices mean and how to hand a key over safely.
 
 | Resource | Description |
 |---|---|

@@ -185,7 +185,31 @@
       "name": "A client has a valid make-up credit but no sessions are showing up as options — why?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The most common reason is that the cancellation sign-up deadline has passed for every compatible session. Make-up sessions stop appearing as bookable options a set number of hours before the session starts (configured in Settings → General → Time restriction in hours for offering a regular make-up session). The credit is still valid — it just has no sessions in range right now.\n\nWhat to check:\n1. Are there sessions available more than [your time restriction] hours away? If not, the client needs to wait for a future session.\n2. Is the credit itself still active and not expired? Check the booking's Credits tab.\n3. Run MATKO (Settings → Tools → MATKO) for the exact blocking reason.\n\nAdmin workaround when a deadline-expired credit should still be used: Manually change the client's attendance state on the missed session to \"Did not attend\", then change it back to \"Cancelled\". This regenerates a fresh make-up credit with a new creation date."
+        "text": "The most common reason is that the cancellation sign-up deadline has passed for every compatible session. Make-up sessions stop appearing as bookable options a set number of hours before the session starts (configured in Settings → General → Time restriction in hours for offering a regular make-up session). The credit is still valid — it just has no sessions in range right now.\n\nWhat to check:\n1. Are there sessions available more than [your time restriction] hours away? If not, the client needs to wait for a future session.\n2. Is the credit itself still active and not expired? Check the booking's Credits tab.\n3. Run MATKO (Settings → Tools → MATKO) for the exact blocking reason.\n\nAdmin workaround when a deadline-expired credit should still be used: Manually change the client's attendance state on the missed session to \"Did not attend\", then change it back to \"Cancelled\". This regenerates a fresh make-up credit with a new creation date.\n\nWorth knowing: because this creates a genuinely new credit, the Make-up sessions report counts it as newly Issued in the period you do it, on top of the original one it replaces. If your issued figures look higher than the make-ups you actually granted, this is one reason why."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I limit make-ups to clients who are currently enrolled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a second company-wide switch next to the paid-only one: Settings → Other →\nMake-up sessions → General settings, Make-ups only for clients with an active booking.\n\nCredits outlive the class that earned them, so without this switch a family can finish a class\nholding four unused credits, never come back, and still book make-ups for as long as those\ncredits are valid. Companies that treat make-ups as a members-only benefit turn this on.\n\nWith it on, a client with no active booking cannot book or move a make-up, or request a custom\none, in their profile. A booking counts as active when its status is Enrolled or\npre-registered and its class ends today or later. Bookings in your other companies do not\ncount.\n\nThe credits are not taken away. They keep their expiry date and become usable again the\nmoment the client has an active booking. And as with the paid-only rule, an admin can always\nbook a make-up for someone in the app.\n\n### Letting one family through without turning the switch off\n\nOpen the booking and switch on Exempt this booking from the make-up rules.\n\nThat exemption lifts both rules — paid-only and active-booking — for the credits earned on\nthat booking, including credits transferred out of it. Credits from the client's other\nbookings still follow the rules. Use it for the long-standing family that happens to be between\nterms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the credit states Expired and Forfeited mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Until late November every unused credit ended up labelled Cancelled, whether somebody\ncancelled it or it simply lapsed. There are now separate states, so you can tell what actually\nhappened:\n\nHistorical credits were corrected when this shipped, so old lapsed credits show as Expired or\nForfeited rather than Cancelled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many make-ups did we give out, and what did they cost us?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reports & Insights → Sessions → Make-up sessions now opens on a dashboard instead of a list\nof every single credit. It counts credits and adds up their value, so you can see what make-ups\ncost as well as how many there were. Filter by billing period, programme, class or venue, and\nset the period and its granularity.\n\nThe six figures are Issued, Used, Cancelled, Expired, Forfeited and Open — the\nstates in the table above.\n\nThere is a View toggle with two ways of reading the same data, and the difference matters:\n\n- Issued follows the credits handed out in each period and shows what became of them. Used,\n  cancelled, expired, forfeited and open add up to issued. Recent periods keep moving as open\n  credits resolve.\n- Activity counts what happened in each period, whenever the credit was issued. Closed\n  periods stay fixed, the figures do not add up, and Open is a snapshot of what was still open\n  at the end of the period.\n\nTwo things to know before you reconcile it against anything:\n\nThe dashboard counts every credit your company issued, including credits from bookings that\nhave since been cancelled. The List tab does not, so the two will not match. Results are\nalso kept per currency and never added across currencies."
       }
     },
     {
@@ -289,7 +313,7 @@
       "name": "How does an attended make-up session appear in the attendance view?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When a student attends a make-up session in a different class, the attendance is recorded in that class's session — not in the student's original class.\n\nWhat you see where:\n\nIf you want to see all make-up sessions across your account, go to Calendar → Make-up sessions report."
+        "text": "When a student attends a make-up session in a different class, the attendance is recorded in that class's session — not in the student's original class.\n\nWhat you see where:\n\nIf you want to see all make-up sessions across your account, go to Reports & Insights → Sessions → Make-up sessions and use its List tab."
       }
     },
     {

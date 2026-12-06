@@ -108,11 +108,9 @@ If you want a fixed sum but still need pro-rata for people who join late, use sc
 
 The **unit price** is the price per session. When you enter a unit price, Zooza automatically calculates the total programme price:
 
-**Total price = Unit price x Number of sessions in the class**
+**Total price = Unit price x Number of sessions that are charged for**
 
-If the class uses billable sessions, the formula becomes:
-
-**Total price = Unit price x Number of billable sessions**
+Every session is charged for unless you mark it non-billable, so on most classes that is simply every session in the class.
 
 ### Why use unit price
 
@@ -120,7 +118,7 @@ If the class uses billable sessions, the formula becomes:
 2. When you add or remove sessions, the total updates accordingly.
 3. Payment schedules are calculated reliably from the total.
 4. Credit costs (make-up sessions) are based on the unit price.
-5. For billable sessions, only paid sessions are counted in the total.
+5. Sessions you mark non-billable are left out of the total.
 
 If you do not set a unit price, Zooza calculates it internally as:
 
@@ -150,7 +148,26 @@ When **Payments managed by registrant** is also enabled and multiple children ar
 - **Percentage** — the down payment is calculated from the total combined debt of all bookings.
 
 Down payments are commonly used for one-off events such as summer camps, retreats, or multi-day workshops.
-![Screenshot — price and payment setup](../../assets/images/price-and-payment-setup-05.png)
+![The Down payment fields in a programme's Price and payment settings](../../assets/images/price-and-payment-setup-05.png)
+
+### What the client sees when they book
+
+Since 22 November 2026, a client paying **online** chooses how much to pay there and then. Under the
+payment method the booking form offers two options, each with its amount:
+
+- **Pay the full amount** — the whole booking price, as before. This is preselected.
+- **Pay deposit** — only the down payment, with its due date when one is set.
+
+Whichever they pick becomes the "Amount to pay" on the summary, and the rest is shown as due later.
+
+The choice appears only when all three are true: the programme has a down payment, the client picked an
+online method (card, online transfer or direct debit), and the down payment works out above zero. Pay
+in cash or by bank transfer with instructions and the choice is hidden — the client pays nothing online
+either way.
+
+Nothing changes about how the remainder is collected. The booking moves to **Down payment paid**, and
+your payment reminders and payment links chase the balance exactly as they did before. See
+[How do I set up a down payment (deposit) together with a payment plan?](../faq/payments-and-billing-faq.md)
 
 ## Payments managed by registrant
 
@@ -314,7 +331,7 @@ Click **Change** to open the reminders configuration. For detailed setup instruc
 | Booking fee | Yes | Yes | Yes | Yes |
 | Down payment | — | Yes | Yes | Yes |
 | Payment frequency | — | — | — | Yes |
-| Billable sessions | — | — | — | Programme fee only |
+| Planned number of sessions | — | — | — | Programme fee only (a plan, not a price input) |
 | Late bookings | — | — | Yes | Yes |
 | Payments managed by registrant | — | Yes | Yes | Yes |
 

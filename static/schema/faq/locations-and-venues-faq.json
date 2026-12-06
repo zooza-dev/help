@@ -57,7 +57,7 @@
       "name": "Each location has an internal ID — where can I find it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Location IDs (Place IDs) are used internally for things like booking links and email templates. They are not prominently displayed in the interface. Contact support if you need to reference a specific Place ID for custom links or templates."
+        "text": "You can read it off the address bar, so there is no need to ask us for it.\n\nGo to Settings → General → Venues and open the venue. The number at the end of the address in\nyour browser is the ID:\n\n``\nhttps://uk.zooza.app/#settings/places?edit=2021\n`\n\nHere the venue's ID is 2021. The part before # is whichever Zooza address you normally sign in\nat, so it will differ from the example — only the ?edit= number matters.\n\nUse the ID wherever a place_id` is asked for — a class-specific booking link, a widget filter, an\nemail template."
       }
     }
   ]

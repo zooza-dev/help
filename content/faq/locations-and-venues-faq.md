@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-09"
+last_converted: "2026-12-04"
 ---
 
 
@@ -66,7 +66,22 @@ If you chose **Change for a class only**, your sessions retain the old (or no) v
 
 ## Each location has an internal ID — where can I find it?
 
-Location IDs (Place IDs) are used internally for things like booking links and email templates. They are not prominently displayed in the interface. Contact support if you need to reference a specific Place ID for custom links or templates.
+You can read it off the address bar, so there is no need to ask us for it.
+
+Go to **Settings → General → Venues** and open the venue. The number at the end of the address in
+your browser is the ID:
+
+```
+https://uk.zooza.app/#settings/places?edit=2021
+```
+
+Here the venue's ID is **2021**. The part before `#` is whichever Zooza address you normally sign in
+at, so it will differ from the example — only the `?edit=` number matters.
+
+![The Edit venue screen reached from Settings → Venues, with the venue's ID showing at the end of the address bar](../../assets/images/settings-general-venues.png)
+
+Use the ID wherever a `place_id` is asked for — a class-specific booking link, a widget filter, an
+email template.
 
 ## Related
 

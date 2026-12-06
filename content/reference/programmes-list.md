@@ -145,7 +145,7 @@ From a programme detail, click **New class** to open the timetable creation form
 | `Skip school holidays` | Automatically skip school holiday periods. |
 | `Repeat until` | End by date or by number of repeats. |
 | `Repetition frequency` | Weekly, biweekly, etc. |
-| `Billable sessions` | Check **Yes** if not all sessions should be billed. |
+| `Billable` | On by default — every session created is charged for. Switch it off to create sessions that are not counted in the class price. |
 | `Block` | Assign sessions to a named block (optional). |
 
 The right panel shows a **visual timeline** with all generated session dates. Sessions falling on holidays are highlighted. Each session can be individually deleted.

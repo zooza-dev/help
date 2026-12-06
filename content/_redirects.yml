@@ -91,7 +91,7 @@ redirects:
     status: 301
 
   - from: "/portal/en/kb/articles/how-to-change-an-instructor-in-a-class-or-session"
-    to: "/help/settings/change-instructor"
+    to: "/help/classes/class-detail"
     status: 301
 
   - from: "/portal/en/kb/articles/client-import"
@@ -263,7 +263,7 @@ redirects:
     status: 301
 
   - from: "/portal/en/kb/articles/2-lecturers-per-group"
-    to: "/help/programmes/two-instructors-per-class"
+    to: "/help/classes/class-detail"
     status: 301
 
   - from: "/portal/en/kb/articles/types-of-bookings"
@@ -482,7 +482,7 @@ redirects:
     status: 301
 
   - from: "/help/programmes/two-lecturers-per-group"
-    to: "/help/programmes/two-instructors-per-class"
+    to: "/help/classes/class-detail"
     status: 301
 
   - from: "/help/bookings/types-of-registrations"

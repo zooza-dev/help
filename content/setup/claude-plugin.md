@@ -212,6 +212,87 @@ The to-dos are the same ones in the app's to-do list — see [Manage your to-do 
 
 ---
 
+## Start a new term
+
+Since 22 November 2026 Zooza AI can roll a whole term over for you. Say *"start the new term"* and it
+creates the billing period, then copies last term's classes into it: new sessions in the same weekly
+pattern, the same blocks, and the clients who are enrolled.
+
+> *"Start Spring 2027, 1 February to 10 April, copying the Winter classes"*
+
+### How it goes
+
+1. **The new term.** It asks for the name, the first day and the last day, and creates the billing
+   period. It never guesses the dates. If a period with that name already exists it uses that one, so
+   a rollover you started last week carries straight on.
+2. **How big the job is.** It tells you how many classes the old term has and which will not be
+   copied — lead-collection classes, archived classes, classes in archived programmes and classes
+   with no sessions.
+3. **How many sessions, and the clients.** Same as last term, or a set number. Carry the enrolled
+   clients over, or copy the classes empty.
+4. **Holidays.** Every holiday that lands on a session is put to you one at a time: **skip** it (a
+   session is added at the end so the count stays the same), **run as normal**, or **exchange** it
+   for another date you name. It never decides for you, not even on obvious public holidays.
+5. **Moving up a level.** Tell it which classes change programme — Tots 1 → Tots 2 — and it carries
+   each one up.
+6. **Anything different this term.** Instructor, venue, room, capacity, price, online booking, name,
+   day or time can all change on the way. Leave them out and everything is cloned as it was.
+7. **The preview.** Before anything is written you get the full picture: how many classes, sessions
+   and bookings, one row per class, and a list of the classes that need a look. Nothing is saved
+   until you say yes.
+
+Classes are copied in batches of up to 25. Ask *"how far has the rollover got?"* at any time and it
+tells you which classes are done and which are left — so the job can be spread over days, or split
+between several people.
+
+### Things to know before you start
+
+- **Nobody is emailed.** Not clients, not instructors. Announcing the new term is a separate step you
+  decide on afterwards.
+- **Only enrolled clients are carried.** Waiting-list bookings, late bookings and trial bookings are
+  never copied. If someone on a trial decides to join, enrol them yourself afterwards.
+- **Each carried client is charged the new class's price** and its registration fee, with no payment
+  plan attached. Plans and any individually agreed prices are set afterwards, per booking.
+- **Block names cannot be changed in a copy.** Carried clients find their blocks again by name.
+- The amounts in the preview are indicative — Zooza recalculates each one as the class is copied.
+
+### Briefing it well
+
+The rollover is the biggest write you make all year, and a vague brief is where it goes wrong. Say
+what you want changed **and what you want left alone**:
+
+> Copy all Tuesday classes from Autumn 2026 to Winter 2027, moving each class up one age level.
+>
+> Winter term starts on: [date]
+> Winter term ends on: [date]
+> Holidays with no sessions: [dates]
+>
+> Copy the classes, sessions and bookings into the new term.
+>
+> - Do not change or override any prices, including unit prices.
+> - Do not calculate or adjust booking amounts — let Zooza work them out from the sessions.
+> - Do not change any billable settings.
+> - Show me a preview of the classes, dates, session counts and bookings before making changes, and
+>   do not copy until I confirm it.
+
+The rules about prices matter. Asked to produce a particular total, an AI will reach for the unit
+price to get there, and you end up with a figure nobody can explain later. Give it the term dates and
+the holidays and let Zooza do the arithmetic.
+
+If you want a class to deliver more sessions than it charges for, do not solve it with the price.
+Copy the class, then mark the sessions you are not charging for as non-billable — see
+[Billable sessions](../guides/billable-sessions.md).
+
+### Afterwards
+
+Check these before you announce anything:
+
+- Classes carrying more clients than their capacity allows.
+- One booking's amount in each programme, to confirm it came out as you expected.
+- Trials and waiting lists, which were not carried.
+
+---
+
 ## Skills — guided multi-step operations
 
 Skills are structured guides for more complex operations. Claude asks questions one at a time, validates inputs, and shows a preview before saving.
@@ -220,6 +301,7 @@ Skills are structured guides for more complex operations. Claude asks questions 
 |---|---|---|
 | Create a class | `/class-management` or *"I want to create a new class"* | Programme → location → instructor → schedule → preview → confirm |
 | Set vocabulary | `/zooza-setup` or *"Set up my vocabulary"* | Teaches Claude your preferred terms — saved across conversations |
+| Start a new term | *"Start the new term"* | Creates the billing period, then copies last term's classes, sessions, blocks and enrolled clients into it |
 | Send feedback | *"I want to report a bug"* | Sends a message directly to the Zooza team |
 
 ---

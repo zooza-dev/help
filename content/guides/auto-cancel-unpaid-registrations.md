@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-11-08"
+last_converted: "2026-12-04"
 related_articles: ["automatic-payment-reminders-detailed", "registration-status-faq"]
 ---
 
@@ -77,7 +77,7 @@ There are two mechanisms here and they are easy to confuse, because they live on
 | Warning first | Yes, the client is emailed during the grace window and can still pay | No |
 | Reversible by the client | Yes, by paying | No |
 
-**Cancel is the one to reach for.** It warns, it waits, and paying undoes it. Deletion is immediate and final, and it catches anyone whose payment has arrived but has not been matched to their booking yet. See [Automatic payment reminders](automatic-payment-reminders.md#deleting-unpaid-bookings-from-the-same-screen).
+**Cancel is the one to reach for.** It warns, it waits, and paying undoes it. Deletion is immediate and final, and it catches anyone whose payment has arrived but has not been matched to their booking yet. See [Automatic payment reminders](automatic-payment-reminders.md).
 
 ---
 

@@ -1180,14 +1180,30 @@ def build_docusaurus(dry_run: bool = False, clean: bool = False, staging: bool =
         logger.warning("No assets/brand/ directory found; logo and favicon will be missing")
 
     # --- Build slug → URL map for internal link rewriting ---
+    # Two passes on purpose. Authors write relative links by FILE NAME
+    # (./email-delivery.md), while the published URL uses the slug, and the two
+    # differ often enough to matter (email-delivery.md → email-delivery-troubleshooting).
+    # Keying only by slug left those links unrewritten, so Docusaurus reported them
+    # broken and the reader got a 404 on a link that pointed at a real article.
+    # Slugs win over file names, so a slug can never be shadowed by someone else's
+    # file name.
     slug_to_url: dict[str, str] = {}
+    stem_to_url: dict[str, str] = {}
     for area, types in docs_by_area.items():
         area_slug = area.lower().replace(" ", "-")
         for type_docs in types.values():
             for fm, _body, _src in type_docs:
                 slug = fm.get("slug", "")
-                if slug:
-                    slug_to_url[slug] = f"/{area_slug}/{slug}"
+                if not slug:
+                    continue
+                url = f"/{area_slug}/{slug}"
+                slug_to_url[slug] = url
+                stem = Path(_src).stem if _src else ""
+                if stem:
+                    stem_to_url.setdefault(stem, url)
+
+    for stem, url in stem_to_url.items():
+        slug_to_url.setdefault(stem, url)
 
     # --- Write docs ---
     doc_count = 0

@@ -59,6 +59,8 @@ product_areas:
         label: Slack
   - id: mcp
     label: MCP
+  - id: developers
+    label: Developers
     description: Zooza Claude plugin and AI integrations.
 
 audiences:

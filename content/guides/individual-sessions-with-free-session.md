@@ -55,19 +55,19 @@ Admin
 
 | Before booking |
 |---|
-| Creates a programme of type Ongoing - [MANUAL](creating-a-class.md), where the number of billable sessions will be set to 10 and the unit price per session will be setCreates a class with 11 sessions, where 10 sessions (except the 1st) will be marked as billable- [MANUAL](billable-sessions.md)Sets the instructor for the groupSets the class capacity to 1Creates a template for the confirmation email - Booking Confirmation - [MANUAL](message-templates.md)Adds communication template at programme level |
+| Creates a programme of type Ongoing - [MANUAL](creating-a-class.md) and sets the unit price per sessionCreates a class with 11 sessions and marks the 1st one as non-billable, so the other 10 are the ones charged for - [MANUAL](billable-sessions.md)Sets the instructor for the groupSets the class capacity to 1Creates a template for the confirmation email - Booking Confirmation - [MANUAL](message-templates.md)Adds communication template at programme level |
 | During booking |
 | |
 | After booking creation |
 | |
 | After booking confirmation |
-| The booking is automatically flagged with the status - Valid booking for the courseRegistration debt is calculated as amount per session x number of billable sessions (10) |
+| The booking is automatically flagged with the status - Valid booking for the courseRegistration debt is calculated as amount per session x the number of sessions charged for (10) |
 | |
 | After the trial session |
 | Payment is assigned to the booking (automatically/manually) |
 | |
 | After the class has run out of sessions |
-| Copies the class with all the data, setting 10 billable sessions with a price per 1 session/session Sends an email to the client informing them of the new booking |
+| Copies the class with all the data, keeping the 1st session non-billable and the price per session Sends an email to the client informing them of the new booking |
 
 Instructor
 

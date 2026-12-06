@@ -140,7 +140,7 @@ Summary statistics:
 | `Summary` | Session summary. |
 | `Rate` | Pay rate (e.g. "60 (60 minutes)"). |
 | `Amount` | Payment amount. |
-| `Billable sessions` | Checkbox — leave empty if all are billable. |
+| `Billable` | A coin icon marks sessions counted in the class price. |
 | `Date` | Session date. |
 | `Day` | Day of the week. |
 | `Start` | Start time. |

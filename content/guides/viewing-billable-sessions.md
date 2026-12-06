@@ -1,5 +1,6 @@
 ---
-title: Tracking billable sessions
+title: Tracking billable sessions and class progress
+description: Where Zooza shows which sessions are charged for, how far a class has got, and how to find classes with more or fewer sessions than planned.
 slug: tracking-billable-sessions
 type: guides
 product_area: Classes
@@ -10,66 +11,94 @@ tags: ["booking", "class", "client", "discount", "instructor", "payment", "progr
 status: published
 source_legacy_path: legacy/0043_Welcome to Zooza.html
 source_language: en
-needs_screenshot_replacement: false
-last_converted: "2026-09-21"
+needs_screenshot_replacement: true
+last_converted: "2026-12-06"
+related_articles: ["billable-sessions","creating-a-class","price-and-payment-setup"]
 cssclasses:
 ---
 
-# Tracking billable sessions
+# Tracking billable sessions and class progress
 
-If you already have set up billable sessions, the application will start calculating the progression of the class differently: You can switch between the types of statistics in the class list. Next to the *Sort* drop-down menu there is a filter button to set the View Settings. You can switch between viewing the *class bookings* or the *class progress*.
+A **coin icon** marks a session that is charged for. Sessions are billable by default, so on most
+classes every session carries one — see [Billable sessions](billable-sessions.md) for the rule itself.
+This page is about where that shows up, and how to check a class against the number of sessions you
+planned for it.
 
-![If you already have set up billable sessions, the application will start calculating...](../../assets/images/viewing-billable-events-01.png)
+> **This page changed on 1 December 2026.** Class progress used to be counted differently on classes
+> that had a billable-sessions number set. It no longer is: every class is counted the same way, and
+> the number — now called **Planned number of sessions** — is shown alongside rather than replacing
+> the count.
 
-This selection is then saved and retained in all user sessions.
+## Class progress
 
-## View class progress
+In the class list, the button next to the **Sort** drop-down opens the view settings, where you switch
+between seeing **class bookings** and **class progress**. The choice is remembered for you across
+sessions.
 
-If the class does not have set billable sessions, then the view of schedule progress for classes shows the total number of available dates (scheduled, unscheduled) compared to the number of sessions that have already happened.
+![Switching the class list between bookings and class progress in the view settings](../../assets/images/viewing-billable-events-01.png)
 
-![If the class does not have set billable sessions, then the view of schedule progress...](../../assets/images/viewing-billable-events-02.png)
+Class progress shows **sessions already held, out of sessions scheduled** — every session, whatever its
+billable state. Cancelled sessions are not counted.
 
-If the class already has billable sessions set, the view shows the total number of billable sessions available compared to the number of billable sessions that have already happened. Next to the coin pile icon there is number in brackets indicating the number of billable sessions subject to payment that are set on the class or on the programme.
+![The class list in progress view, each class showing sessions held out of sessions scheduled with a progress bar](../../assets/images/class-list-progress.png)
 
-![If the class already has billable sessions set, the view shows the total number of...](../../assets/images/viewing-billable-events-03.png)
+If the class or its programme has a **planned number of sessions**, that number appears in brackets
+after the progress. So `2/4 (10)` reads: 2 sessions held, 4 scheduled, 10 planned.
 
+The number in brackets is a plan, not a count — it is there so you can see at a glance that the class
+does not have more or fewer sessions than it is supposed to deliver. It does not affect the price.
 
-Attention! The setting on the class/programme specifies how many billable sessions the class SHOULD HAVE. When viewing with billable sessions, we are looking at ACTUAL STATUS of sessions that are marked as paid. The number in parentheses serves as confirmation that the class does not actually contain MORE or LESS billable sessions than it should.
+## Finding classes with more or fewer sessions than planned
 
-## Viewing over/under drawn billable sessions
+Zooza flags the gap in three places:
 
-As mentioned earlier, the number of sessions actually paid may differ from the settings in the class/programme. Zooza will notify you of this status as follows:
-- In class list when the class overrun is displayed: 2/4 (10)
-	- This means that the class has already set 2 billable sessions out of 4, but the total should be set to 10 sessions.
+- **On the class**, under the planned number: *"This class has 2 more sessions than planned"* or
+  *"...2 fewer sessions than planned"*.
+- **On a session**, the same notice about the class it belongs to.
 
-- In class detail under billable sessions setting, a warning will appear to remind you that you have more or less billable sessions than you should have
+  ![Notice on a session detail that the class has more sessions than planned](../../assets/images/viewing-billable-events-05.png)
 
-- In session detail under billable sessions setting, a warning will appear to remind you that you have more or less billable sessions than you should have.
+- **In the class list**, the filters **More sessions than planned** and **Fewer sessions than planned**
+  pull up every affected class at once.
 
-![In session detail under billable sessions setting, a warning will appear to remind you...](../../assets/images/viewing-billable-events-05.png)
+  ![Class list filter for classes with more or fewer sessions than planned](../../assets/images/viewing-billable-events-07.png)
 
-You can view the overdrawn/under drawn billable sessions using the filter at the class level.
+The comparison is always planned against scheduled — billable or not.
 
-![You can view the overdrawn/under drawn billable sessions using the filter at the class...](../../assets/images/viewing-billable-events-07.png)
+## On the class's own sessions
 
-## View billable sessions in calendar
+Open a class and its **Sessions** list marks each one: a coin next to the status means that session is
+charged for.
 
-1. On the calendar tile there is a “EURO coins” icon, which indicates whether the date is paid or not.
+![A class's session list, each session showing its status with a coin icon for the sessions that are charged for](../../assets/images/class-sessions-billable-coins.png)
 
-![On the calendar tile there is a “EURO coins” icon, which indicates whether the date is...](../../assets/images/viewing-billable-events-08.png)
+## In the calendar
 
-1. On the date detail of the calendar, a coin pile icon is also displayed in the *Status* section to indicate that the date is paid.
+A coins icon on the calendar tile tells you the session is charged for.
 
-![On the date detail of the calendar, a coin pile icon is also displayed in the Status...](../../assets/images/viewing-billable-events-09.png)
+![Coins icon on a calendar tile marking a session that is charged for](../../assets/images/viewing-billable-events-08.png)
 
-## View in the Instructor report
+The same icon appears in the **Status** section when you open the session.
 
-In order to view a billable session in the instructor report, see the *Paid* column, which indicates that the session is paid.
+![Coins icon in the Status section of a session opened from the calendar](../../assets/images/viewing-billable-events-09.png)
 
-![In order to view a billable session in the instructor report, see the Paid column,...](../../assets/images/viewing-billable-events-10.png)
+A cancelled session keeps its coin if it is still charged for — that is a session that was cancelled
+without a replacement, so the icon is telling you the truth. See
+[Cancelled sessions and replacements](billable-sessions.md).
 
-## View in the Client profile
+## In the instructor report
 
-In the client profile on the programme report, the field: Total Sessions is displayed, which shows either the total number of billable sessions set for this class, or the total number of sessions in the class (if no billable sessions are set).
+The **Paid** column marks the sessions that are charged for.
 
-![In the client profile on the programme report, the field: Total Sessions is displayed,...](../../assets/images/viewing-billable-events-11.png)
+![Paid column in the instructor report marking charged sessions](../../assets/images/viewing-billable-events-10.png)
+
+## In the client's profile
+
+On the programme report in the client's profile, **Total sessions** shows the class's planned number of
+sessions when one is set, and otherwise the number of sessions scheduled in the class.
+
+![Total sessions on the programme report in a client's profile](../../assets/images/viewing-billable-events-11.png)
+
+## Related
+
+- [Billable sessions](billable-sessions.md) — which sessions are charged for and how to change it.

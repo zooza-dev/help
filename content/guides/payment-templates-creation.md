@@ -11,7 +11,7 @@ status: published
 source_legacy_path: legacy/0086_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: true
-last_converted: "2026-11-20"
+last_converted: "2026-12-04"
 related_articles: ["price-and-payment-setup","membership-fee-setup","automatic-payment-reminders","session-payment-adjustments","billable-sessions","payments-and-billing-faq"]
 ---
 <!-- REVIEW: add all types of prepaid payment frequencies -->
@@ -304,6 +304,26 @@ Open it and you get a row per block count — *1 Block/s*, *2 Block/s* — and y
 Use it for a multi-day discount: Tuesday alone at one price, Tuesday plus Saturday at less than double. The customer picks their days on the booking form and the right figure applies by itself — no second programme, no discount code.
 
 > **It lives on the template, not the class.** One template can carry this pricing for every class that uses it, which is the point — you set it once for a term rather than per group.
+
+### How the first payment is worked out when you use block pricing
+
+This is worth knowing, because the obvious guess is wrong. The first payment is **not** the
+number of sessions multiplied by a per-session price.
+
+Zooza takes the **monthly fee for the number of blocks the customer chose** and charges a share
+of it: the share matching how many sessions the customer still has in that first period. So a
+customer joining halfway through a month pays roughly half of the monthly fee for their block
+count, not half of a single-block fee and not a session count times a session price.
+
+Doing it that way is deliberate — it keeps your multi-block discount in the first payment too.
+If two blocks cost less than double one block, that saving applies to the part-month as well.
+
+A part period is never charged more than a full one, so a late joiner cannot end up paying more
+than someone who was there from the start.
+
+> If you are explaining an amount to a parent and it does not match sessions times a price, this
+> is almost always why. Open the booking's payment plan and compare the figure with the monthly
+> fee for their block count.
 
 
 ## Other template settings, template activation in programmes

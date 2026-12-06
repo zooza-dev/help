@@ -432,17 +432,21 @@ Option A is the recommended approach for one-off exceptions. Option B is better 
 
 ## What does the € symbol next to a session in the calendar mean?
 
-That session is marked **billable**. Only one class in your calendar showing it usually
-means the **Billable sessions** checkbox was ticked while those sessions were being
-created — it is in the session creator, and it is easy to tick by accident.
+That session is **charged for** — it counts towards the class price.
 
-It matters because of what the flag does: as soon as a class has billable sessions set,
-Zooza prices the class from the flagged sessions only, instead of from all of them. See
+Since 1 December 2026 every session Zooza creates is charged for, so on most classes every
+session carries the symbol. A session without one is free: it still runs, clients still book
+it and attend it, it simply does not enter the price.
+
+If one class shows the symbol on only some of its sessions, it was set up before that date,
+when new sessions were created unmarked. Check that class's price before you change anything —
+it may be calculating from fewer sessions than you think. See
 [Billable sessions](../guides/billable-sessions.md).
 
-**If you do not work with billable sessions deliberately, take the flag off.** Go to
+**Do not clear the flag just to make the symbols go away.** Clearing it takes those sessions
+out of the price. To make a session genuinely free that is exactly what you want: go to
 **Activities → Sessions**, filter down to the class, select the sessions and use the bulk
-action toolbar to clear it. The € symbols disappear and the class prices normally again.
+action toolbar. Otherwise leave it on.
 
 ## How do I bulk-mark sessions as paid?
 

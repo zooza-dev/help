@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-20"
+last_converted: "2026-12-04"
 related_articles: ["login-and-account-faq","managing-instructors","user-roles","role-selection-guide","labels","async-exports"]
 ---
 
@@ -182,7 +182,7 @@ If you want the archived class to stop appearing in **future** instructor report
 
 ## Related
 
-- [Two instructors per class](../guides/two-instructors-per-class.md) — assign a main and assistant instructor to a class
+- [Class detail](../reference/class-detail.md) — assign a main instructor and an assistant to a class
 - [User roles](../guides/user-roles.md) — full breakdown of all roles and their permissions
 - [Instructor working hours](../setup/instructors-working-hours.md) — configure availability windows per instructor
 - [Instructor rate and reward](../setup/instructor-rate-reward.md) — set up compensation rates

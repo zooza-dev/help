@@ -11,8 +11,8 @@ status: "published"
 source_legacy_path: "legacy/0080_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-09-19"
-related_articles: ["publish-widgets", "customizing-widgets", "contact-form-on-your-website"]
+last_converted: "2026-12-04"
+related_articles: ["publish-widgets", "customizing-widgets", "contact-form-on-your-website", "api-keys"]
 ---
 
 # Deploying Zooza app on your website
@@ -27,12 +27,36 @@ more.
 | What you are doing | What you need |
 |---|---|
 | Putting Zooza widgets on your website | The widget key from **Team & Settings → Publish → Widget**. That is all. |
-| Building your own integration against Zooza data | A REST API key — a different thing, requested separately. See [docs.zooza.online](https://docs.zooza.online/quickstart). |
+| Building your own integration against Zooza data | A REST API key — a different thing, which you create yourself. See [Create and manage API keys](./api-keys.md). |
 
-**About the REST API:** it is available on every plan, but it is **not switched on by default** — ask support and they will enable it and issue the key and client secret. The API acts on behalf of a user account, and every write (an attendance record, say) is logged under that account's email. Create a dedicated "technical" owner such as `api@yourdomain` and use it for API calls, so that later you can tell what your integration did from what your team did. The documented endpoints are the commonly used ones; there are more, so ask if the business case you are solving is not covered.
+**About the REST API:** you create keys yourself in **Developers → API keys**, and they are part of the paid service, so the account needs an active subscription. Only an owner can create one. The API acts on behalf of a user account, and every write (an attendance record, say) is logged under that account's email. Create a dedicated "technical" owner such as `api@yourdomain` and use it for API calls, so that later you can tell what your integration did from what your team did. The documented endpoints are the commonly used ones; there are more, so ask if the business case you are solving is not covered. Full instructions: [Create and manage API keys](./api-keys.md).
 
 If a web developer asks you for "the API key", they almost always mean the widget key
 above — send them to **Publish → Widget** and to the embed code on that screen.
+
+---
+
+## Start at Publish
+
+**Team & Settings → Publish** walks you through it in four steps, and tells you which of the methods
+below is yours:
+
+1. **Your website address** — the site you are putting Zooza on.
+2. **How is your website built?** — **WordPress** (install our plugin and choose which page shows
+   which widget), **Wix** (add the Zooza app and connect it with your key) or **Any website** (copy a
+   short code and paste it in). All widgets go on the site the same way whichever you pick.
+3. **Add Zooza to your website.**
+4. **Check that it works.**
+
+![The Publish screen with its four steps and the choice between WordPress, Wix and any website](../../assets/images/publish-wizard.png)
+
+If you have more than one site, the **Publishing** selector at the top switches between them. The
+links at the bottom — **Configure widgets**, **Developers** and **Widget documentation** — are where
+you go once it is live.
+
+No website yet? You do not need one to start: Zooza's ready-made booking and profile links work on
+their own, in an email, on social media or in an Instagram bio. See
+[Publish (Widgets)](../reference/publish-widgets.md) for what each widget does.
 
 ---
 

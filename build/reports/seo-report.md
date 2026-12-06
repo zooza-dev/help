@@ -1,14 +1,14 @@
 # SEO & AI Readiness Report
 
-**Generated:** 2026-11-20
+**Generated:** 2026-12-06
 
 ## Summary
 
-- **Total docs checked:** 280
+- **Total docs checked:** 281
 - **Docs with errors:** 0
-- **Docs with warnings only:** 62
+- **Docs with warnings only:** 60
 - **Total errors:** 0
-- **Total warnings:** 156
+- **Total warnings:** 154
 - **Overall:** PASS
 
 ## Checks performed
@@ -58,9 +58,6 @@
 - WARN: alt text too generic: `Screenshot` (screenshot replacement pending)
 - WARN: alt text too generic: `Screenshot` (screenshot replacement pending)
 - WARN: alt text too generic: `Screenshot` (screenshot replacement pending)
-
-### `content/guides/billable-sessions.md`
-- WARN: description missing from frontmatter (auto-extracted: `In programmes using the Booking for the full programme duration type, a client p…`)
 
 ### `content/guides/blocks-configuration.md`
 - WARN: description missing from frontmatter (auto-extracted: `This guide covers the configuration, capacity behavior, and known interactions o…`)
@@ -233,9 +230,6 @@
 
 ### `content/guides/user-roles.md`
 - WARN: description missing from frontmatter (auto-extracted: `For adding additional Zooza users, you have a choice of different roles that are…`)
-
-### `content/guides/viewing-billable-sessions.md`
-- WARN: description missing from frontmatter (auto-extracted: `If you already have set up billable sessions, the application will start calcula…`)
 
 ### `content/guides/zooza-101-instructors.md`
 - WARN: auto-extracted description too short (33 chars, min 50)

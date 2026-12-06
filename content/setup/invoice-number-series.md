@@ -29,7 +29,7 @@ An **invoice number series** does exactly that. You add extra series to an invoi
 ## How it works
 
 - **The default series is what you already have.** The profile's existing number format and item description stay exactly as they are and apply to every invoice that no extra series claims. Adding a series changes nothing for the rest.
-- **An extra series has its own code, number format, counter and invoice label.** For example code `2120` with the format `{SER}{N}` numbers invoices `21201`, `21202`, `21203`…
+- **An extra series has its own code, number format, counter and invoice label.** For example code `2120` with the format `{SER}{N1}` numbers invoices `21201`, `21202`, `21203`…
 - **You decide which invoices use it** by assigning programmes, billing periods or products.
 - **When several series match one invoice, the first one in the list wins.** Use the up and down arrows to change the order. The full rule is in [How Zooza picks the series for an invoice](#how-zooza-picks-the-series-for-an-invoice).
 
@@ -69,12 +69,16 @@ A few consequences worth knowing:
    |---|---|
    | `Name` | For you only — it identifies the series in Zooza and on the invoice list. |
    | `Series code` | Inserted wherever `{SER}` appears in the format. Letters, digits and `. _ / -`, up to 32 characters. |
-   | `Invoice number template` | Must start with `{SER}` and contain `{N}`. Click the tag buttons to insert tags. |
-   | `Counter width` | Pads `{N}` with leading zeros. `0` means no padding, so `2120` + `{SER}{N}` gives `21201`; width `4` would give `21200001`. |
-   | `Next number` | The `{N}` value the next invoice in this series gets. Set it when you continue a series started elsewhere. |
+   | `Invoice number template` | Must start with `{SER}` and contain a counter. Click the tag buttons to insert tags. |
+   | `Next number` | The counter value the next invoice in this series gets. Set it when you continue a series started elsewhere. |
    | `Invoice label` | Replaces the item description on invoices in this series. Leave it empty to keep the profile's default description. |
 
-   ![Add series form with name Holiday club, series code 2120, the series-and-number template, and counter width 0](../../assets/images/invoice-number-series-02.png)
+   ![The Add series dialog with the series code, invoice number template, tag buttons and next number](../../assets/images/invoice-number-series-02.png)
+
+   **How wide the counter is comes from which counter tag you use.** `{N}` on its own is four
+   digits, so code `2120` with `{SER}{N}` produces `21200001`. `{N1}` to `{N10}` set the width
+   yourself: `{SER}{N1}` on the same code produces `21201`, `21202`, and `{N4}` would produce
+   `21200001` again. There is no separate width field.
 
 4. Check **Will produce** — it shows the exact number the next invoice will get.
 5. Choose the **Programmes**, **Billing periods** and **Products** this series applies to. You can pick several of each.
@@ -88,7 +92,8 @@ A few consequences worth knowing:
 | Tag | Meaning | Example |
 |---|---|---|
 | `{SER}` | The series code | `2120` |
-| `{N}` | The series' own counter, padded to the counter width | `1` |
+| `{N}` | The series' own counter, four digits | `0001` |
+| `{N1}` … `{N10}` | The same counter, padded to the width you pick | `1` … `0000000001` |
 | `{VS}` | Variable symbol (booking reference number) | `12345` |
 | `{YYYY}` / `{YY}` | Year, 4 or 2 digits | `2026` / `26` |
 | `{MM}` / `{DD}` | Month / day, 2 digits | `07` / `15` |

@@ -727,6 +727,22 @@ If the down payment and the first scheduled instalment fall on the same day, the
 
 Use the `*|DOWNPAYMENT|*` dynamic tag in your booking confirmation template to show the deposit amount. See [Dynamic tags](../guides/dynamic-tags.md).
 
+## Can a client pay only the deposit when they book?
+
+Yes, since 22 November 2026, as long as they are paying online.
+
+Under the payment method the booking form shows two options with their amounts: **Pay the full amount**
+(preselected) and **Pay deposit**. If the client picks the deposit, that is the only amount charged at
+booking, and the summary shows the rest as due later.
+
+You do not have to switch this on. It appears by itself whenever the programme has a down payment, the
+client picked card, online transfer or direct debit, and the deposit comes out above zero. It is hidden
+for cash and for bank transfer with instructions, because nothing is charged online there anyway.
+
+The remainder is collected exactly as before: the booking sits at **Down payment paid**, and your
+payment reminders and payment links chase the balance. See
+[Price and payment setup](../guides/price-and-payment-setup.md).
+
 ## Can I delete or edit a row in the payment transaction log?
 
 No. The transaction log on a booking (the list of debt and payment movements) is an append-only record. Individual rows cannot be deleted or edited.

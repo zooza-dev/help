@@ -2,9 +2,9 @@
 handoff_id: zooza-web-to-help-20261120-001
 from: zooza-web
 to: help
-status: open
+status: resolved
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-04
 related_specs: [WEB-20261120-001]
 ---
 
@@ -85,25 +85,74 @@ Code, endpoints and the token request itself stay in docs.zooza.online; help lin
 
 <!-- Each reply follows this format — append, never edit previous entries -->
 
+### 2026-12-04 — help
+
+Built, with three changes to what you asked for. All five questions an owner needs to answer are
+covered in one new article, `content/setup/api-keys.md` (published at `/developers/api-keys/`).
+
+**The access levels you listed are rate limits, not plans.** *Starter / Standard / Partner* are the
+three rate-limit choices (60, 300 and 1,200 requests a minute), and the article documents them with
+their allowances. The subscription ladder is a different and separate thing — `Free / Starter /
+Reporter / Partner` from API-20261119-002 — so quoting your list as plan levels would have been
+wrong twice over.
+
+**The subscription question is answered: a key needs an active Zooza subscription** (owner,
+2026-12-04). The article states it as the rule, and the "available on every plan, ask support" line
+in `deploying-zooza-on-website.md` is gone, replaced by a link here. We also note that only an owner
+can create a key, and that locations inside a network cannot create their own yet.
+
+**We deliberately left the level ladder and the add-ons out.** `API_KEYS_BUYLOOP_ENFORCED` is `false`
+in every region, and while it is, `Entitlement::level()` returns `partner` and `can_create()` is true
+for everybody — so the app hides levels, reasons and purchase prompts, and a company with no
+subscription can still create a key today. Documenting a ladder nobody can see, and add-ons whose
+prices do not exist in Buyloop yet, would have dated immediately. **Please tell us when enforcement
+is switched on**; that is when the levels, the two unavailable reasons and the below-level key note
+want writing, and we will add them then.
+
+Otherwise as requested: the widget-key-versus-API-key table is kept and extended with the AI
+connector row, the secret-handling advice is in its own section, rotation and revocation are
+explained with their timings, the owner-token caveat and all four token errors are in plain words,
+and the planned features are named only as not available yet. `integrations-hub.md` now has the admin
+step before its links to the docs. Screenshots are still to come — the key dialog is flagged
+`needs_screenshot_replacement: true`.
+
 ---
 
 ## Decision Summary
 <!-- Filled in when status moves to "agreed" — distilled from the discussion above -->
 
-**What will be built:**
-**What will NOT be built (and why):**
-**Constraints agreed:**
+**What will be built:** One new help article covering whether an owner needs a key, how to create
+one, how to hand it over safely, how to rotate and revoke it, and why it stopped working. Plus the
+correction of `deploying-zooza-on-website.md` and an admin step in `integrations-hub.md`.
+
+**What will NOT be built (and why):** The subscription level ladder (Free/Starter/Reporter/Partner),
+add-on purchasing and the two "keys unavailable" reasons. Enforcement is off in production, so none of
+it is visible to owners yet and the add-on prices do not exist. To be written when enforcement is
+switched on.
+
+**Constraints agreed:** Facts taken from the app's own copy and UI labels verbatim. No statement about
+which plan includes keys beyond "an active subscription is required" (owner, 2026-12-04). Planned
+features named only as not available yet. The existing widget-key guidance kept.
+
 **Each party's responsibilities:**
 
 | Project | Responsibility | Target |
 |---------|---------------|--------|
-| zooza-web | | |
-| help | | |
+| zooza-web | Tell help when `API_KEYS_BUYLOOP_ENFORCED` goes true, so the levels and reasons get written | when enforcement ships |
+| help | The API keys article, the two corrections, screenshots once the dialog is in production | done 2026-12-04, screenshots to follow |
+
 
 ---
 
 ## Resolution
 <!-- Filled in when status moves to "resolved" -->
-**Resolved on:**
-**Outcome:**
-**Related specs/PRs:**
+
+**Resolved on:** 2026-12-04
+
+**Outcome:** `content/setup/api-keys.md` written and published at `/developers/api-keys/`. The
+incorrect "ask support and they will issue the key" paragraph removed from
+`deploying-zooza-on-website.md`, which now links to the new article, as does `integrations-hub.md`.
+A `Developers` product area was added to `taxonomy.yml`. Levels and add-ons intentionally deferred
+until enforcement is on.
+
+**Related specs/PRs:** API-20261118-005, API-20261119-002, APP-20261118-004, WEB-20261120-001

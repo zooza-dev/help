@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-11-09"
+last_converted: "2026-12-04"
 ---
 
 
@@ -128,25 +128,30 @@ themselves from their own profile.
 
 Zooza supports this through a combination of guest access and additional notification emails:
 
-1. **Guest access to the booking** — In the booking detail settings, use **Guest access to the booking** to grant a second parent read access via their email address. This lets them view the booking without needing a separate account.
-2. **Additional email for reminders** — Add the second parent's email in the **Additional email for reminders before sessions** field so they receive session notifications independently.
+1. **Guest access to the booking** — In the booking detail settings, use **Guest access to the booking** and enter the second parent's email address. That person then has **the same access to the booking as the client themselves**, in their own client profile. Tick **Send reminders of the upcoming sessions** if they should also get session reminders.
+2. **Additional email for reminders before sessions** — Use this instead when the second person should only be kept informed. They receive notifications about upcoming sessions and get **no access** to the booking.
 
-Both parents do not need separate Zooza accounts. The primary client (the parent who created the booking) retains full control, while the second parent gets visibility through guest access and reminder emails.
+Neither parent needs a separate Zooza account set up in advance. Choose guest access when the second parent should be able to act on the booking, and the additional email when they should only be told when sessions are on.
 
-<!-- REVIEW: Confirm the exact scope of guest access -- does it include viewing attendance and payment status, or only session schedule? -->
+Clients can manage both of these themselves in their own profile, so you do not have to do it for them.
 
 ## Does "Guest access to booking" mean the guest receives all booking emails?
 
-No. **Guest access to booking** (shown as *Dodatočný prístup k registrácii* in Slovak) gives the guest **view-only access** to the booking detail — they can see the schedule and booking status, but they do not automatically receive emails.
+Not by default, but guest access has its own switch for them.
 
-These are two separate settings with different purposes:
+The two settings answer different questions — *should this person be able to act on the booking*, or *should they just be told when sessions are on*:
 
-| Setting | What it does |
-|---|---|
-| **Guest access to booking** | Lets a second person view the booking in their Zooza profile. No emails sent. |
-| **Additional email for reminders** | Sends session reminder notifications to a second email address. No profile access. |
+| Setting | Access to the booking | Emails |
+|---|---|---|
+| **Guest access to the booking** | The same access as the client, in their own profile | Only if you tick **Send reminders of the upcoming sessions** |
+| **Additional email for reminders before sessions** | None | Notifications about upcoming sessions |
 
-To give a second parent both access and notifications, you need to configure **both** settings separately on the booking detail page.
+So you do not need both settings to give a second parent access and reminders — guest access with its
+reminder switch on does both. Use the additional email when you deliberately want someone informed
+*without* giving them access.
+
+There is also **Send notifications to the additional email address only**, for when reminders should
+go to the second address instead of the client's own, rather than to both.
 
 ## Where can I see which fields are visible to instructors on the attendance screen?
 

@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-10-10"
+last_converted: "2026-12-04"
 related_articles: ["publish-widgets", "customizing-widgets", "client-profile-101", "deploying-zooza-on-website"]
 ---
 
@@ -78,6 +78,32 @@ For initial setup instructions, see [Deploying Zooza on your website](../setup/d
 3. Select the specific programmes and locations you want to display.
 4. Click **Copy** and replace the old code on your website with the newly generated code.
 5. Do not manually edit filter parameters in the embed code. Always regenerate the code using the Zooza configurator to avoid syntax errors.
+
+### A new class is missing because the embed code lists classes by hand
+
+This is the most common cause of *"I created the class in Zooza but it does not show on our
+website"*, and nothing in Zooza will fix it — the list lives in your website's code.
+
+Booking forms are often installed with a fixed list of programmes and venues, so the form shows
+only those and silently ignores everything else. On the page it looks like this:
+
+```js
+filter_courses : [48, 49, 19, 38, 50, 66],
+filter_places  : [26, 27, 33, 34],
+```
+
+A class created in a programme that is not in `filter_courses`, or at a venue that is not in
+`filter_places`, will never appear — however correctly it is set up in Zooza. Direct links to that
+class fail for the same reason.
+
+**How to tell it is this:** the class is active, open for online booking and has its sessions, but
+it is missing from the form. Open your page's source and look for `filter_courses` or
+`filter_places`.
+
+**To fix it:** add the new programme's and venue's IDs to those lists, or remove the filters
+altogether so the form shows everything you publish. Whoever installed the form on your site makes
+this change; see [Customizing widgets](../guides/customizing-widgets.md) for what the parameters do,
+and [Locations and Venues FAQ](../faq/locations-and-venues-faq.md) for where to read an ID.
 
 ### Programme not appearing due to booking/catalogue settings
 

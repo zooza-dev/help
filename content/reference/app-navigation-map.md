@@ -13,7 +13,7 @@ status: published
 source_legacy_path: ""
 source_language: en
 needs_screenshot_replacement: false
-last_converted: "2026-10-10"
+last_converted: "2026-12-04"
 ---
 
 # Zooza App Navigation Map
@@ -87,7 +87,7 @@ This page maps every section of the Zooza admin application to its reference doc
 | Menu item | Reference doc | Status |
 |---|---|---|
 | **Reports** | [Reports](reports-dashboard.md) | Done |
-| Power BI | [Reports](reports-dashboard.md#power-bi-integration-pro) | Done |
+| Power BI | [Reports](reports-dashboard.md#power-bi-integration) | Done |
 
 ## Team & Settings
 

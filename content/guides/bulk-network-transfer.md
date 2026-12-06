@@ -48,7 +48,7 @@ When the target company accepts the transfer, the following data is applied to t
 | **Paid** | The amount the client already paid at the source company is recorded as a credit on the target registration. |
 | **Internal note** | The company note from the source registration is copied. |
 | **Public note** | The public note from the source registration is copied. |
-| **Custom fields** | Registration-level extra fields carry over. |
+| **Custom fields** | Registration-level extra fields carry over, matched **by the label on the form** rather than by position. Anything the target's form has no field for is written into the booking's internal note, one `Label: value` per line. |
 | **Custom client ID** | The source company's internal client ID is set at the target company, if one does not already exist there. |
 
 **What does not transfer:**
@@ -118,19 +118,32 @@ Click **Transfer** to execute. The system processes each registration individual
 **On the dashboard of the company the child moved to** — the main screen, as soon as
 you log in. There is no separate inbox to hunt for, which is why people miss it.
 
+### Custom fields do not have to line up between branches
+
+Branches often build their registration forms differently — one branch's third field is the school
+name, another's is the employer. Since 1 December 2026 the transfer matches fields **by their label**,
+not by their position on the form, so a value lands in the field that means the same thing at the
+target company. Matching ignores capitals and surrounding spaces, and no field is filled twice.
+
+Where the target's form has no field with that label, the value is not dropped: it is appended to the
+booking's **internal note**, under the name of the branch it came from, as `Label: value`.
+
+For this to work the matching field must actually be switched on and shown on the target programme's
+form. If a value you expected has ended up in the note, that is usually why.
+
 ### Do not delete a transferred registration
 
-A transferred booking is cancelled at the source, not deleted, and that is
-deliberate. **Deleting one that carries payments takes real money out of your
-reporting** — and out of the receiving branch's picture of what the family has
-already paid.
+A transferred booking is recorded at the source as a **transfer**, not deleted, and that is
+deliberate. **Deleting one that carries payments takes real money out of your reporting** — and out
+of the receiving branch's picture of what the family has already paid.
 
-Delete only registrations that should never have existed: duplicates, or a booking
-created by mistake. Those are not the ones you would be transferring anyway.
+Delete only registrations that should never have existed: duplicates, or a booking created by
+mistake. Those are not the ones you would be transferring anyway.
 
-If the cancelled state at the source is a problem for how you count things, say so
-rather than working around it by deleting — the process was designed jointly with the
-networks using it and can be revisited.
+> **Transfers no longer count as cancellations.** Since 1 December 2026 the source booking carries the
+> reason *network transfer*, so your cancellation statistics show real unenrolments only. This was not
+> applied backwards: transfers completed before that date still appear as plain cancellations. If you
+> have been deleting transferred bookings to keep your numbers clean, you can stop.
 
 ---
 

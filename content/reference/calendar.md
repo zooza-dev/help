@@ -123,7 +123,7 @@ The make-up sessions management view shows all pending and completed make-up ses
 
 This view provides a centralized list of make-up sessions across all programmes and classes, allowing admins to track, approve, and manage make-up sessions.
 
-> **Note:** Make-up sessions are also accessible under **Reports & Insights → Reports → Sessions → Make-up sessions**.
+> **Note:** Make-up sessions are also accessible under **Reports & Insights → Sessions → Make-up sessions**.
 
 ## Printable Calendar (PDF Export)
 

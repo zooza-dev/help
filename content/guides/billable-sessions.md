@@ -1,5 +1,6 @@
 ---
-title: Billable sessions
+title: Billable sessions — what a class charges for
+description: Every session is charged for unless you mark it non-billable. How the per-session switch works, and what the planned number of sessions does now.
 slug: billable-sessions
 type: guides
 product_area: Classes
@@ -15,131 +16,165 @@ status: published
 source_legacy_path: legacy/0044_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: false
-last_converted: "2026-10-10"
-related_articles: ["payment-templates-creation","outstanding-amount","price-and-payment-setup","programmes-timetables-sessions-faq"]
+last_converted: "2026-12-06"
+related_articles: ["tracking-billable-sessions","payment-templates-creation","outstanding-amount","price-and-payment-setup","programmes-timetables-sessions-faq"]
 ---
 
-# Billable sessions
+# Billable sessions — what a class charges for
 
-In programmes using the **Booking for the full programme duration** type, a client pays for all sessions in the class when they enrol. However, the actual number of sessions in a class may not always match the number the client should pay for. The **billable sessions** feature lets you separate paid sessions from unpaid ones within a single booking.
+**A session is charged for unless you mark it non-billable.** That one switch, on the session itself,
+is the whole feature. Sessions you create are billable, so most classes need nothing set up at all.
 
-This is purely a billing feature — it has nothing to do with attendance. It controls how the booking price is calculated.
+This is a billing setting and has nothing to do with attendance. A non-billable session still runs,
+clients still book it and attend it — it simply does not enter the class price.
 
-## When to use billable sessions
+> **This changed on 1 December 2026.** Until then, typing a number into a class's *Billable sessions*
+> field quietly switched the class into a mode where only flagged sessions counted — and because new
+> sessions were created unflagged, classes regularly ended up pricing at **0**. The number no longer
+> touches the price. It has been renamed **Planned number of sessions** and is now only a plan you can
+> check your classes against. See [If your class still shows a price of 0](#if-your-class-still-shows-a-price-of-0)
+> if you set a class up the old way.
 
-- **Free bonus session** — You add an extra session to a class as a credit for a previously cancelled session. Without billable sessions, Zooza would divide the total price across all sessions (including the free one), lowering the unit price incorrectly.
-- **Make-up sessions** — A client books a make-up session in a class. This adds a session to the class that should not affect the price calculation for existing bookings.
+## Which sessions count
 
-In both cases, the class ends up with more sessions than originally planned. Billable sessions tell Zooza: "the client pays for X sessions, regardless of how many sessions actually exist in the class."
+- Sessions you add to a class are **billable**.
+- A copied class keeps whatever each session had in the original.
+- Marking a session non-billable takes it out of the price. The first time you do it Zooza explains
+  what it means: *"As long as a session is not billable, Zooza does not count it in the class price."*
+  Tick **Don't show this again** and it stops appearing.
+- A **coin icon** next to a session means it is charged for. No coin, no charge.
 
-## How to set it up
+## Make a session free
 
-Billable sessions are configured at three levels: programme, class, and session.
+Three ways in, same result:
 
-### 1. Programme level (default for all classes)
+**Several sessions at once — the fastest route.** Open the **Sessions** list, filter down to the ones
+you want and tick them. In **Choose actions → Bulk edit**, tick **Billable Sessions**; a **Billable
+session** switch appears underneath. Leave it on **Yes** to charge for them, or clear it to make them
+free. Then **Continue**. This works across classes, so a whole term's worth can be done in one pass.
 
-1. Go to **Programmes** → select the programme → **Edit Settings**.
-2. Open the **Price and payment** tile.
-3. Set the **Billable sessions** field to the number of sessions that should be paid for.
+![Bulk edit on the Sessions list with Billable Sessions ticked and the Billable session switch set to Yes](../../assets/images/sessions-bulk-edit-billable.png)
 
-This value becomes the default for all classes within the programme.
-![Screenshot — billable sessions](../../assets/images/billable-sessions-01.png)
+**One session in a list.** Click the coin icon on the session.
 
-### 2. Class level (override per class)
+**One session, from its detail.** Open the session → **Session Settings** → **Billable session**. The
+field says it plainly: *"A billable session counts in the class price. Switch it off for a session
+clients don't pay for."*
 
-1. Go to **Classes** → select the class → **Price and payment**.
-2. Set the **Billable sessions** field.
+![The Billable session switch at the bottom of a session's settings, with its explanation](../../assets/images/session-settings-billable.png)
 
-If a class has its own value, it overrides the programme-level setting. This allows individual classes to have a different number of billable sessions.
+You can also ask your [Zooza AI connection](../setup/claude-plugin.md) to make named sessions
+non-billable.
 
+Whichever route you take, check one booking's amount afterwards to confirm it came out as you expected.
 
-> **Important:** If the programme has billable sessions set (e.g. 12) and the class value is 0, the programme value is used. You cannot set a class to 0 billable sessions when the programme has a non-zero value.
+### When you would want a free session
 
-![Screenshot — billable sessions](../../assets/images/billable-sessions-02.png)
+- A **bonus session** added as compensation for one that was cancelled. Without marking it, the class
+  price would be spread across one more session than the client agreed to pay for.
+- A **make-up session** added into a class for someone from another group, which should not change what
+  the existing clients pay.
 
-### 3. Session level (mark individual sessions)
+## Cancelled sessions and replacements
 
-Each session must also be marked as billable or not billable:
-1. **When creating sessions** — check the **Billable** checkbox.
-	![Billable checkbox when creating sessions](../../assets/images/how-to-create-paid-events-04.png "Billable checkbox on session creation")
+Cancelling a session does not change whether it is charged for.
 
-2. **On an existing session** — open the session detail → **Session settings** → toggle the **Billable session** field.
-	
-   ![Screenshot — billable sessions](../../assets/images/billable-sessions-03.png)
-   ![Billable session detail](../../assets/images/how-to-create-paid-events-06.png "Session detail showing billable status")
+- A session you cancel **without** a replacement stays in the price. If you do not want to charge for
+  it, mark it non-billable as well — cancelling alone is not enough.
+- When you cancel **with a replacement date**, the replacement takes the charge over and the cancelled
+  session stops counting, so the pair is never counted twice.
 
-## How it works
+Before 1 December 2026 a cancelled session and its replacement were both counted. New bookings on
+classes that have one now come out slightly lower, which is the correct figure. Bookings already made
+are untouched.
 
-For the setup to work correctly, all three levels must be aligned. If you set 10 billable sessions on the programme, you need exactly 10 sessions marked as billable at the session level.
+## Planned number of sessions
 
-### "The first session should be a free trial and the other 36 paid"
+This is the field that used to be called *Billable sessions*. It is now a plan, not a price input:
 
-Do not try to build this with billable sessions alone. Unmarking the first session does not turn it into a trial — it only removes it from the price calculation, and the client still books the whole class.
+> Optional. How many sessions this class should deliver, for example a package of 12 lessons. Leave
+> empty to use the programme's number. **It does not change the price.**
 
-A trial is a **separate setting on the programme**, not a property of a session:
+You will find it in:
 
-1. Set **billable sessions** to the number the client pays for — 36 in a 37-session class.
-2. Go to **Programmes → programme → Settings** and switch the trial on, with a free trial limited to **1** session.
-3. Clients register for the trial first. They pay nothing at that point.
-4. After the trial they receive an invitation to join the full class, and that is where payment starts.
-5. Once you no longer want to take trial bookings, switch the trial off on the programme.
+- **Classes → class → Price and payment**, under the class price and registration fee. The link
+  **When to use the planned number** next to it opens the programme's own explanation.
 
-The two settings do different jobs: the trial controls **how a client gets in**, billable sessions control **what they are charged for**. See [Trial sessions](../setup/trial-sessions.md).
+  ![The Price and payment card on a class, with the planned number of sessions below the programme price and registration fee](../../assets/images/planned-number-of-sessions-class.png)
 
-**Why billable sessions alone give you the wrong outcome here.** Set the class to 36 billable and leave the 37th unmarked, and the client books the whole class: they owe for 36 sessions **up front** and have 37 available to attend. Payment is mandatory from the start, so the "free" first session is not free — it is bundled into a bill they have to settle before they have decided whether to continue.
+- **Programmes → programme → Settings → Price and payment** — the default for every class in the
+  programme. Leave the class's own number empty and this one is used.
 
-A free trial is the opposite shape. They attend one session, pay nothing, and only then choose. If you do not want to charge for the first session, that is the setting you want.
+  ![The programme's Price and payment drawer with the planned number of sessions at the bottom](../../assets/images/planned-number-of-sessions-programme.png)
 
-### "I set the number but nothing happened"
+- The new-class wizard, and **Classes → Bulk edit** for many classes at once.
 
-This is the most common problem with the feature, and it is not a fault.
+It appears only on programmes where the client pays for the whole term up front.
 
-Setting the count on the class only declares **how many** sessions are paid. It does not decide **which** ones — you still have to mark them. Until you do, the two halves disagree and Zooza cannot calculate a price.
+### What Zooza does with it
 
-The reason it behaves this way is worth holding on to, because it explains the whole feature: **by default Zooza treats every session as paid.** The moment you tell a class it has a set number of paid sessions, you switch it out of that default and into a mode where a session counts only if it carries the flag. So the setting does not add a rule on top of the old behaviour — it replaces it. A class with "10 paid sessions" and nothing flagged has, as far as pricing is concerned, no paid sessions at all.
+It compares the number you planned with the sessions the class actually has — all of them, billable
+or not:
 
-To fix it on a class where the sessions already exist:
+- **Class progress** on the class list and class detail shows sessions held out of sessions scheduled,
+  with the planned number in brackets.
+- A notice on the class says *"This class has 2 more sessions than planned"* or *"...2 fewer sessions
+  than planned"*.
+- The class list filters **More sessions than planned** and **Fewer sessions than planned** find them
+  in bulk.
 
-1. Go to the **sessions list** for the class.
-2. Select the sessions that should be paid (use the checkboxes).
-3. Use the **bulk action** toolbar to mark them as billable.
+Cancelled sessions are not counted as delivered.
 
-Each billable session then shows a money symbol in the list. Count those symbols — the total must equal the number on the class.
+See [Tracking billable sessions](viewing-billable-sessions.md) for where each of those appears.
 
-> If you set the count but marked nothing, the booking price comes out as exactly **0**. See [Outstanding amount](outstanding-amount.md) for the other causes of a zero price.
+## If your class still shows a price of 0
 
-### Changing the number across many classes at once
+Classes set up the old way — a number typed in and no session marked billable — were deliberately left
+exactly as they were on 1 December, so that no price moved overnight. They still calculate as **0**.
 
-You do not have to open each class. Go to **Classes**, tick the classes you want, and use **Bulk edit** — **Billable sessions** is one of the fields you can set for the whole selection, alongside instructor, venue, price, registration fee, billing period and extra capacity.
+To fix one yourself: open the class's **Sessions**, select them all and bulk-edit them to Billable.
+Then check a booking's amount. If you have many such classes, write to
+[support@zooza.online](mailto:support@zooza.online) and we will repair them company-wide and show you
+what changes before anything is written.
 
-Useful when a term is shortened, or when a programme is sold as a fixed number of paid sessions and that number changes for every class at once.
+Either way, only future calculations change. Amounts already charged on existing bookings stay as they
+are, so if a booking should now owe more, you adjust that booking yourself.
 
-> Bulk edit sets the **number**. It does not mark which sessions are billable — that is still per class, as above.
+## Price per session
 
-### Adding sessions to a class
+On programmes where you enter one total price for the class and use no payment plan, Zooza works out
+the price per session by dividing the class price by the number of **billable** sessions.
 
-When you add sessions to a class that has billable sessions configured, the **Repetition frequency** field automatically pre-fills with the number of missing billable sessions. For example, if the class should have 5 billable sessions but only has 2 marked, the field suggests 3.
+**Example:** a class costs 120 EUR and has 15 sessions, 3 of them marked non-billable. The price per
+session is 120 ÷ 12 = 10 EUR, not 120 ÷ 15 = 8 EUR.
 
-![Repetition frequency pre-fill](../../assets/images/how-to-create-paid-events-08.png "Repetition frequency field pre-filled based on billable sessions")
+Pay-as-you-go programmes already carry a fixed price per session, so nothing is derived.
 
-### Billable toggle on new sessions
+If you change which sessions are billable while a programme is running, check the class price too —
+the two are worked out from each other.
 
-Once billable sessions are configured, a checkbox appears when creating new sessions, letting you mark them as billable or not. You can also toggle the billable status using the billing icon on existing sessions.
+## Adding sessions to a class
 
-![Billable toggle icon](../../assets/images/how-to-create-paid-events-10.png "Billing icon to toggle billable status on sessions")
+When a class has a planned number set, the session creator pre-fills how many sessions to add with the
+difference: planned, minus the sessions already scheduled. A class planned for 12 that has 9 suggests 3.
 
-## Unit price calculation
+## "The first session should be a free trial and the rest paid"
 
-When billable sessions are set on a class, Zooza calculates the unit price (price per session) using the billable session count instead of the total number of sessions.
+Do not build this by marking the first session non-billable. It takes that session out of the price,
+but the client still books the **whole class** and still owes for the rest up front — so the "free"
+first session is bundled into a bill they have to settle before they have decided whether to continue.
 
-**Example:** A class costs 120 EUR and has 15 sessions total, but only 12 are billable. The unit price is 120 / 12 = 10 EUR per session (not 120 / 15 = 8 EUR).
+A trial is a separate setting on the programme:
 
-This applies only to programmes using **Booking for the full programme duration**. Pay-as-you-go programmes already use a fixed unit price per session.
+1. Go to **Programmes → programme → Settings** and switch the trial on, limited to **1** free session.
+2. Clients register for the trial first and pay nothing.
+3. After the trial they are invited to join the full class, and that is where payment starts.
+4. Switch the trial off on the programme once you no longer want trial bookings.
 
-### Changing billable sessions mid-programme
-
-If you change the number of billable sessions during a running programme, you must also update the programme/class price accordingly. Otherwise the unit price calculation will be incorrect.
+The two settings do different jobs: the trial controls **how a client gets in**, the billable switch
+controls **what they are charged for**. See [Trial sessions](../setup/trial-sessions.md).
 
 ## Related
 
-- [Tracking billable sessions](viewing-billable-sessions.md) — how to view and monitor billable session status across classes.
+- [Tracking billable sessions](viewing-billable-sessions.md) — where the coin icon, the progress bar and the planned-number filters appear.
+- [Outstanding amount](outstanding-amount.md) — the other reasons a booking comes out at zero.

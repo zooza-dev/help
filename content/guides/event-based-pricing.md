@@ -29,7 +29,7 @@ When a client registers, Zooza counts the sessions that are still in the future 
 
 **Example:** Unit price £10, class has 12 sessions remaining → client pays £120. A second client who registers when 6 sessions are left pays £60.
 
-If the class has a **billable sessions** override set (a fixed number of sessions to bill regardless of actual schedule), Zooza uses that override instead of counting future sessions directly.
+Only sessions that are **charged for** are counted. Every session is charged for unless you mark it non-billable, so normally that is all of them. A class's **planned number of sessions** does not come into it — that number is a plan you can check the class against, not a price input. See [Billable sessions](billable-sessions.md).
 
 ---
 

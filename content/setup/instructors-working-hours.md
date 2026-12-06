@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0066_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-10-17"
+last_converted: "2026-12-04"
 related_articles: ["settings-hub", "user-roles", "instructor-access-faq", "instructor-substitution"]
 ---
 
@@ -74,7 +74,7 @@ Recording an absence is only half the job, and this is where people get stuck: *
 So it is two steps, in this order:
 
 1. **Record the absence.** Go to **Instructors → their profile → Working hours** and add an absence covering the dates. Future scheduling will now route around them.
-2. **Reassign the sessions that already exist.** Open the sessions list for the affected classes, select the sessions in that date range, and change the instructor in bulk. See [Change an instructor](../guides/change-instructor.md).
+2. **Reassign the sessions that already exist.** Open the sessions list for the affected classes, select the sessions in that date range, and change the instructor in bulk. See [Class detail](../reference/class-detail.md) for changing the instructor on a class or in bulk on sessions.
 
 If the cover is temporary and you want the instructor to arrange it themselves, use a [substitution request](../guides/instructor-substitution.md) instead of reassigning — the session keeps its original instructor and records who covered it.
 

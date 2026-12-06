@@ -48,6 +48,27 @@ When **Enable automatic invoice generation** is checked, Zooza generates invoice
 
 Both triggers are on by default when you enable automatic invoicing. You can turn each off independently if your accounting workflow doesn't need that event.
 
+### Which paid orders to invoice automatically
+
+Under the toggle, **Which paid orders to invoice automatically** decides what the triggers apply to:
+
+| Option | What Zooza invoices automatically |
+|---|---|
+| **Course bookings and product orders** | Everything. This is the default and matches how Zooza has always behaved. |
+| **Course bookings only** | Course registrations. Paid product orders are left alone. |
+| **Product orders only** | Product orders. Paid course registrations are left alone. |
+
+Use it when you already invoice one of the two some other way, so customers do not receive two
+invoices for the same thing.
+
+Two things to know:
+
+- **Down payments apply to course bookings only.** Choose *Product orders only* and the two
+  down-payment settings are hidden, because they can never fire. Their values are kept for when you
+  switch back.
+- **It only governs automatic invoicing.** Generating an invoice by hand from a booking or an order
+  works whatever you pick here.
+
 - A single booking can produce multiple invoices (e.g., one per instalment, or deposit + final).
 - If a client pays 50 EUR now and 30 EUR later, each trigger fires separately.
 

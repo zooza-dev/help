@@ -43,17 +43,14 @@ The most common cause by far. If the class was free — or the price had not bee
 **2. Is the class price actually set, or set to 0?**
 A class price of **0 is treated as "not set"**, and Zooza falls back to the programme price. This means you cannot make one class free inside a paid programme by typing 0 into it. To run a genuinely free class, either set the whole programme to 0, or put that class in its own programme priced at 0.
 
-**3. Does the class have a paid-sessions counter with no paid sessions behind it?**
-This is the most common cause of a price of exactly 0 on an otherwise correct setup.
+**3. Was the class set up with a paid-sessions counter and no paid sessions behind it?**
+This is the most common cause of a price of exactly 0 on an otherwise correct setup, and it only affects classes created before 1 December 2026.
 
-If the class says it has, for example, **13 billable sessions**, but not one session is marked as billable, Zooza has nothing to multiply — so the price comes out as 0. The counter and the sessions have to agree.
+Until that date, typing a number into a class's *Billable sessions* field switched the class into a mode where only flagged sessions were priced — and new sessions were created unflagged. A class with **13 billable sessions** and not one session marked therefore calculates a price of exactly 0.
 
-Two ways out, and you only need one:
+The number no longer works that way and new classes cannot end up in this state. Classes already in it were deliberately left untouched, so they still price at 0 until someone fixes them.
 
-- **Mark the sessions as billable** — you can do this now, in bulk, from the sessions list.
-- **Reset the counter on the class** to 0, so the price is calculated from all sessions.
-
-If every session is paid, do not use billable sessions at all. The feature exists to *exclude* sessions from the price; setting it equal to the session count adds a way to get it wrong for no benefit. See [Billable sessions](billable-sessions.md).
+**The fix:** open the class's sessions and bulk-mark them as billable. The number on the class — now called **Planned number of sessions** — can stay where it is; it no longer affects the price. Then check a booking's amount. See [Billable sessions](billable-sessions.md).
 
 > Worth checking if you used the AI assistant to set up classes. It has been known to fill in the paid-sessions counter without being asked, which produces exactly this symptom across a whole term of classes at once.
 
@@ -77,6 +74,6 @@ An outstanding amount that should not be 0 is almost always traceable to one of 
 |---|---|
 | **Programme type** | Does the type charge at enrolment at all? Pay-as-you-go and lead collection do not. |
 | **Payment template** | Is one active, does it match the collection mode, and when does it first bill? |
-| **Class / group settings** | Price set and not 0, and the billable-session counter consistent with the sessions (step 3 above). |
+| **Class / group settings** | Price set and not 0, and — on classes built before 1 December 2026 — at least one session marked billable (step 3 above). |
 
 Between those three you will find it. Contact support with the class and registration links only once you have ruled all three out — and say which you checked, because that is what turns it into a five-minute answer rather than a diagnosis from scratch.
