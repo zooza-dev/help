@@ -17,3 +17,19 @@ help/
 # Weekly intake intermediates (raw customer messages -- regenerated each run).
 # The baseline state file is tracked on purpose: losing it re-reports every spec.
 build/intake/
+
+# Reports built from raw Intercom conversations. THIS REPOSITORY IS PUBLIC, so
+# anything carrying a customer's words, name or email address must stay out of it.
+# build/intake/ above was already excluded for this reason; these are built from
+# the same material and were not, which is how 141 customer email addresses ended
+# up on a public remote (found 2026-12-13). Regenerate them locally each run.
+build/reports/weekly-intake-*.md
+build/reports/weekly-review-*.html
+build/reports/ingest-conversations.jsonl
+build/reports/ingest-condensed.jsonl
+build/reports/human-why.*
+build/reports/why-classified.json
+build/reports/ai-answered-still-human.*
+build/reports/bot-quality-review-*.md
+build/reports/intercom-june-2026-*.md
+build/reports/zooza-onboarding-ux-brief.md
