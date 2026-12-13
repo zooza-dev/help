@@ -1,0 +1,10 @@
+# Senders whose email threads the weekly run should read.
+# One address per line. Blank lines and # comments are ignored.
+#
+# Copy this file to email-senders.txt and fill in the real addresses. The real
+# file is gitignored on purpose: this repository is public and these are real
+# people. Keyword search does not work for this step, because the mailbox is
+# mostly no-reply booking notifications, so the list has to be by sender.
+#
+# owner@example-franchise.co.uk
+# techsupport@zooza.online

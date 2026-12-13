@@ -33,12 +33,26 @@ SPEC_REPOS = ["api-v1", "app", "widgets-v1"]
 
 # Client threads worth reading. Keyword search returns mostly no-reply booking
 # notifications, so the allowlist is by sender.
-EMAIL_SENDERS = [
-    "client4@redacted.invalid",
-    "client2@redacted.invalid",
-    "client1@redacted.invalid",
-    "techsupport@zooza.online",
-]
+#
+# The addresses live OUTSIDE this repository, because this repository is public and
+# they are real people. Put one address per line in scripts/intake/email-senders.txt
+# (gitignored; see email-senders.txt.example). Blank lines and # comments are ignored.
+SENDERS_PATH = os.path.join(os.path.dirname(__file__), "email-senders.txt")
+
+
+def load_email_senders():
+    if not os.path.exists(SENDERS_PATH):
+        return []
+    out = []
+    with open(SENDERS_PATH) as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if line:
+                out.append(line)
+    return out
+
+
+EMAIL_SENDERS = load_email_senders()
 
 
 def load_state():

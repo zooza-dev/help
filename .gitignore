@@ -33,3 +33,15 @@ build/reports/ai-answered-still-human.*
 build/reports/bot-quality-review-*.md
 build/reports/intercom-june-2026-*.md
 build/reports/zooza-onboarding-ux-brief.md
+
+# Real client email addresses for the weekly run. Public repo — see the example file.
+scripts/intake/email-senders.txt
+
+# Captures of real production screens: client lists, team lists, communication
+# history, orders. Purged from history on 2026-12-13 for the same reason as
+# build/reports above. app-map.yml itself is generated from the app's own source
+# and stays tracked.
+build/app-map/text/
+build/app-map/screens/
+build/app-map/review-*.md
+build/ingest/
