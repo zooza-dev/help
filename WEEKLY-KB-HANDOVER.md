@@ -1,7 +1,16 @@
 # Handover — the weekly knowledge-base run
 
-Written 2026-12-04 for the next session picking this up. Everything below is
-true of the repo as of commit `64f604b` on `main`.
+Written 2026-12-04, updated 2026-12-13. Everything below is true of the repo as
+of commit `ac0cae3` on `main`.
+
+> **THIS REPOSITORY IS PUBLIC.** Found on 2026-12-13: 31 files under
+> `build/reports` held raw Intercom material — 141 customer email addresses with
+> names, booking numbers and what people wrote to support. `build/intake/` was
+> already excluded for that reason; the reports built from it were not, so every
+> weekly run published another batch. They are now untracked and gitignored
+> (`3609458`), but **they are still in the history** and need a proper purge plus
+> a cache drop from GitHub. That is Michal's call. Until then: never commit
+> anything under `build/reports` without grepping it for `@` first.
 
 Repo: `/Users/michaldodok/help`
 Live site: https://help.zooza.online — pages are `help.zooza.online/<area>/<slug>/`,
@@ -74,28 +83,20 @@ job fails harmlessly; ignore it.
 
 `scripts/intake/.weekly_state.json` is the watermark. It says:
 
-- last run: **2026-11-20**, window **2026-11-13 → 2026-11-19**
-- **13 conversations carried forward** — these are ones where no human ever
-  answered, so they stay in the queue until someone decides. Oldest is
-  2026-10-26. They will reappear automatically on the next prep run.
+- last run: **2026-12-13**, window **2026-12-04 → 2026-12-12**
+- **15 conversations carried forward** — nobody has answered these, so they stay
+  in the queue. Oldest is 2026-11-17. They reappear automatically on the next
+  prep run.
 
 Raw Intercom conversations are on disk at
 `/Users/michaldodok/help_ingest/intercom/<YYYY-MM-DD>/conversation-<id>.json`,
-covering up to **2026-11-20** — and 2026-11-20 itself holds only one file, so treat
-2026-11-19 as the last complete day. **The next run therefore has to backfill
-2026-11-20 onwards before it prepares anything**; `window_for()` widens the window
-automatically rather than skipping the gap, so the queue will ask for every one of
-those days.
+complete through **2026-12-12**.
 
-`scripts/fetch_intercom.py --days N` pulls them, at roughly 10 seconds per
-conversation — a two-week gap is tens of minutes, a 35-day one about two hours. Run
-it in the background, never in the foreground (the shell kills a foreground command
-at 120 seconds), and check the day directories are all present before moving on.
+Run the fetch first and pass `--no-fetch` to the prep — the reasons are above. A
+nine-day window took about seven minutes in the background on 2026-12-13.
 
 `INTERCOM_TOKEN` lives in `/Users/michaldodok/help/.env`. `.env` and
-`build/intake/zooza-session.json` are credentials and must never be committed. Both
-are now in `.gitignore` — `.env` was *not* until 2026-12-04, so older local
-checkpoint refs may still contain it (nothing on `origin`).
+`build/intake/zooza-session.json` are credentials and must never be committed.
 
 ## 4. The last month, analysed — read these two before changing anything
 
@@ -201,29 +202,46 @@ grep -rn "Settings → Settings\|Billing & Settings\|Team & Team" content/
 
 Waiting on Michal (asked, not yet answered):
 
-1. Should a ticket be filed for the payment-template preview? The
-   *Payment created → N days → Due date* strip prints the raw setting, so an
-   account left at 0 draws both dates on the same day while the instalment is
-   really created 15 days earlier. Documented as a caveat for now in
-   `/Users/michaldodok/help/content/guides/payment-templates-creation.md`.
+1. **The public-repo history purge** — see the banner at the top. 141 customer
+   email addresses are still readable from older commits.
 2. Should the "split payment plan includes buyer-managed products" change
    (API-20261118-007, marked `changelog: exclude`) go into the split-payment
    section?
 3. Merge the two programme FAQs? `content/faq/programmes.md` (1,900 words) and
    `content/faq/programmes-timetables-sessions-faq.md` (5,300 words) overlap at
-   0.77 on their shared questions. This is a merge, not an edit, so it needs his
-   yes.
+   0.77 on their shared questions. A merge needs his yes.
 4. Mine real customer phrasings from Intercom into `article-intents.yml`? Can be
-   generated automatically; he wants to review them before they land.
+   generated automatically; he wants to review them first. (The 2026-12-13 run
+   added this week's phrasings to `terminology.yml` by hand instead — SK, CZ, RO.)
+5. Three screenshots are still missing, from 2026-12-06: the "Sessions are now
+   billable by default" notice, the booking form's "Pay the full amount / Pay
+   deposit" choice, and the invoicing settings radio group at
+   `#settings/invoice_settings`.
+
+Answered in the 4-12 December window, and now written up — do not re-ask these:
+
+- The payment-template date strip and what `0` means. A human confirmed it:
+  the field is "days until a booking is marked unpaid", `0` behaves as **15**, the
+  lowest useful value is 1, and the email can never go out on the due date itself.
+  Written into `payment-templates-creation.md` and the dictionary.
+- `COURSE_*` vs `EVENT_*`: the rule is in `dynamic-tags.md`, including the
+  cancellation-confirmation case. Closed.
 
 Agreed work, no decision needed — just not done yet:
 
-- Write up the nine undocumented behaviours from §4.3.
-- Add the `COURSE_*` / `EVENT_*` rule to the dynamic-tags guide.
+- Write up the nine undocumented behaviours from §4.3. **Three of the nine were
+  closed on 2026-12-13** (the make-up credit's per-booking scope, the make-up
+  ceiling, and the membership plan stopping at the class end).
 - Rewrite the instructor-roles articles to separate session role from user role,
   and to state that financial visibility is company-wide.
 - Give the four invoicing-integration setup pages (Oblio, SmartBill, Számlázz,
-  Fakturoid) one shared skeleton.
+  Fakturoid) one shared skeleton. SmartBill and Fakturoid both gained sections on
+  2026-12-13, so the skeleton has drifted further apart, not closer.
+- `api-docs` is stale — `feature/widget-design-gallery`, 38 behind main, last
+  touched 13 November, while the published API-keys article sends readers to
+  docs.zooza.online.
+- `deploying-zooza-on-website.md` still shows the old WordPress UI in its detailed
+  steps; steps 3 and 4 of the Publish wizard were collapsed in the screenshot.
 
 Older carry-over, still unresolved:
 
@@ -258,13 +276,29 @@ Older carry-over, still unresolved:
 
 ## 9. What the last two commits did
 
-- `6712906` — published the payment-template date strip screenshot with an
-  explanation of why it reads 0 days, and recorded the caveat in the dictionary.
-- `64f604b` — retired `content/guides/payment-tile-on-booking.md` (a strict
-  subset of `edit-payment-on-booking.md`) with redirects; de-duplicated the two
-  booking FAQs, which were hiding a seven-month-old contradiction about whether
-  an admin can make a trial booking (the app says yes, via **Convert to trial**,
-  and that action is irreversible); and corrected 126 menu paths and labels
-  across 63 articles against the app map.
+- `3609458` — untracked the 31 `build/reports` files holding raw Intercom
+  material and gitignored the patterns. Files are untouched on disk. Half a fix;
+  see the banner at the top.
+- `ac0cae3` — the 4-12 December week. 105 conversations, 72 answered by a human.
+  **Six published answers were wrong**, two of which the assistant had been
+  repeating to customers: the make-up scope ("there is no setting" — there is,
+  *Only the class the client is enrolled in*), the membership unit price
+  (documented as monthly, actually per session — one customer saw €3,243 where
+  €69/month was meant), automatic invoicing ("every time a payment is marked
+  paid" — only payments Zooza recorded itself), a membership plan billing past
+  the class end (it stops, and does not restart when the class is extended),
+  *Scheduled for* defined as a session date in two reference pages, and the
+  payment-template Clients switch described as affecting existing plans.
 
-Both are pushed. `npm run build` was green at that commit.
+  Everything claimed was checked against the code before publishing:
+  `Credit::__registered_events`, `Pay_As_You_Go::aliquot_factor_for` and
+  `calculate_tail_period_for`, `Payment::update_order_status` (`$origins`),
+  `Products_Inventory::available_stock`, `__zooza_cron_offline_charge.php`,
+  `Cron\Payment_Reminders::COVERED_STATUSES`, `Report_Trainer` and the widget
+  SDK's cookie names.
+
+Both pushed. `seo_check`, `validate_kb` and `npm run build` were all green at
+`ac0cae3`.
+
+Specs stamped `docs_communicated: "2026-12-13"`: api-v1 `ed34fa536` (five) and
+app `b34c75e6` (five). Dictionary: sdd-workflow `55e976d`.
