@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-13"
+last_converted: "2026-12-13"
 ---
 
 # Payments and Billing FAQ
@@ -465,7 +465,59 @@ Correcting it in your invoicing system has no effect on the Zooza booking — th
 
 ## What is the difference between automatic and manual invoice generation?
 
-**Automatic** — Zooza generates an invoice every time a payment status changes to "paid" on a booking. A single booking can produce multiple invoices if the client pays in instalments. **Manual** — you generate invoices one at a time from the booking detail. You can use both: leave automatic generation off during setup, and generate invoices manually or enable it later.
+**Automatic** — Zooza issues the invoice itself, emails it to the client with the PDF
+attached, and files it in their profile. **Manual** — you generate invoices one at a time from
+the booking. You can use both: leave automatic generation off while you set up, and switch it
+on later.
+
+## Automatic invoices only cover payments that arrived automatically
+
+This is the answer to "automatic invoicing works sometimes and not others", and it is not
+intermittent at all — it is this rule.
+
+An invoice is issued automatically only when Zooza itself recorded the money:
+
+| How the payment arrived | Automatic invoice? |
+|---|---|
+| Card or payment gateway | **Yes** |
+| Direct Debit | **Yes** |
+| Matched from a bank statement, bank connection or the email parser | **Yes** |
+| Imported from a CSV statement | **Yes** |
+| **You ticked it as paid in the admin** | **No** |
+
+A payment you record by hand stays outside automatic invoicing. Nothing is issued and nothing
+is sent, unless you ask for the invoice at the moment you record it or generate it afterwards
+from the booking.
+
+> **So if your invoices are patchy, check how those payments got onto the bookings.** An
+> account where the office marks transfers off by hand will have invoices for its card payers
+> and none for everybody else — which looks like a broken feature and is a working one.
+>
+> The fix is usually to stop recording transfers by hand: connect the bank, or set up the
+> email parser, and the payments then arrive as automatic ones and invoice themselves. See
+> [Inbound payments](../guides/inbound-payments.md).
+
+## When exactly does the automatic invoice go out?
+
+Two moments, each its own switch under **Settings → Billing & Payments → Invoices**, in the
+**Automatic invoice generation upon payment** block (which starts with **Enable automatic
+invoice generation** — without that nothing below it applies):
+
+| Switch | When it fires |
+|---|---|
+| **Debt is fully paid** | When the booking has nothing left outstanding |
+| **Down payment is paid** | When the deposit lands, before the rest is due |
+
+**Only the first is the normal case.** An invoice is issued when the booking owes nothing —
+so on an instalment plan that is once per instalment, each time the balance returns to zero,
+and a booking can therefore carry several invoices. A deposit on its own does **not** produce
+an invoice unless you turn the second switch on.
+
+That is the other half of "we paid a deposit and got no invoice". The money is there; the
+trigger was not asked for.
+
+> You can also restrict automatic invoicing to course bookings only, or to product orders
+> only. See [Which paid orders to invoice automatically](../setup/billing-and-invoicing.md).
 
 ## Does Zooza support credit notes or debit notes?
 

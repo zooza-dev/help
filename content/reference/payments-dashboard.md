@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-09"
+last_converted: "2026-12-13"
 related_articles: ["payment-pairing","inbound-payments","outstanding-amount","reports-dashboard"]
 ---
 
@@ -209,8 +209,8 @@ Each row shows:
 |---|---|
 | Checkbox | Select for bulk actions. |
 | `Customer` | Booking number and client name (clickable link). |
-| `Scheduled for` | Date the payment is scheduled for. |
-| `Due date` | Payment due date. |
+| `Scheduled for` | The day Zooza starts collecting the payment. For Direct Debit it is a few days before the due date, to allow for bank processing. |
+| `Due date` | The last day for the money to arrive. |
 | `Status` | "Processed" or "Scheduled". |
 | `To be paid` | Amount to be paid. |
 

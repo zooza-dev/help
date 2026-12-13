@@ -11,7 +11,8 @@ status: "published"
 source_legacy_path: "legacy/0060_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-09-21"
+last_converted: "2026-12-13"
+related_articles: ["managing-instructors","instructor-substitution","billable-sessions","instructor-attendance-management"]
 ---
 
 # Setting the rate/reward for instuctors
@@ -109,3 +110,32 @@ Don´t forget that everything orange in Zooza is clickable and can redirect you 
 Here you can jump to the programme, class or to the required session.
 
 ![Here you can jump to the programme, class or to the required session](../../assets/images/instructor-rate-reward-18.png)
+
+### Billing an instructor for one programme only
+
+There is no filter by programme or by class in the report itself. **Download** is the way
+round it, and it takes about a minute.
+
+The Excel you get has **one row per session**, and each row carries the programme name, the
+class name and the amount to be paid. So:
+
+1. Set the period and click **Download**.
+2. In Excel, turn on the filter (**Data → Filter**).
+3. Filter the programme or class column to the one you are billing.
+4. Total the payout column with `SUBTOTAL`, which adds only the rows the filter left visible.
+
+Worth knowing before you build a process on it: if instructors are invoicing you per
+programme, they have to do that filtering themselves every month. Many will not. A
+lower-friction arrangement is to decide the groupings yourself — "these programmes are
+package A" — and have them invoice the package, which keeps the definition of what is in it
+with you rather than in each instructor's spreadsheet.
+
+> A filter inside the report has been logged as a request. Until it exists, the export is the
+> answer.
+
+### Non-billable sessions still appear, and still pay
+
+A session you marked non-billable is free for **clients**. It is not free for you: the
+instructor on it is paid their normal rate, and the session appears in the report like any
+other, with a column showing that it was non-billable. See
+[Billable sessions](../guides/billable-sessions.md).

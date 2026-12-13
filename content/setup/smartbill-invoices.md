@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0101_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-09-04"
+last_converted: "2026-12-13"
 ---
 
 # SmartBill Integration
@@ -100,6 +100,28 @@ To number some invoices in a different SmartBill series — for example summer c
 **CIF mismatch** — The CIF entered in Zooza must match your SmartBill account exactly. A mismatch will cause invoice creation to fail.
 
 **Invoice count limit** — The number of invoices you can issue depends on your SmartBill subscription plan.
+
+**e-Factura fails with "Judet client incorrect"** — SmartBill needs the client's **county**
+(*judet*) as its own field before it will send an invoice to SPV, and **Zooza does not send
+the county separately.** SmartBill accepts some addresses anyway and rejects others, so you
+get a mix: a green tick on some invoices and a red X on others, from the same settings.
+
+This is a gap on Zooza's side. Nothing was filled in wrongly by you or by the parent.
+
+**The X is the e-Factura status, not the payment status.** Check before you start chasing
+money: an invoice can be marked paid (*INCASATA*) in SmartBill and still carry the X because
+only the SPV submission failed.
+
+**To fix an invoice that has already failed**, do it in SmartBill:
+
+1. Open the invoice and click **Corecteaza erori**.
+2. Click **Corecteaza** next to *Judet client incorrect*.
+3. Choose the county (for example *Bucuresti*) and click **Salveaza**.
+4. Send the e-Factura again.
+
+A change so that the registration form collects the county and Zooza passes it on is being
+prepared. It touches the form, the stored address and the invoicing, so there is no date yet.
+Until it ships, the correction above is the way to handle any invoice that fails.
 
 ---
 

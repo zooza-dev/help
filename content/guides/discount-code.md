@@ -11,7 +11,8 @@ status: "published"
 source_legacy_path: "legacy/0090_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-02-11"
+last_converted: "2026-12-13"
+related_articles: ["discount-types","loyalty-sibling-discount","payment-correction-vs-refund","trash-and-restore"]
 ---
 
 # Discount code
@@ -104,3 +105,26 @@ Discount level
  ![In order to see the discount code overview click on the name of the discount code](../../assets/images/discount-code-15.png)
 3. You will then see a detailed code report – setup detail, insight graph and list where the code was used.
  ![You will then see a detailed code report – setup detail, insight graph and list where...](../../assets/images/discount-code-16.png)
+
+### The code says it was used, but the list is empty
+
+A real and specific cause: **the booking it was used on has been deleted.**
+
+The code's own counter remembers that it was redeemed. The list underneath shows the
+redemptions — and until December 2026 it left out any redemption whose booking or order had
+since been deleted. So a code could read "used once" above an empty table, with no way to see
+where the discount had gone or whether it had been applied twice.
+
+**That is fixed.** Uses on deleted records are now listed like the rest, marked **Booking
+deleted** or **Order deleted**. The names are shown but are not links, because there is
+nothing left to open.
+
+> **The list and the "Used" figure above it can disagree, and that is intended.** The
+> insights count only live bookings. Deleting a booking is a deliberate act of removing it
+> from your reporting, so the discount goes with it — while the usage list still shows you
+> what happened, which is what you need when a parent says they used a code and you cannot
+> find it.
+
+If you need the booking itself back rather than just the record, check
+[Trash and restore](trash-and-restore.md) — restoring the booking brings its discount back
+into the reports too.

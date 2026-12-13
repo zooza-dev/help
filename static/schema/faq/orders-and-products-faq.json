@@ -62,6 +62,30 @@
     },
     {
       "@type": "Question",
+      "name": "A sold-out size can still be ordered — stock says 0",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because 0 does not mean \"none left\". It means \"do not track stock at all\".\n\nLeave the quantity at 0 and Zooza treats the item as unlimited: every size stays selectable\nhowever many you have sold. That is the right default for a service or a download, and the\nwrong one for a shelf of hoodies.\n\nTo close a size off, set its stock to the number you have already sold. Three sold, stock\n3, nothing left to sell — the size stops being offered. Setting it to 0 to mean \"sold out\"\ndoes the opposite of what you want.\n\nThe field is Available quantity in stock on the item, inside the product.\n\nOnce a real number is in there, Zooza counts down with each sale and withdraws the size\nwhen it reaches zero — which is the behaviour people expect from 0 in the first place.\n\nFranchise networks: each branch enters its own stock per size and sees its own sales, so one\nbranch running out does not affect another."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a product use a different billing profile from my courses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if your account is on the new billing model. Open the product, go to its payment\nsection, and pick the billing profile — and with it the bank account — that product's money\nshould be invoiced under.\n\nUntil December 2026 orders and products always used the company's default profile, whatever\nthe courses did. That is what changed.\n\nIf you do not see a profile picker on the product, your account is still on the older\ninvoice-profile model, where only the default applies to products. Ask support to move you\nacross.\n\nThe picker is on the product, not on the order. An order inherits the profile of what\nwas sold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I issue an invoice for an order by hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, since December 2026. Before that, order invoices were automatic or nothing.\n\nOpen the order → Payments → Generate invoice. You get the same dialog registrations\nhave: a preview, the billing period, the dates, the payment method, the invoice text, and a\ntick to email it to the client. The invoice is created there and then, not queued.\n\nThat email does not appear in Communication history. Invoice emails are not logged\nthere, so an empty history does not mean the client got nothing. What settles it is the\nclient's own profile — the invoice is filed there either way, and they can download it\nwhenever they like."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I link a product payment to a booking?",
       "acceptedAnswer": {
         "@type": "Answer",

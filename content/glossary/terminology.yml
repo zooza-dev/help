@@ -6,7 +6,7 @@
 # ║  Edit there, then run: python3 scripts/sync_terminology.py      ║
 # ╚══════════════════════════════════════════════════════════════════╝
 #
-# Last synced: 2026-12-06
+# Last synced: 2026-12-13
 # Used by: scripts/normalize_terminology.py → build/terminology/dictionary.json
 #
 # Fields per term:
@@ -1257,10 +1257,12 @@ terms:
       sk: ["náhradná hodina", "náhrada", "náhradky", "náhradka", "zmeškané", "náhradný termín",
            "preložiť hodinu", "limit prihlásenia na náhradnú hodinu", "koľko hodín pred termínom",
            "časové obmedzenie náhrady", "prihlásenie na náhradnú hodinu",
-           "ne ukazuje náhradky", "náhradky v blokoch"]
+           "ne ukazuje náhradky", "náhradky v blokoch",
+           "spárovala som pobočky kvôli náhradným hodinám", "nevidím náhrady pri výbere", "náhradné hodiny v inej frenčíze", "neponúka mu inú prevádzku", "dať náhradku do skupiny kde už chodí"]
       cz: ["náhradní hodina", "náhrada", "zmeškané", "náhradní lekce", "přeložit hodinu",
            "limit přihlášení na náhradní hodinu", "kolik hodin před termínem",
-           "časové omezení náhrady"]
+           "časové omezení náhrady",
+           "nepodařilo se rezervovat náhradní lekci", "vidí náhrady k čerpání ale nejde to"]
       de: ["Ersatzstunde", "Ersatztermin", "Nachholtermin", "verpasste Stunde", "Nachholen"]
     do_not_confuse_with:
       - term: "Transferred make-up session"
@@ -1324,6 +1326,36 @@ terms:
       client cancelling in time from their own profile has the same effect. The registration's
       cancellation log prints the reason; "Vytvorit kredit: Nie / Dovod: is_replacement" means
       exactly this case.
+
+      2026-12-13: WHERE A MAKE-UP MAY BE TAKEN IS A REAL SETTING, and "there is no way to limit it
+      to the client's own class" is FALSE — help/content/faq/make-up-sessions-faq.md said that until
+      2026-12-13 and the bot repeated it. The programme's Make-ups tile, Availability settings, offers:
+      "Only the class the client is enrolled in" (this_schedule) / "In this programme only, but in all
+      classes" (this_course) / "Per your choice" (selection: by programmes, by classes, by periods
+      i.e. billing periods, by venues) / nothing set = the whole company. Each selection dimension also
+      has a per-client value: "Only the programme / billing period / location the client enrolled for".
+      2026-12-13: THE "ALREADY ATTENDING" GUARD IS PER BOOKING, NOT PER CHILD
+      (Credit::__registered_events: schedule_id comes from the credit's own origin registration). A
+      credit earned on the autumn booking excludes every session of the AUTUMN class and knows nothing
+      about the child's winter booking, so an autumn credit can be spent on a winter session the child
+      already attends. Shows up at every term changeover where a family is enrolled in both. Fix is the
+      scope: "Per your choice" + by periods + "Only the billing period the client enrolled for". Extra
+      capacity does not help — the seat taken is a normal free seat.
+      2026-12-13: THE MAKE-UP CEILING IS CLASS CAPACITY + EXTRA CAPACITY, nothing else. Capacity 5 and
+      extra capacity 0 confirms no make-up past five. Lowering a class's capacity does NOT cancel the
+      bookings already on it, so a session can legitimately read 6 children / capacity 5 / -1 free —
+      check the class's capacity history before calling an over-capacity make-up a defect.
+      2026-12-13 (CROSS-COMPANY, three branches hit this in one week): pairing the branches and ticking
+      "allow make-ups from other companies" IS NOT ENOUGH. The scope under that switch must be opened
+      AND SAVED, per programme, in both branches; until it is saved nothing at all is offered and
+      everything looks correctly configured. And sessions from another branch are shown to CLIENTS only
+      — they never appear in admin, so the work cannot be checked from the admin side.
+      2026-12-13 (API-20261211-005 / APP-20261211-002): changed settings and expiries can now be pushed
+      onto credits clients already hold — Settings -> Make-up sessions company-wide, or the programme's
+      "Restrictions on the use of make-up sessions" card. Options: apply current settings, and/or change
+      expiry (fixed date / recount from created / extend by N days). Always previews counts, the expiry
+      range and warnings first. It only touches credits still live — a lapsed credit cannot be revived,
+      so run it BEFORE the deadline. Expiry is still counted from the day the credit was created.
     public: true
 
   - id: transferred-make-up-session
@@ -1581,8 +1613,11 @@ terms:
            "recurring payments", "pause payments", "unschedule payments", "cancel recurring", "stop payments",
            "defer payment", "postpone payment"]
       sk: ["platobný plán", "spôsob platby", "platba", "fakturácia", "splátky",
-           "individuálna suma", "vlastný platobný plán", "iná suma pre jedno dieťa"]
+           "individuálna suma", "vlastný platobný plán", "iná suma pre jedno dieťa",
+           "zmeniť platobný plán k dnešnému dňu", "hromadne zmeniť dátum splatnosti splátok", "pol na pol platba", "prečo sa suma splátky mení sama"]
       de: ["Zahlungsplan", "Zahlungsrhythmus", "Ratenzahlung", "wann zahlen"]
+      ro: ["de ce s-a schimbat suma ratei", "planul de plată nu mai generează rate"]
+
     do_not_confuse_with:
       - term: "Scheduled date vs Due date on an instalment"
         reason: >
@@ -1637,6 +1672,30 @@ terms:
       Someone booking three weeks early is three weeks into their plan on day one, so the
       first instalment is taken at booking and the second can follow before the first
       lesson. Correct behaviour, and a recurring "you charged November twice" report.
+
+      2026-12-13: WHAT GETS COLLECTED IS THE BOOKING'S BALANCE, NOT THE INSTALMENT AMOUNT.
+      The automatic charge reads `registrations.__calc__balance` at the moment the instalment
+      runs (__zooza_cron_offline_charge.php), so unpaid arrears are swept up with it and a
+      hand-lowered charge collects less. This is the answer to "the plan says 60 but 120 was
+      taken". Never quote the instalment figure as what will be charged.
+      2026-12-13: EACH MEMBERSHIP INSTALMENT COPIES THE AMOUNT OF THE ONE BEFORE IT
+      (Scheduled_Payment::maybe_add_next_payment loads the source row and reuses its legs).
+      So one manual edit propagates to every month after it, silently and permanently. When an
+      amount is "wrong for no reason", look for a single edited instalment months back before
+      looking at credits or cancelled sessions. Fixing it means editing the UPCOMING instalment.
+      2026-12-13: A MEMBERSHIP PLAN STOPS WHEN THE CLASS DOES, AND DOES NOT RESTART.
+      Pay_As_You_Go::calculate_tail_period_for rule 1: if the schedule's end date is before the
+      next period starts, no instalment is written (mode 'skipped'); the final partial period is
+      prorated automatically. Because each instalment is written by the previous one running,
+      EXTENDING THE CLASS AFTERWARDS DOES NOT BRING THE PLAN BACK (API-20261211-006, explicitly
+      out of scope) — the booking stays active, the plan still reads active, and nothing is
+      collected. Symptom: a plan with no upcoming payment. Fix: re-apply the plan. Bites at
+      summer breaks and year rollovers. This SUPERSEDES any older claim that a membership keeps
+      billing until somebody stops it.
+      2026-12-13: re-applying a plan resets the CHARGES to zero but KEEPS the payments already
+      received, so a previously square booking can come out reading overpaid by what the parent
+      had paid. Set the total charge to what they should have been charged to date. The warning
+      shown when editing the total charge on a booking with an active plan blocks nothing.
     public: true
 
   - id: aliquot
@@ -1670,6 +1729,25 @@ terms:
       When a customer asks why the first payment is lower or asks about pricing
       for mid-term joiners, this is the aliquot feature. Covered in
       content/faq/payments-and-billing-faq.md and content/guides/late-bookings.md.
+
+      2026-12-13 (read in Pay_As_You_Go::calculate_periods / aliquot_factor_for): the mode is a
+      PER-PROGRAMME setting, "Aliquot price calculation settings" in the programme's Online
+      registration tile, with four values:
+      automatic = by sessions; automatic_days = by days; full_price = charge the whole period
+      whenever they join; no_value = charge nothing until the next period starts.
+      For `automatic` the arithmetic DIFFERS BY TEMPLATE:
+      (a) WITH block/segment pricing — factor = sessions left in the part period / sessions in
+      the NEXT FULL period, applied to the block price. The denominator is the FOLLOWING period,
+      not the one being joined, which is why a short month (a Christmas closure) makes each
+      remaining session a bigger share: 1 session left in November over 3 in December at £80/month
+      = £26.67, where a normal 4-session December gives £20.
+      (b) WITHOUT block pricing — plain sessions-in-the-stub x unit price.
+      So "sessions times the price" is right only for a plain membership. Factors are clamped, so
+      a part period never costs more than a full one.
+      Alongside it, "Include Initial Full Scheduled Payment" (on by default) adds one FULL period
+      to the prorated first charge; off, only the part period is taken at booking.
+      A human support answer gave (b) for a (a) customer and had to correct it — state which
+      template the customer has before quoting a formula.
     public: true
 
   - id: unit-price
@@ -1699,7 +1777,8 @@ terms:
       en: ["unit price", "price per session", "price per lesson", "how much per class",
            "session price", "total price", "what will they owe", "booking price"]
       sk: ["cena za lekciu", "jednotková cena", "cena za hodinu", "koľko stojí jedna lekcia",
-           "celková cena", "koľko bude platiť"]
+           "celková cena", "koľko bude platiť",
+           "chcem aby platili 39 eur mesačne", "vo formulári vidí polročnú sumu", "ukazuje mu cenu za celý kurz nie za mesiac"]
       cz: ["cena za lekci", "jednotková cena", "celková cena"]
     do_not_confuse_with:
       - term: "Booking price (total)"
@@ -1717,6 +1796,14 @@ terms:
         reason: >
           Billable sessions are the COUNT the per-session price is multiplied by. Marking a
           session non-billable lowers the booking total without changing the per-session price.
+      - term: "Monthly membership fee"
+        reason: >
+          On a Membership programme the unit price is STILL the price of one session, and Zooza
+          prices the term as unit price x sessions. Typing the monthly fee into it prices a
+          47-session term at 47x that figure (verified 2026-12-13: EUR 69 entered as "monthly"
+          showed EUR 3,243 on the booking form). The recurring monthly amount lives in the
+          MONTHLY PAYMENT TEMPLATE — in its block pricing when parents choose how many days a
+          week they attend — not on the programme and not on the blocks.
     ai_notes: >
       Always state which of the two numbers you are quoting, and never present a per-session
       price as what the client owes. When previewing money — a transfer, a copy, a payment plan,
@@ -1724,6 +1811,12 @@ terms:
       figures, and include the registration fee in any "will owe" total. Where a contract accepts
       an amount that could be either, it carries an explicit discriminator (payment plans use
       `debt_is_unit_price`) — read it rather than guessing from the field name.
+
+      2026-12-13: when a customer says "I want them to pay 39 a month", the figure goes in the
+      payment template, not in the unit price. Set the unit price to the real per-session rate;
+      it is the basis the proration maths uses. help/content/guides/membership-subscription-setup.md
+      carried the opposite instruction until 2026-12-13 and is now corrected — do not reason from
+      an older copy of it.
     public: true
 
   - id: payment-adjustment
@@ -2619,6 +2712,18 @@ terms:
       Zooza reports the gateway refund as unavailable and offers an administrative refund
       prefilled with the amount. Doing the refund inside Zooza in the first place makes the
       gateway refund and the record one action.
+
+      2026-12-13: A REFUND DOES NOT CHANGE WHAT THE BOOKING COSTS. Payments received go down, the
+      charge stays, and the booking then shows the parent owing EXACTLY the amount refunded. Correct
+      when they still owe it; wrong in the two cases most refunds actually are — sessions you
+      cancelled, or a discount given back as a refund — where the total charge has to be lowered by
+      the same amount in the same sitting. Two identical refunds reading differently on screen is
+      usually one booking whose charge was lowered and one whose was not: compare the total charge,
+      not the balance.
+      2026-12-13: ZOOZA CANNOT REFUND A BANK TRANSFER, and unticking the payment in Zooza moves no
+      money — it is a record only. Send the money back from your own bank account first, to the
+      account it came from, then record it. The failure mode is a cancellation where the payment was
+      unmarked, the books balanced, and the parent asks a month later where their money is.
     public: true
 
   - id: payment-reminder
@@ -2715,6 +2820,18 @@ terms:
       wrong amount" or "the QR code and the text disagree", check the template's tags before
       looking at the booking's figures. These payment templates are the ones companies
       customise most, because they add their own payment terms to them.
+
+      2026-12-13: AFTER THE LAST REMINDER YOU CONFIGURED, NOTHING MORE IS SENT. There is no ongoing
+      chase. A common setup of 1 and 4 days after booking has finished all its chasing inside a week,
+      and combined with the unpaid-booking action set to "never" that is exactly how parents attend for
+      a month having paid nothing. When an operator says "the reminders are not working", check the
+      communication history first: reminders sent on the configured days and then stopping are working
+      as set up, and the setup is what needs changing — a third reminder at 7-10 days after booking, and
+      a decision about unpaid bookings. Hand-chasing the rest: filter bookings by Awaiting payment +
+      Unpaid and send one email carrying *|WIDGET_PROFILE_URL|*.
+      2026-12-13 (Cron\Payment_Reminders::COVERED_STATUSES, spec API-20261124-002): reminders and the
+      unpaid rule cover enrolled bookings AND EVERY TRIAL STATUS, won and lost included — an unpaid
+      trial is still unpaid. Do not tell a customer that trials sit outside the reminder system.
     public: true
 
   - id: cancellation-fee
@@ -3303,7 +3420,8 @@ terms:
            "delete invoice", "invoice pdf"]
       sk: ["faktúra", "faktúry", "FA", "fa", "číslo faktúry", "číselný rad",
            "poradové číslo faktúry", "zmazať faktúru", "preposielanie faktúr",
-           "faktúra na 0 eur", "nulová faktúra", "zmizli faktúry", "nevystavila sa faktúra"]
+           "faktúra na 0 eur", "nulová faktúra", "zmizli faktúry", "nevystavila sa faktúra",
+           "neukazuje FA", "prečo sa faktúra nevystavila automaticky", "daňový doklad sa negeneruje"]
       cz: ["faktura", "číslo faktury", "číselná řada", "smazat fakturu"]
       hu: ["számla", "számlaszám"]
       ro: ["factură", "număr de factură", "serie facturi"]
@@ -3333,6 +3451,20 @@ terms:
       minutes apart.
       A wrong invoice cannot be deleted — a credit note belongs in the accounting system.
       Note "FA" is how Slovak operators abbreviate faktúra and it almost always means this.
+
+      2026-12-13: AUTOMATIC INVOICES ONLY COVER PAYMENTS ZOOZA RECORDED ITSELF
+      (Payment::update_order_status, $origins = automatic | import | inbound; `manual` is dev-only).
+      Card and gateway, Direct Debit, a bank-statement / bank-connection / email-parser match and a CSV
+      import all invoice themselves. A PAYMENT AN ADMIN TICKS AS PAID BY HAND DOES NOT, unless the
+      invoice is asked for at that moment or generated afterwards. This is the whole answer to
+      "automatic invoicing works sometimes and not others": an office that marks transfers off by hand
+      gets invoices for its card payers only. help/content/faq/payments-and-billing-faq.md said
+      "every time a payment status changes to paid" until 2026-12-13; that was wrong.
+      And there are TWO triggers, each its own switch in Settings -> Billing & Payments -> Invoices,
+      under "Automatic invoice generation upon payment": "Debt is fully paid" (fires when the booking
+      owes nothing — on an instalment plan that is once per instalment, so a booking can carry several
+      invoices) and "Down payment is paid", which is OFF unless asked for. "We paid a deposit and got
+      no invoice" is almost always the second switch.
     public: true
 
   - id: invoice-engine
@@ -3660,6 +3792,8 @@ terms:
                  "connect my bank", "how do I set up pairing"]
       sk_setup: ["ako nastaviť párovanie", "nastavenie párovania", "money collection",
                  "zber peňazí", "prepojiť banku"]
+      ro: ["plăți neîmperecheate în coadă", "cum șterg plățile din coadă"]
+
     do_not_confuse_with:
       - term: "Transactions"
         reason: >
@@ -3681,6 +3815,178 @@ terms:
       IBAN field ON A PROGRAMME is NOT this. It exists for the narrow case of one or two
       programmes being paid into a different account, and filling it in does not start
       pairing. Confirmed 2026-09-13.
+
+      2026-12-13 (API-20261129-002 / APP-20261210-001, KNOWN PAYER ACCOUNTS): pairing one payment by
+      hand now teaches Zooza the payer's bank account. One manual pair — or a pair made during a CSV
+      import — records "payments from this IBAN belong to this customer", and the next payment from
+      that account with no usable reference pairs itself, choosing the booking the same way the
+      custom-customer-id path does. Nothing to switch on. Course bookings only, not product orders.
+      The rules are listed as a third section of Payments -> Payment reconciliation -> AI rules &
+      filters, searchable and paginated; viewing needs the company-settings permission. An account
+      paired to a SECOND customer is BLOCKED rather than guessed at, and the row then lists every
+      customer it was paired to — shared family accounts, employers and fee aggregators are a normal
+      case, not an edge case. A rule unused for 18 months deactivates itself. There is deliberately no
+      un-pair action.
+      2026-12-13: an unpaired payment stays "New" and is NEVER paired later on its own, so a queue of
+      hundreds of unpaired transactions carries no risk of double-counting payments already recorded by
+      hand — it can be left alone. Ignore is one at a time; there is no bulk action. And transactions
+      can arrive from a bank CONNECTION rather than an import, including roughly a week backwards from
+      the day the account was connected, which is why a queue can hold entries older than the
+      connection itself (Settings -> Payment collection).
+      2026-12-13: a QR code has to be opened from INSIDE the banking app, with its own scanner. A scan
+      from the phone's camera app commonly loses the reference, and the payment then needs pairing by
+      hand. Say this explicitly when telling operators to rely on QR codes.
+    public: true
+
+  - id: known-payer-account
+    canonical_en: "Known payer account"
+    category: "payments"
+    definition: >
+      A remembered link between a bank account and a customer. When an admin pairs an
+      incoming payment to a booking by hand, Zooza records that payments from that account
+      belong to that customer, and pairs later payments from it automatically when they carry
+      no usable reference. Listed under Payments → Payment reconciliation → AI rules &
+      filters.
+    context:
+      admin: "Known payer account"
+      client: "(not shown to clients)"
+    synonyms:
+      - "known payer IBAN"
+      - "learned payer"
+      - "remembered payer"
+    translations:
+      sk: "Známy platiteľ"
+      cz: "Známý plátce"
+      de: "Bekanntes Zahlerkonto"
+      ro: "Cont plătitor cunoscut"
+      hu: "Ismert fizető számla"
+      pl: "Znane konto płatnika"
+    intent_keywords:
+      en: ["do I have to match payments every month", "pair the same parent again",
+           "learn the payer", "remember the bank account", "automatic matching without reference",
+           "payments without a reference", "match payments manually every month"]
+      sk: ["musím párovať platby každý mesiac", "stále páruje ručne",
+           "naučí sa to", "platba bez variabilného symbolu", "pamätá si platiteľa"]
+      cz: ["musím párovat platby každý měsíc", "platba bez variabilního symbolu",
+           "pamatuje si plátce"]
+      ro: ["trebuie să împerechez plățile lunar", "plată fără referință"]
+    do_not_confuse_with:
+      - term: "Auto-ignore filter"
+        reason: >
+          Both live on the AI rules & filters screen and both key on the payer's IBAN, but a
+          filter IGNORES matching payments while a known payer account PAIRS them. They are
+          separate tables for exactly that reason — one reader confusing them would ignore a
+          paying customer.
+      - term: "Reference number"
+        reason: >
+          The reference is checked first and is still the reliable route. Known payer accounts
+          only come into play when the reference matches nothing or is absent.
+    ai_notes: >
+      Shipped 2026-12-10 (API-20261129-002, APP-20261210-001). One manual pair is enough to
+      create the rule; a CSV-import pair counts too. Course bookings only — it is not applied
+      to product orders. An account paired to a second customer is BLOCKED rather than guessed
+      at, and the row lists every customer it was paired to; shared family accounts, employers
+      and fee aggregators make this a normal case. Rules unused for 18 months deactivate
+      themselves. There is deliberately no un-pair action — remove the rule on the screen
+      instead. Started empty; no history was seeded, so an account that has never paired
+      anything by hand has no rules yet. Answer "will I have to match payments every month?"
+      with this, and with the reference/QR routes as the better habit.
+    public: true
+
+  - id: product-stock
+    canonical_en: "Available quantity in stock"
+    category: "payments"
+    definition: >
+      How many of a product item you have left to sell. Set per item inside the product, so a
+      hoodie's sizes each carry their own. Zooza counts it down with every sale and stops
+      offering the item once it reaches zero. Leaving it at 0 switches stock tracking OFF and
+      the item is treated as unlimited.
+    context:
+      admin: "Available quantity in stock"
+      client: "(the size simply stops being offered)"
+    synonyms:
+      - "stock"
+      - "stock level"
+      - "inventory"
+    translations:
+      sk: "Dostupné množstvo na sklade"
+      cz: "Dostupné množství na skladě"
+      de: "Verfügbare Lagermenge"
+      ro: "Cantitate disponibilă în stoc"
+      hu: "Raktáron lévő mennyiség"
+      pl: "Dostępna ilość w magazynie"
+    intent_keywords:
+      en: ["sold out size still orderable", "stock is 0 but still selling", "out of stock",
+           "close a size", "limit how many I sell", "stock per size"]
+      sk: ["vypredaná veľkosť sa dá stále vybrať", "sklad 0 ale stále sa predáva",
+           "vypredané", "zavrieť veľkosť", "obmedziť počet kusov"]
+      cz: ["vyprodaná velikost se dá vybrat", "sklad 0 ale stále se prodává", "vyprodáno"]
+    do_not_confuse_with:
+      - term: "Capacity (of a class)"
+        reason: >
+          Stock limits how many of a THING you sell. Capacity limits how many people sit in a
+          session. Unrelated numbers with unrelated behaviour — capacity 0 does not mean
+          unlimited.
+      - term: "Reset sales"
+        reason: >
+          Reset sales zeroes the sold counter so an item can be sold again for a new period.
+          It does not change the stock level.
+    ai_notes: >
+      Verified 2026-12-13 in Products_Inventory::available_stock(): when stock is 0 or less the
+      method returns 10000, i.e. effectively unlimited. SO 0 MEANS "DO NOT TRACK", NOT "SOLD
+      OUT" — the opposite of what every operator assumes, and the reason a sold-out size stays
+      selectable. To close an item off, set its stock to the number ALREADY SOLD (three sold →
+      stock 3 → nothing left). Franchise networks: each branch enters its own stock per size
+      and sees its own sales, so one branch selling out does not affect another.
+    public: true
+
+  - id: scheduled-for
+    canonical_en: "Scheduled for"
+    category: "payments"
+    definition: >
+      The day Zooza starts collecting an instalment. It is not a session date and not a period
+      date. For Direct Debit it sits a few days before the due date, because the bank needs
+      that long to process the collection. The due date is the last day for the money to
+      arrive.
+    context:
+      admin: "Scheduled for"
+      client: "(clients see the due date)"
+    synonyms:
+      - "collection date"
+      - "charge date"
+    translations:
+      sk: "Naplánované na"
+      cz: "Naplánováno na"
+      de: "Geplant für"
+      ro: "Programat pentru"
+      hu: "Erre az időpontra tervezve"
+      pl: "Zaplanowane na"
+    intent_keywords:
+      en: ["scheduled for", "on what date will the direct debit be taken", "when is it collected",
+           "difference between scheduled for and due date", "when will the card be charged"]
+      sk: ["naplánované na", "kedy sa platba stiahne", "kedy sa inkasuje",
+           "rozdiel medzi naplánované a splatnosť"]
+      cz: ["naplánováno na", "kdy se platba stáhne", "rozdíl mezi naplánováno a splatnost"]
+    do_not_confuse_with:
+      - term: "Due date"
+        reason: >
+          Due date is when the money must have arrived; Scheduled for is when Zooza begins
+          collecting it. A parent asking "when will you take it?" wants Scheduled for.
+      - term: "Payment created"
+        reason: >
+          Payment created is when the instalment appears on the booking and the client is asked
+          to pay — due date minus the "days before a booking is marked unpaid" setting, where 0
+          behaves as 15. Scheduled for is about collection, not about the request.
+      - term: "Session or billing period date"
+        reason: >
+          Scheduled for has nothing to do with either. A support answer that tied it to a
+          session or a period was wrong and had to be corrected to the customer (2026-12-09).
+    ai_notes: >
+      2026-12-13: an AI answer told a customer that Scheduled for was the session or period the
+      payment covered, and a human had to correct it. help/content/reference/bookings-list.md
+      carried the same wrong definition ("Session/period date") until 2026-12-13. Give the
+      collection meaning, and say that for Direct Debit it is set a few days early for bank
+      processing — so nothing is taken from the parent before that date.
     public: true
 
   - id: payment-collection-setup

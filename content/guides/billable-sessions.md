@@ -16,7 +16,7 @@ status: published
 source_legacy_path: legacy/0044_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: false
-last_converted: "2026-12-06"
+last_converted: "2026-12-13"
 related_articles: ["tracking-billable-sessions","payment-templates-creation","outstanding-amount","price-and-payment-setup","programmes-timetables-sessions-faq"]
 ---
 
@@ -74,6 +74,23 @@ Whichever route you take, check one booking's amount afterwards to confirm it ca
   price would be spread across one more session than the client agreed to pay for.
 - A **make-up session** added into a class for someone from another group, which should not change what
   the existing clients pay.
+
+## Non-billable does not mean unpaid for your instructors
+
+**It only changes what clients are charged.** Instructor pay is worked out exactly as it is
+for any other session: if an instructor is on the session with a rate, that session counts
+towards their payout.
+
+That is almost always what you want. A December show, an open lesson, a bonus date — the
+instructor is there and working whether or not the parents are billed for it, so they are paid
+for it.
+
+**And it is worth checking before you make a batch of sessions free.** Thirty non-billable
+sessions across a term earn nothing from clients and still cost you the instructor's rate on
+each one.
+
+The instructor report lists each session on its own line with a column saying whether it was
+billable, so you can see which free sessions are in a payout and what they came to.
 
 ## Cancelled sessions and replacements
 

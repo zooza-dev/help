@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-13"
+last_converted: "2026-12-13"
 related_articles: ["registration-and-booking-faq","transfer-and-copy-bookings","sending-email-sms","email-delivery-troubleshooting","async-exports"]
 ---
 
@@ -534,8 +534,8 @@ Button: **Delete** — removes the payment plan.
 
 | Column | Description |
 |---|---|
-| `Scheduled for` | Session/period date. |
-| `Due date` | Payment due date. |
+| `Scheduled for` | The day Zooza starts collecting this instalment — **not** a session or period date. For Direct Debit it sits a few days before the due date, because the bank needs that long to process it. |
+| `Due date` | The last day for the money to arrive. After it the booking goes from *Awaiting payment* to *Unpaid*. |
 | `Status` | "Processed" or "Scheduled". |
 | `Processed` | Timestamp when processed. |
 | `Template discount` | Discount from template. |

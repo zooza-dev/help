@@ -8,7 +8,7 @@ tags: ["glossary", "terminology", "definitions"]
 status: "published"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-04"
+last_converted: "2026-12-13"
 related_articles: ["getting-started-with-zooza", "settings-hub", "programme-settings"]
 ---
 
@@ -32,6 +32,11 @@ A reduced price for a client who joins after a programme has already started, ca
 The language Zooza writes to your clients in — automatic emails and the message templates behind them. Set in **Settings → General**.
 
 > **Not the same as your own view.** The admin panel language is switched at the bottom of the Dashboard. And an embedded booking form or calendar takes its language from your website, not from this setting.
+
+### Available quantity in stock
+How many of a product item you have left to sell — set per item, so each size of a hoodie carries its own. Zooza counts it down with every sale and stops offering the item at zero.
+
+> **Leaving it at 0 means "do not track stock", not "sold out".** The item then stays selectable however many you have sold. To close a size off, set its stock to the number already sold.
 
 ### Awaiting payment
 A booking that is confirmed but not yet paid, inside the grace period you allow. It becomes *Unpaid* when that window expires. See [Debt](#debt).
@@ -227,6 +232,15 @@ A person who teaches sessions and holds a login with a role that limits what the
 
 ---
 
+## K
+
+### Known payer account
+A remembered link between a bank account and a customer. Pair one incoming payment to a booking by hand and Zooza pairs later payments from the same account to that customer by itself, for payments that carry no usable reference.
+
+Listed under **Payments → Payment reconciliation → AI rules & filters**. An account paired to a second customer is blocked rather than guessed at — shared family accounts and employers are common. See [Payment reconciliation](#payment-reconciliation).
+
+---
+
 ## L
 
 ### Lead Collection
@@ -403,6 +417,11 @@ What you have earned, as distinct from what has been paid. A booking can be reve
 ---
 
 ## S
+
+### Scheduled for
+The day Zooza starts collecting an instalment. For Direct Debit it sits a few days before the due date, because the bank needs that long to process it.
+
+> **It is not a session date and not a billing-period date.** The **Due date** beside it is the last day for the money to arrive; *Scheduled for* is when the collection begins, so nothing leaves the parent's account before it.
 
 ### Session
 A single scheduled meeting within a Class, with a specific date and time. Attendance is recorded at session level.

@@ -11,7 +11,7 @@ status: published
 source_legacy_path: legacy/0086_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: true
-last_converted: "2026-12-04"
+last_converted: "2026-12-13"
 related_articles: ["price-and-payment-setup","membership-fee-setup","automatic-payment-reminders","session-payment-adjustments","billable-sessions","payments-and-billing-faq"]
 ---
 <!-- REVIEW: add all types of prepaid payment frequencies -->
@@ -285,6 +285,86 @@ instalment.
 Payments that have already been processed are not affected. Changing a plan only moves
 what is still upcoming.
 
+**And that is the half people get caught by.** The charges are reset; the **money already
+received stays**. So a booking that was square before you re-applied a plan can come out the
+other side reading **overpaid** — by exactly what the parent had paid so far.
+
+Nothing is wrong with the payments. What is missing is the charge they were paying against.
+
+So after re-applying a plan on a booking that has already had money on it:
+
+1. Look at the balance. If it reads overpaid, the charge needs setting.
+2. Edit the **total charge** on the booking's **Payments** tab to what the parent should have
+   been charged to date.
+3. The balance goes to zero, and from there each instalment the new plan runs adds to the
+   ledger normally.
+
+> **The warning Zooza shows you when you edit the total charge on a booking with an active
+> plan does not block anything** and does not change the plan. It is a reminder that a plan is
+> running, so you take it into account. Carry on.
+
+### What gets collected is the balance, not the instalment
+
+**Zooza never charges the instalment amount on its own.** When an instalment runs, it charges
+**whatever the booking owes at that moment.**
+
+Most of the time the two are the same number, which is why this goes unnoticed for months.
+They come apart whenever anything else has happened on the booking:
+
+| Situation | What is actually taken |
+|---|---|
+| Last month's instalment was never paid | This month's instalment **plus** last month's arrears |
+| You lowered the total charge by hand | Less than the instalment, or nothing |
+| You refunded without lowering the charge | The instalment **plus** the amount you refunded |
+| A credit or discount was applied | The instalment less the credit |
+
+This is almost always the answer to "why did Zooza take £120 when the plan says £60". Open
+the booking and look at its balance on the day the payment ran, not at the plan.
+
+It also means you can clear arrears by doing nothing: leave the unpaid amount where it is and
+the next instalment collects both. Tell the parent first — a double-size Direct Debit arriving
+unannounced is how a chargeback starts.
+
+### An instalment cannot be set to zero, and a plan that reaches zero ends
+
+New in December 2026, and it comes from the behaviour above.
+
+**Editing or adding an instalment that would charge 0 or less is refused.** Zooza says the
+amount has to be above zero and tells you that the way to stop charging is to cancel the plan.
+
+**And because each month copies the last, a plan that reaches zero cancels itself.** On the
+night the next instalment would have been created for nothing, Zooza creates no instalment and
+ends the plan instead, recording that it ended because the charge had reached zero.
+
+That is deliberate. A plan sitting at zero was generating an endless row of nothing-instalments
+every month, which cluttered every booking it touched and occasionally produced a €0 invoice.
+
+| What you want | What to do |
+|---|---|
+| Stop charging this family | **Cancel the payment plan**. The instalments stop; debt already billed stays owed |
+| Skip one month | Keep the amount above zero, or cancel the single instalment rather than zeroing it |
+| They pay nothing this period by design | Use the programme's aliquot setting **No value**, not a zero instalment |
+
+> **A zero instalment that already exists is left alone** and processed as before. Nothing was
+> cleaned up retrospectively, so you may still have some on older bookings.
+
+### Each instalment copies the amount of the one before it
+
+On a membership plan, the next month's instalment is written from the previous month's. It
+takes its amount from there.
+
+So **a single manual edit becomes permanent.** Change December from £34 to £25.50 because a
+family missed two sessions, and January, February and every month after it is £25.50 as well.
+Nothing shows you that this happened — the plan simply reads £25.50 from then on, and it looks
+deliberate.
+
+> **If a parent's amount is "wrong" and nobody can say why, look for one edited instalment
+> some months back.** That is the usual cause, and it is far more common than a credit or a
+> cancelled session.
+
+To put it back, edit the **upcoming** instalment to the correct figure. From there the months
+after it copy the corrected amount.
+
 ### A plan starts on the day the booking was made
 
 Not on the day the class starts. A parent who books three weeks before the first session
@@ -310,20 +390,68 @@ Use it for a multi-day discount: Tuesday alone at one price, Tuesday plus Saturd
 This is worth knowing, because the obvious guess is wrong. The first payment is **not** the
 number of sessions multiplied by a per-session price.
 
-Zooza takes the **monthly fee for the number of blocks the customer chose** and charges a share
-of it: the share matching how many sessions the customer still has in that first period. So a
-customer joining halfway through a month pays roughly half of the monthly fee for their block
-count, not half of a single-block fee and not a session count times a session price.
+Zooza takes the **monthly fee for the number of blocks the customer chose** and charges a
+share of it. The share is:
 
-Doing it that way is deliberate — it keeps your multi-block discount in the first payment too.
-If two blocks cost less than double one block, that saving applies to the part-month as well.
+> sessions the customer still has in the part month **÷** sessions in the **next full month**
 
-A part period is never charged more than a full one, so a late joiner cannot end up paying more
-than someone who was there from the start.
+The denominator is the *following* month, not the one they are joining. That is the part
+nobody guesses, and it is where the odd amounts come from.
 
-> If you are explaining an amount to a parent and it does not match sessions times a price, this
-> is almost always why. Open the booking's payment plan and compare the figure with the monthly
-> fee for their block count.
+**A worked example.** A £80 monthly membership, one block, four sessions a month. A parent
+books on 23 November with one session left in November (the 28th). December has a Christmas
+closure, so it holds three sessions instead of four.
+
+| | |
+|---|---|
+| First payment | £80 × 1 ÷ 3 = **£26.67** |
+| Had December been a normal month | £80 × 1 ÷ 4 = **£20.00** |
+
+The same single November session is worth £26.67 in one case and £20.00 in the other, purely
+because of how many sessions December has. Nothing is misconfigured; the short month made
+each remaining session a bigger share of it.
+
+Doing it as a share rather than per session is deliberate — it keeps your multi-block
+discount in the first payment too. If two blocks cost less than double one block, that saving
+applies to the part month as well. And a part period is never charged more than a full one, so
+a late joiner cannot end up paying more than someone who was there from the start.
+
+> If you are explaining an amount to a parent and it does not match sessions times a price,
+> this is almost always why. Open the booking's payment plan and compare the figure with the
+> monthly fee for their block count.
+
+### A plain membership is prorated differently from a block-priced one
+
+Both are memberships, and they do not use the same arithmetic. This is the reason two
+accounts can get different answers to the same question.
+
+| Your template | First payment |
+|---|---|
+| **With block pricing** | The block price × (part-month sessions ÷ next-full-month sessions) |
+| **Without block pricing** | Part-month sessions × the unit price, straightforwardly |
+
+So "sessions times the price" *is* the right explanation — but only when you are not using
+block pricing. The moment you set a price per block count, the share method above takes over.
+
+### The four ways a part period can be priced
+
+The method is a per-programme choice, not something the template decides. Open the programme
+→ the **Online registration** tile → **Aliquot price calculation settings**:
+
+| Option | What the part period costs |
+|---|---|
+| **Automatically calculated** | By sessions, as described above. The usual choice. |
+| **Calculated automatically by the number of days** | By days: a 15-day stub of a 30-day month is half the period's price |
+| **Full programme price** | The full period, whenever they join — even on the last day |
+| **No value** | Nothing. For an instalment plan, nothing is charged until the next period begins |
+
+Alongside it sits **Include Initial Full Scheduled Payment**. With it on — and it is on by
+default — the parent's first charge is the part period **plus** one full period. Switch it off
+and only the part period is taken at booking, with the first full instalment following soon
+after on its normal date.
+
+Leaving it on is the safer default for cash flow; switching it off gives a lower, friendlier
+first charge. Either way the total over the term is the same.
 
 
 ## Other template settings, template activation in programmes
@@ -521,16 +649,39 @@ This means you must re-apply payment templates after copying bookings. You can d
 
 <!-- REVIEW: Confirm whether "no template carries over" applies equally to both the Copy and Transfer registration workflows, or only to Copy. -->
 
-## Visible to clients flag
+## Visibility — who is allowed to use a template
 
-Each payment template has a **Visible to clients** toggle in its settings. This controls two things:
+Each template has a **Visibility** section, headed *Indicate who will be able to use this
+template*, with a switch per role:
 
-1. **Booking form** — when enabled, the template appears as a selectable payment option during online booking. When disabled, only admins and instructors (if instructor visibility is also enabled) can assign the template.
-2. **Client Profile** — when enabled, the payment plan details (scheduled payments amounts, due dates, remaining balance) are visible to the client in their Client Profile under the Payments section.
+| Switch | What it allows |
+|---|---|
+| **Clients** | The template is offered as a choice in the online registration form |
+| **Instructors** | An instructor can apply the template from the booking detail |
 
-If clients report they cannot see payment options during booking, check that the relevant templates have the **Visible to clients** toggle turned on. Go to **Settings** > **Payments**, click the pen icon next to the template, and verify the visibility setting.
+If clients report they cannot see a payment option during booking, that is this switch. Go to
+**Settings → Payments**, click the pen icon next to the template, and check **Clients**.
 
-<!-- REVIEW: Confirm whether "Visible to clients" also controls visibility in the Parent Portal payment tab, or only in the registration widget and profile widget. -->
+### Turning Clients off does not touch anybody's existing plan
+
+This is worth saying plainly, because the fear of it stops people hiding templates they ought
+to hide.
+
+**Clients = No removes the template from the registration form, and nothing else.**
+
+- You can still assign it to a booking yourself, by hand.
+- Bookings already on it keep their payment plan, their amounts and their scheduled payments,
+  exactly as they are.
+- Nothing is recalculated and no client is notified.
+
+So a negotiated price, a sibling rate or a reduced monthly fee can safely be kept off the
+public form while the families already on it carry on undisturbed. That is what the switch is
+for.
+
+> **Correcting an earlier version of this page** (2026-12-13), which also said this switch
+> controls whether a client can see their plan's instalments and due dates in their profile.
+> It does not — the switch governs who may *choose* the template, not what a client sees once
+> they are on it.
 
 ## "Include the whole start date"
 
@@ -547,14 +698,47 @@ So for a client starting on 1 January where a session also falls on 1 January: l
 it unticked and they are not charged for a session they will not attend; tick it and
 they are.
 
-## A membership does not stop on its own
+## A membership stops when the class does — and does not start again
 
-A membership template bills for as long as the booking is active. It has no end date and does not know when the class finishes: a client who joins a course running October to June keeps being billed in July unless somebody stops it.
+**Payments follow the class.** A membership plan keeps billing month after month while the
+class still has sessions ahead of it, and the night it would create an instalment for a
+period that starts after the class's end date, it creates nothing at all.
 
-Two ways to end it:
+So a course running October to June bills through June and then stops by itself. It does not
+keep charging in July.
 
-- **Cancel the booking** on the last day — future scheduled payments are removed; payments already received stay.
-- **Edit the last instalment** in the booking's payment plan if the final month should be a part month. There is no automatic half-month at the end.
+> **This corrected an earlier version of this page**, which said a membership keeps billing
+> until somebody stops it. It does not. Corrected 2026-12-13.
+
+The final month is handled too. If the class ends partway through a billing period, that last
+instalment is **prorated automatically** by the same rule as the first one — unless the
+programme's aliquot setting is *Full programme price*, which charges the whole period.
+
+### Extending the class afterwards does not restart the plan
+
+This is the trap, and it is worth reading twice.
+
+Once a plan has stopped because the class ended, **extending the class does not bring it
+back.** Each instalment is written when the previous one runs; with no next instalment left,
+there is nothing to run, and nothing starts the chain again. The booking stays active, the
+plan still reads active, and no money is collected.
+
+**How to tell.** Open the booking's payment plan. If it shows no upcoming payment, that
+booking is not billing — whatever the class dates now say. A plan with nothing scheduled is
+the symptom, and it looks exactly like a plan that has ended on purpose.
+
+**How to fix it.** Re-apply the plan from the date you want billing to resume, then read
+*Re-applying a plan clears what was already charged* above and check the total charge
+afterwards.
+
+**Where it bites hardest** is a summer break or a year rollover: you extend the classes in
+September, the children come back, and a handful of families are never charged. Check the
+plans, not the classes.
+
+### Ending a membership deliberately
+
+- **Cancel the booking** — future scheduled payments are removed; payments already received stay.
+- **Edit the last instalment** in the booking's payment plan if you want a different final amount than the automatic part-month.
 
 If the course has a clear start and end and you know the total, a **programme fee** template fits better: the total is divided into instalments and stops by itself.
 

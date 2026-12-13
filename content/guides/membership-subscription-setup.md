@@ -11,7 +11,8 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-02-15"
+last_converted: "2026-12-13"
+related_articles: ["membership-fee-setup","payment-templates-creation","price-and-payment-setup","late-bookings"]
 ---
 
 # Membership Subscription Setup
@@ -29,10 +30,50 @@ This guide explains how to set up an ongoing, never-ending membership programme 
 1. Go to **Programmes** → select the programme → **Edit Settings**.
 2. Open the **Price and payment** tile.
 3. Set `Price type for programme` to **Membership**.
-4. Enter the monthly membership price in the `Unit price` field.
+4. Enter the price of **one session** in the `Unit price` field.
 5. Save.
 
 Membership pricing charges a fixed amount at a recurring interval, rather than dividing a total term price into scheduled payments.
+
+> **`Unit price` is per session, not per month.** This page used to say monthly, which was
+> wrong. Corrected 2026-12-13.
+
+### Do not put the monthly fee in Unit price
+
+It is the single most expensive mistake on this screen, and the number it produces is
+startling.
+
+On a Membership programme, Zooza reads `Unit price` as the price of **one session** and works
+the programme total out as *unit price × number of sessions*. Type your monthly fee in there
+and a term with 47 sessions prices itself at 47 × that figure:
+
+| What you typed | Sessions in the term | What the parent is shown |
+|---|---|---|
+| €69, meaning "per month" | 47 | **€3,243** |
+| €9.50, the real per-session price | 47 | €446.50 — and the monthly charge comes from the template |
+
+So a parent opening the booking form sees a half-year total instead of a monthly fee, and
+nothing on the programme screen tells you why.
+
+**The monthly amount is not set on the programme, and not on the blocks.** It lives in the
+**monthly payment template**, where you set a figure per number of blocks the parent picks.
+The unit price exists underneath as the basis Zooza prorates against.
+
+A working parkour example — two training days, €39 a month for one day, €69 for both:
+
+| Where | What you set |
+|---|---|
+| One programme, one class, two blocks | *Monday* and *Wednesday* |
+| Price type | **Membership**, paid in instalments |
+| `Unit price` | **€9.50** — the per-session figure, used for the maths |
+| Monthly template, block pricing | 1 block → **€39/month**, 2 blocks → **€69/month** |
+
+Both blocks sitting in one class is what gives you a shared cap: children attending once and
+twice a week occupy the same sessions, so the per-session limit counts itself correctly with
+nothing extra to configure.
+
+The parent then sees €39 or €69 a month on the form and in their profile, and no term total
+at all. See [Block pricing](payment-templates-creation.md#block-pricing--a-different-price-per-number-of-blocks).
 
 ## Step 2: Configure late bookings as automatically confirmed
 

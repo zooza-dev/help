@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-12-04"
+last_converted: "2026-12-13"
 related_articles: ["publish-widgets", "customizing-widgets", "client-profile-101", "deploying-zooza-on-website"]
 ---
 
@@ -36,6 +36,13 @@ For initial setup instructions, see [Deploying Zooza on your website](../setup/d
 3. Test the page in an incognito browser window to confirm the widget loads after accepting cookies.
 
 <!-- REVIEW: Exact Zooza script domain(s) to whitelist should be confirmed with the dev team. -->
+
+> **The same tool causes a second, sneakier problem.** When the consent banner lets the
+> script through but clears Zooza's **cookies**, the widget renders perfectly and parents are
+> signed out of their profile on every click. They report being "thrown out" rather than
+> seeing a blank page. Mark `token`, `token-legacy`, `active_company`,
+> `active_company-legacy` and `login` as necessary cookies as well — see
+> [Several parents say the profile "throws them out"](../faq/login-and-account-faq.md).
 
 ### WordPress plugin duplicate rendering
 

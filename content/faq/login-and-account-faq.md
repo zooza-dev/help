@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-20"
+last_converted: "2026-12-13"
 related_articles: ["instructor-access-faq","managing-instructors","user-roles","add-zooza-app-to-phone","passkey-login"]
 ---
 
@@ -291,6 +291,50 @@ Check **Settings → General → Access** for which address is registered as you
 
 > **Zooza never says whether an address exists.** Type any address and the screen says a code has been sent, whether or not the account is real. That is deliberate — telling an attacker which addresses are registered is a gift — but it does mean "it says it sent a code and nothing came" is also what you see when the address was simply never an account here.
 
+
+## Several parents say the profile "throws them out" — check your cookie banner first
+
+When it is **one** parent, it is their device: read the next answer. When it is **several, on
+the same website**, it is almost always the cookie consent banner on that website, and the
+fix is on your side rather than ours.
+
+**What happens.** Staying signed in needs a handful of small cookies kept in the browser. A
+consent banner — Usercentrics, Cookiebot, the built-in one in Wix or WordPress — deletes
+every cookie it has not been told is necessary, and it does that **on each page load, until
+the visitor presses "Accept all"**. So the parent signs in successfully, the next click
+reloads the page, their login is wiped, and they land on the home page instead of wherever
+they were going.
+
+**What the parent sees.** Not an error. They are simply "thrown out": the excuse form will
+not submit, the make-up they chose never confirms, the login seems to have been ignored. It
+looks exactly like a Zooza fault, which is why this reaches support as a bug report.
+
+**How to confirm it in two minutes.** On your own site, in a fresh private window:
+
+| What you do with the banner | What should happen |
+|---|---|
+| Press **Accept all**, then sign in | Login holds |
+| Press **Reject**, then sign in | Login is lost on the next click |
+| Ignore the banner entirely, then sign in | Login is lost on the next click |
+
+If the first works and the other two do not, it is the banner. Nothing else produces that
+pattern.
+
+**The fix.** In your consent tool, mark these cookies as **necessary** / **essential** on your
+own domain, so they survive without consent:
+
+- `token` and `token-legacy`
+- `active_company` and `active_company-legacy`
+- `login`
+
+They are technical cookies that do nothing but hold the session. They carry no tracking and
+no advertising, which is what lets you classify them as strictly necessary.
+
+> **Sending parents to `zooza.site` instead does not get round it.** The links inside the
+> profile — class detail, absences, choosing a make-up — are generated centrally for every
+> place the profile is used, so they point at **your** website. The parent is sent back there
+> on the first click and the banner clears the cookies again. The only fix is the cookie
+> classification.
 
 ## A client signs in, and is immediately told they are not signed in
 

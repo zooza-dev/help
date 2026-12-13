@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-04"
+last_converted: "2026-12-13"
 related_articles: ["matko-replacement-diagnostic","cancellation-log","replacement-hours-complete","capacity-and-extra-capacity"]
 ---
 
@@ -55,6 +55,25 @@ There are two levels for this setting:
 2. **Per-class setting** — On the class detail page, the make-up sessions tile shows a per-class extra capacity value. You can choose whether this value **replaces** the global setting or **adds to** it.
 
 If the per-class value is 0 and set to "add to global", the global setting applies unchanged. To remove extra capacity from a specific class, set the per-class value to 0 and choose "replace global setting".
+
+### What the make-up ceiling actually is
+
+**Class capacity plus extra capacity.** That is the number Zooza will confirm a make-up up
+to, and nothing else enters into it.
+
+So a class with capacity 5 and extra capacity 0 confirms no make-up once five children are
+enrolled — there is no hidden sixth seat. If you want one seat held back for make-ups only,
+set extra capacity to 1: enrolling clients still see five, make-ups can reach six.
+
+### Why a session can show more children than its capacity
+
+**Lowering a class's capacity does not cancel the bookings already on it.** Reduce capacity
+from 6 to 5 with six children enrolled and the session simply reads six children, capacity
+five, −1 free. Nothing is wrong and nothing was lost; Zooza will just not let a seventh in.
+
+This is the usual explanation for "a make-up was confirmed over capacity". Check the class's
+history for a capacity change: if capacity was briefly raised, every make-up confirmed
+during that window was legitimate at the time, and lowering it again left them in place.
 
 ## Can I stop parents choosing their own make-up session?
 
@@ -128,7 +147,25 @@ Setting up cross-company replacements has three steps:
 
 1. **Link the companies** — go to **Settings** → **Make-up session** → **Cooperate with a company**, enter the other branch's email, and send an invitation. The other branch must approve.
 2. **Enable on the programme** — open the programme → **Make-up session** → **Edit** → check **Allow make-up session from other companies**.
-3. **Configure restrictions** — set the conditions under which clients from other branches can book at your sessions.
+3. **Open the scope, and save it** — underneath that switch, set how widely the branch's
+   sessions are shared: periods, classes, venues. *All* is a perfectly good answer.
+
+> **Step 3 is where this goes wrong, and it goes wrong silently.** Until the scope is
+> opened **and saved**, nothing at all is offered — the switch on its own does nothing. The
+> branches look correctly paired, make-ups look enabled, and a client is still shown an
+> empty list. Three branches hit exactly this in one week.
+
+Two more things that make it look broken when it is not:
+
+- **Do it on every programme you want to share, in both branches.** It is a per-programme
+  setting, not an account-wide one. A network with six programmes needs it six times on
+  each side.
+- **Sessions from another branch are shown to clients only.** You will not see them in your
+  own administration, so you cannot check your work from the admin side — look at a real
+  client's profile.
+
+And the 4-day rule still applies, so a January class only starts appearing in January. Until
+then the list is legitimately empty.
 
 Cross-company make-up bookings follow the same rules as regular make-up bookings (capacity, 4-day rule, programme match). The restriction settings control **incoming** replacements — they define when clients from another branch can use sessions at your company.
 
@@ -166,7 +203,36 @@ Check **Settings → Other → Make-up sessions** first, not the course, wheneve
 
 ![The Make-up sessions card in a programme's settings, showing status, make-up sessions at partner companies, tailored make-up sessions and the limit for make-up sessions](../../assets/images/programme-make-up-sessions-card.png)
 
-**Changing either one only affects credits created from that moment on.** Credits a client already holds keep the validity they were given. So tightening the rule today does nothing about the credits that are bothering you — those run to their original date, and if you want them gone you have to expire or delete them on the booking. See *How do I delete or expire a make-up credit?* below.
+**Changing either one only affects credits created from that moment on.** Credits a client already holds keep the validity they were given. So tightening the rule today does nothing about the credits that are bothering you — and loosening it does nothing for the family who is about to lose theirs.
+
+**New in December 2026: you can now push a changed setting onto credits clients already hold.**
+
+| Where | Scope |
+|---|---|
+| **Settings → Make-up sessions** | Every unused credit in the company |
+| The programme's **Make-ups** tile → **Restrictions on the use of make-up sessions** | That programme's credits |
+
+Both offer the same two choices, and you can run either or both at once:
+
+- **Apply current settings** — re-applies where the credits may be used, so a scope you have
+  just narrowed or widened takes effect on credits already issued.
+- **Change expiry** — set a fixed date, re-count the validity from the day each credit was
+  created, or extend every credit by a number of days.
+
+**It previews before it commits.** You are shown how many credits are in scope, how many
+would be extended, shortened or left alone, and the earliest and latest expiry before and
+after. It warns you if the change would expire anything immediately, shorten anybody's
+validity, or push an expiry past the end of its class.
+
+> **It only touches credits that are still live.** A credit that has already lapsed cannot be
+> brought back this way — run the sync *before* the deadline, not after.
+
+Use it the day you change your policy. Telling families "catch-ups are now valid for 180
+days" and leaving the old credits on the old expiry is what produces the weekend panic when
+a term ends. The 180 days are counted **from the day the credit was created**, which is the
+day the absence or cancellation was recorded — not from the day you changed the setting.
+
+If you would rather deal with one booking, you can still expire or delete a single credit by hand. See *How do I delete or expire a make-up credit?* below.
 
 ## Can make-up credits carry over to the next billing period?
 
@@ -621,17 +687,56 @@ Clients who are in the queue for a make-up session see the session listed in the
 
 As an admin, you can see the make-up queue in the session detail view under the attendees list.
 
-## Can I restrict make-up sessions to the same programme only?
+## Can I restrict where a client may take a make-up?
 
-Yes — but not to the exact same class. Make-up session eligibility is always filtered by **programme**, not by class. This means:
+Yes, and more tightly than most people expect. The programme's **Make-ups** tile has an
+**Availability settings** section, and the scope there is a choice between:
 
-- A student can book a make-up in **any compatible class** within the same programme (matching age group and programme type).
-- There is no built-in setting to restrict make-up bookings to only the student's original class.
+| Option | What the client is offered |
+|---|---|
+| **Only the class the client is enrolled in** | Other sessions of their own class, and nothing else |
+| **In this programme only, but in all classes** | Any compatible class in the same programme |
+| **Per your choice** | What you pick: by programmes, by classes, by periods (billing periods), by venues |
+| *(nothing set)* | Every compatible session in your company |
 
-If you want to limit which classes appear as make-up options, you can:
+**Per your choice** is the one worth knowing about, because each dimension also has an
+"own" setting: *Only the programme the client enrolled for*, *Only the billing period the
+client enrolled for*, *Only the location the client enrolled for*. Those follow each
+client individually, so one setting covers your whole account without a list to maintain.
 
-- Set **extra capacity to 0** on classes you do not want used for make-up bookings — those classes will not appear in the make-up list.
-- Use the **time restriction** setting (**Settings → General → General → Settings for programmes → Time restriction in hours for offering a regular make-up session**) to exclude sessions that start too soon.
+> **This answer used to say there was no way to restrict make-ups to a client's own class.
+> That was wrong** — the setting is called *Only the class the client is enrolled in*, and
+> it has been there all along. Corrected 2026-12-13.
+
+You can narrow it further without touching the scope:
+
+- **Extra capacity 0** on a class keeps it out of the make-up list once its normal seats are
+  taken — see *What the make-up ceiling actually is* below.
+- **Settings → General → General → Settings for programmes → Time restriction in hours for
+  offering a regular make-up session** excludes sessions that start too soon.
+
+## A client booked a make-up into a class they already attend
+
+This is the one case the "you cannot book a make-up into a session you already attend"
+rule does not cover, and it surprises everybody.
+
+**The rule is tied to the booking the credit came from, not to the child.** A credit earned
+on the autumn booking blocks every session of the **autumn** class. It knows nothing about
+the child's **winter** booking — that is a different booking, in a different class. So a
+child who attends Thursday 16:00 in the winter term can spend an autumn credit on that very
+Thursday 16:00 session, and Zooza sees nothing wrong: a free seat, a valid credit, a
+different class.
+
+It shows up exactly when a term changes over and a family is enrolled in both.
+
+**The fix is the availability scope.** Set the make-up scope to **Per your choice** and,
+under *by periods (billing periods)*, choose **Only the billing period the client enrolled
+for**. An autumn credit can then only be spent on autumn sessions, and the overlap cannot
+happen. If your make-ups are meant to carry across terms, **Only the class the client is
+enrolled in** achieves the same thing from the other direction.
+
+Lowering extra capacity does not help here — the seat the child takes is a normal free seat,
+not an extra one.
 
 ## A client tried to book a make-up session and got a "session is full" error — is their credit lost?
 

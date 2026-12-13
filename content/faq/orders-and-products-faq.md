@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-08"
+last_converted: "2026-12-13"
 related_articles: ["invoice-profiles-and-bank-accounts","creating-entry-passes","selling-products-during-booking","dynamic-tags"]
 ---
 
@@ -98,6 +98,55 @@ The **Reset sales** button on a service clears all current sales data and stock 
 - Historical statistics (sales before the reset) are preserved in reports and remain visible to clients who previously purchased the service under past bookings.
 
 Use this when you want to offer the same service (e.g., a seasonal pass or a consumable item) in a new term without creating a duplicate service entry.
+
+## A sold-out size can still be ordered — stock says 0
+
+Because **0 does not mean "none left". It means "do not track stock at all".**
+
+Leave the quantity at 0 and Zooza treats the item as unlimited: every size stays selectable
+however many you have sold. That is the right default for a service or a download, and the
+wrong one for a shelf of hoodies.
+
+**To close a size off, set its stock to the number you have already sold.** Three sold, stock
+3, nothing left to sell — the size stops being offered. Setting it to 0 to mean "sold out"
+does the opposite of what you want.
+
+The field is **Available quantity in stock** on the item, inside the product.
+
+> Once a real number is in there, Zooza counts down with each sale and withdraws the size
+> when it reaches zero — which is the behaviour people expect from 0 in the first place.
+
+Franchise networks: each branch enters its own stock per size and sees its own sales, so one
+branch running out does not affect another.
+
+## Can a product use a different billing profile from my courses?
+
+**Yes, if your account is on the new billing model.** Open the product, go to its payment
+section, and pick the billing profile — and with it the bank account — that product's money
+should be invoiced under.
+
+Until December 2026 orders and products always used the company's default profile, whatever
+the courses did. That is what changed.
+
+**If you do not see a profile picker on the product**, your account is still on the older
+invoice-profile model, where only the default applies to products. Ask support to move you
+across.
+
+> The picker is on the **product**, not on the order. An order inherits the profile of what
+> was sold.
+
+## Can I issue an invoice for an order by hand?
+
+**Yes, since December 2026.** Before that, order invoices were automatic or nothing.
+
+Open the order → **Payments** → **Generate invoice**. You get the same dialog registrations
+have: a preview, the billing period, the dates, the payment method, the invoice text, and a
+tick to email it to the client. The invoice is created there and then, not queued.
+
+> **That email does not appear in Communication history.** Invoice emails are not logged
+> there, so an empty history does not mean the client got nothing. What settles it is the
+> client's own profile — the invoice is filed there either way, and they can download it
+> whenever they like.
 
 ## How do I link a product payment to a booking?
 

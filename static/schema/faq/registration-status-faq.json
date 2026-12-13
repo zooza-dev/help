@@ -57,7 +57,7 @@
       "name": "What does \"Cancelled\" mean — and is it the same as deleted?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Cancelled and Deleted are different:\n\nA cancelled registration still exists in the system and can be reactivated. A deleted registration is in the Trash and needs to be restored from there.\n\nSee Recover deleted registrations, classes, and sessions for the full restore workflow.\n\n---"
+        "text": "No. Cancelled and Deleted are different:\n\nA cancelled registration still exists in the system and can be reactivated. A deleted registration is in the Trash and needs to be restored from there.\n\nSee Recover deleted registrations, classes, and sessions for the full restore workflow.\n\n### Which one should I use?\n\nCancel is not a tidying-up tool. Use it when somebody is genuinely leaving. A class that\nhas simply run its course needs nothing done to it — its bookings stop being active on their\nown and stay available in the client's profile, in filters and in exports, where you will want\nthem.\n\nArchiving is the tidying-up tool. An archived class disappears from active views and keeps\nall its data. That is almost always what people reach for cancel or delete to achieve.\n\nDelete only what was created by mistake. A deleted booking, class or programme is\nrecoverable from the Trash for 30 days and then it is gone for good, and the payments that\nhung off it go with it. Everything else — reporting, history, the parent's own record — is\nbetter served by cancelling or archiving.\n\n---"
       }
     },
     {

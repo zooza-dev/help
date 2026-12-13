@@ -313,7 +313,23 @@
       "name": "What is the difference between automatic and manual invoice generation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Automatic — Zooza generates an invoice every time a payment status changes to \"paid\" on a booking. A single booking can produce multiple invoices if the client pays in instalments. Manual — you generate invoices one at a time from the booking detail. You can use both: leave automatic generation off during setup, and generate invoices manually or enable it later."
+        "text": "Automatic — Zooza issues the invoice itself, emails it to the client with the PDF\nattached, and files it in their profile. Manual — you generate invoices one at a time from\nthe booking. You can use both: leave automatic generation off while you set up, and switch it\non later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Automatic invoices only cover payments that arrived automatically",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This is the answer to \"automatic invoicing works sometimes and not others\", and it is not\nintermittent at all — it is this rule.\n\nAn invoice is issued automatically only when Zooza itself recorded the money:\n\nA payment you record by hand stays outside automatic invoicing. Nothing is issued and nothing\nis sent, unless you ask for the invoice at the moment you record it or generate it afterwards\nfrom the booking.\n\nSo if your invoices are patchy, check how those payments got onto the bookings. An\naccount where the office marks transfers off by hand will have invoices for its card payers\nand none for everybody else — which looks like a broken feature and is a working one.\nThe fix is usually to stop recording transfers by hand: connect the bank, or set up the\nemail parser, and the payments then arrive as automatic ones and invoice themselves. See\nInbound payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When exactly does the automatic invoice go out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two moments, each its own switch under Settings → Billing & Payments → Invoices, in the\nAutomatic invoice generation upon payment block (which starts with Enable automatic\ninvoice generation — without that nothing below it applies):\n\nOnly the first is the normal case. An invoice is issued when the booking owes nothing —\nso on an instalment plan that is once per instalment, each time the balance returns to zero,\nand a booking can therefore carry several invoices. A deposit on its own does not produce\nan invoice unless you turn the second switch on.\n\nThat is the other half of \"we paid a deposit and got no invoice\". The money is there; the\ntrigger was not asked for.\n\nYou can also restrict automatic invoicing to course bookings only, or to product orders\nonly. See Which paid orders to invoice automatically."
       }
     },
     {

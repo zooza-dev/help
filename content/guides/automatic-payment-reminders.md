@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0003_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-13"
+last_converted: "2026-12-13"
 related_articles: ["automatic-payment-reminders-detailed","payments-and-billing-faq","price-and-payment-setup","auto-cancel-unpaid-registrations"]
 ---
 
@@ -191,6 +191,16 @@ read-only.
 > should not be taught — or reaching people on
 > [WhatsApp](../setup/whatsapp-integration.md), where an unpaid-booking nudge is actually
 > read.
+
+### Trial bookings are reminded too
+
+A paid trial that was never paid for is an unpaid booking, and it is chased like any other.
+Reminders and the unpaid-booking rule cover enrolled bookings **and every trial state** —
+including a trial already marked won or lost, because the money is still outstanding either
+way.
+
+> If you sell paid trials and thought they sat outside the reminder system, they do not. Check
+> what your programmes are set to chase before a parent gets an email you did not expect.
 
 ### There is no longer a ceiling on how early a reminder can go out
 

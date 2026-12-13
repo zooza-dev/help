@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-10-10"
+last_converted: "2026-12-13"
 ---
 
 # Fakturoid Integration
@@ -71,6 +71,16 @@ Once connected:
 ## Known issues
 
 **PDF not immediately available** — Fakturoid generates PDFs asynchronously. If the PDF link is missing right after invoice creation, wait a moment and click the refresh button on the invoice. The system will re-fetch it from Fakturoid.
+
+**VAT Levels is empty and you cannot type into it** — that is how it works with Fakturoid.
+Your rates live in Fakturoid, so Zooza reads them rather than letting you define them: in
+**Settings → Billing & Payments → Invoices**, in the **VAT** block, press **Sync**. A Czech
+Fakturoid account returns 21%, 12% and 0%.
+
+Then set **Default VAT** on the invoice profile, leave **Application of VAT** as *Excluding
+VAT from gross amount* if your course prices are the final prices parents pay, and switch
+automatic generation back on. If the sync errors, check that the Fakturoid account itself is
+set up as a VAT payer. Full sequence: [VAT management](../guides/vat-management.md).
 
 ---
 

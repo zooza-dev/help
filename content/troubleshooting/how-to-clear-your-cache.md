@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0013_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-20"
+last_converted: "2026-12-13"
 related_articles: ["login-and-account-faq", "widget-embedding", "getting-help-and-support"]
 ---
 
@@ -29,6 +29,33 @@ reload**. That covers the common case: a tab open since yesterday showing raw te
 `global__save` where a button label should be, or a screen that will not open.
 
 The rest of this page is for when a plain reload does not settle it.
+
+> **A colleague who never sees that message is the clue, not the exception.** The prompt only
+> exists in the newer version, so somebody who has not got it has not loaded the newer version
+> — which is exactly the state that produces the errors below.
+
+## A script error on one screen, for one colleague
+
+A specific shape worth recognising, because it looks like something else entirely.
+
+**What you see.** One person gets a technical-looking error on one screen — a message such as
+*`params.selection_changed is not a function`* on a booking's payments table — while everyone
+else is fine on the same screen. It often starts the day somebody's role changed, so the
+natural conclusion is a permissions problem.
+
+**What it actually is.** A long-open browser tab. The screen was changed in an update; their
+tab still holds the version from before it, and the old and new halves of the app no longer
+fit together. The screen then fails rather than rendering.
+
+**Why it is not permissions.** Two people with identical rights get different results, and
+nothing in the account changed except the tab's age. A role change happening in the same week
+is a coincidence — it is the sort of week in which somebody keeps a tab open for days.
+
+**Nothing is damaged.** The list failed to draw. No data was written, nothing saved wrongly,
+and nothing needs repairing.
+
+**The fix is the hard reload below.** Ask them to press it on the Zooza tab itself, not to
+restart the browser.
 
 ---
 

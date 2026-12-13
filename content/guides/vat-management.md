@@ -12,7 +12,7 @@ status: published
 source_legacy_path: legacy/0102_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: false
-last_converted: 2026-02-11
+last_converted: "2026-12-13"
 related_articles: ["invoicing-overview", "invoice-profiles-and-bank-accounts", "e-invoicing-mandates", "payments-and-billing-faq"]
 ---
 
@@ -41,6 +41,59 @@ Depending on your organisation's requirements and accounting, you can create the
 
 ![Depending on your organisation's requirements and accounting, you can create the level...](../../assets/images/individual-lessons-climbing-wall-02.png)
 Exmple: I own a sports club where I offer different types of training. I am a VAT payer and have to quote 23% VAT on invoices for each training session. I will set this rate as the VAT rate with the no VAT on gross method so that the system will correctly calculate the tax on the total programme price entered. I then apply this level of VAT in the invoice profiles.
+
+### Your VAT Levels list is empty and you cannot type into it
+
+That is normal for some invoice engines. **Where the rates live depends on which engine the
+profile uses.**
+
+| Engine | How you get its VAT levels |
+|---|---|
+| **Fakturoid**, **SmartBill**, **Xero** | Press **Sync**. Zooza reads the rates from your account there. You cannot add them by hand. |
+| **Fakturyonline**, **Számlázz**, **ABRA Flexi** | **Create** them here, matching what is set up on their side |
+| **Zooza Invoice** | **Add new** and define them yourself |
+
+So an empty list with no editable field means the first row: press **Sync** and the rates
+appear — for a Czech Fakturoid account, 21%, 12% and 0%.
+
+**If the sync returns an error**, check that the account at the other end is itself registered
+as a VAT payer. Zooza can only read rates that exist there.
+
+### Becoming a VAT payer: the order to do it in
+
+Do these in order, because each step depends on the one before it:
+
+1. **VAT → VAT Levels**: get the rates in, by **Sync** or by hand, per the table above.
+2. **Application of VAT**: choose whether your prices already include VAT or VAT is added on
+   top. Getting this wrong changes what parents pay, not just what the invoice says.
+3. **Invoice profile**: tick **VAT payer**, fill in the VAT number and tax number, and pick
+   the **Default VAT**.
+4. **Enable automatic invoice generation** and save.
+5. **Check the first invoice that comes out**, in Zooza and in your invoicing system, against
+   what the client actually paid.
+
+> **Zooza cannot tell you which rate applies to your classes.** Rates and exemptions for
+> courses differ by country and by activity. Confirm it with your accountant before you set it
+> — nobody at Zooza can.
+
+### Changing VAT does not touch invoices you have already issued
+
+**Only new invoices use the new setting.** Nothing is recalculated and nothing is reissued.
+
+If invoices already went out at the wrong rate, that is a correction to make in your
+invoicing system or with your accountant, not something to fix by changing this screen.
+
+### In a franchise network, every branch needs its own
+
+VAT settings sit on the **invoice profile**, and each company in a network has its own. The
+head office being registered does nothing for the branches.
+
+So when a network becomes a VAT payer, each branch's profile needs the **VAT payer** switch,
+the VAT number, the tax number and a **Default VAT** of its own. A branch left as a non-payer
+keeps issuing invoices without VAT, quietly, and only an audit finds it.
+
+> Worth a pass through the list when this changes: a branch missing its business ID or tax
+> number is just as easy to overlook, and it stops the invoice being valid for the same reason.
 
 ## 2. Invoice profile
 

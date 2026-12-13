@@ -12,7 +12,7 @@ related_articles: ["trash-and-restore", "trials-daily-business", "auto-cancel-un
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-10-30"
+last_converted: "2026-12-13"
 ---
 
 # Registration statuses — what each one means
@@ -156,6 +156,28 @@ No. **Cancelled** and **Deleted** are different:
 A cancelled registration still exists in the system and can be reactivated. A deleted registration is in the Trash and needs to be restored from there.
 
 See [Recover deleted registrations, classes, and sessions](../guides/trash-and-restore.md) for the full restore workflow.
+
+### Which one should I use?
+
+| What has happened | What to do | Why |
+|---|---|---|
+| The client is stopping | **Cancel** the booking | It unenrols them from the remaining sessions and frees their seat for somebody else |
+| The class has finished | **Nothing** | Bookings deactivate by themselves at the end |
+| You want the finished class out of the way | **Archive the class** | It leaves the active views; every booking, payment and record stays |
+| The booking, class or programme should never have existed | **Delete** it | The only case for deleting |
+
+**Cancel is not a tidying-up tool.** Use it when somebody is genuinely leaving. A class that
+has simply run its course needs nothing done to it — its bookings stop being active on their
+own and stay available in the client's profile, in filters and in exports, where you will want
+them.
+
+**Archiving is the tidying-up tool.** An archived class disappears from active views and keeps
+all its data. That is almost always what people reach for cancel or delete to achieve.
+
+> **Delete only what was created by mistake.** A deleted booking, class or programme is
+> recoverable from the Trash for 30 days and then it is gone for good, and the payments that
+> hung off it go with it. Everything else — reporting, history, the parent's own record — is
+> better served by cancelling or archiving.
 
 ---
 

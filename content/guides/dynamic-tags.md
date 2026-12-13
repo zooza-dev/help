@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0005_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-11-20"
+last_converted: "2026-12-13"
 related_articles: ["message-templates", "edit-session-notification-template", "sending-email-sms", "automatic-payment-reminders"]
 ---
 
@@ -288,6 +288,26 @@ Why it hides: `COURSE_PLACE` is the venue on the **class**, `EVENT_PLACE` is the
 `COURSE_NAME` fails the same way on make-up sessions. If a client attends a make-up in a different class and then cancels it, `COURSE_NAME` names the class they are enrolled in, not the one they just cancelled out of. Use `EVENT_NAME`.
 
 > If you have never edited this template, check it anyway. Both cases seen in support were on templates the customer had not touched.
+
+### A raw tag in the email history is usually not a raw tag in the email
+
+Worth knowing before you go looking for a bug. You open **Communication → History**, and a
+sent email's subject reads `|EVENT_DATE|` instead of a date. The client got the date.
+
+**Why the history shows it unresolved.** The history records the subject as the message was
+queued. It is overwritten with the subject as actually delivered when the mail provider
+reports back on it — and the first thing it reports is the client **opening** the email. So:
+
+| State of the email | What the history shows in Subject |
+|---|---|
+| Sent, not yet opened | The template's subject, tag unresolved |
+| Opened by the client | The real subject, with the date filled in |
+
+A column full of raw tags therefore tells you about your open rate, not about your templates.
+
+**How to settle it for a particular email.** Open the message in the history and read the
+body: if the tags there are filled in, the send was fine. Or ask the client what the subject
+line said.
 
 ### Session-context tags in manual sends
 

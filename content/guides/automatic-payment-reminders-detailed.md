@@ -13,7 +13,7 @@ status: published
 source_legacy_path: legacy/0093_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: true
-last_converted: "2026-09-19"
+last_converted: "2026-12-13"
 ---
 
 # Automatic payment reminders
@@ -128,7 +128,43 @@ With this option, you send reminders for bookings as they occur — after the bo
 
 ### 3. Setting up reminder dates
 
-Set the number of days for the 1st reminder and the 2nd reminder. Reminders are only sent if the client has not paid by that point.
+Set the number of days for the 1st, 2nd and 3rd reminder. Reminders are only sent if the
+client has not paid by that point. The third is off until you fill it in — see
+[There is now a third reminder](automatic-payment-reminders.md#there-is-now-a-third-reminder)
+for the ordering rules and its template.
+
+#### After your last reminder, nothing more happens
+
+This is the gap that lets parents attend unpaid for weeks, and it is the most common thing
+behind "the reminders are not working".
+
+**The reminders you configured are all there are.** First reminder, second, third if you set
+one — and then silence. Zooza does not keep chasing. A typical setup of *1 day after booking*
+and *4 days after booking* has finished all its chasing inside a week of the booking, and
+after that the parent hears nothing ever again.
+
+Combine that with the unpaid-booking action set to **never** and you get exactly what
+operators describe: people in classes for a month or more having paid nothing, and no
+reminder in sight.
+
+**Two things to check together** when an unpaid booking has gone quiet:
+
+1. **How far out the last reminder is.** Something at 7 to 10 days after booking gives you a
+   chase after the first session has happened, which is when a parent actually notices.
+2. **What happens to a booking that is still unpaid at the end.** If it is *never*, the
+   booking stays active and the child keeps attending. See
+   [Handling unpaid bookings automatically](automatic-payment-reminders.md#handling-unpaid-bookings-automatically).
+
+> **Before you decide the reminders are broken, check whether they were sent.** Open an
+> offending booking's communication history. Reminders that went out on the days you
+> configured and then stopped are working exactly as set up — the setup is what needs
+> changing, not the feature.
+
+**Chasing the stragglers by hand** is a two-minute job and does not need the reminder system
+at all: filter bookings by **Awaiting payment** and **Unpaid**, select them and send one
+email containing the <code>&#42;&#124;WIDGET_PROFILE_URL&#124;&#42;</code> tag. Each parent
+gets a personal link that signs them in and lands on what they owe, with no login code to
+fetch. See [Dynamic tags](dynamic-tags.md).
 
 #### Do reminders cover a deposit, or only the full amount?
 

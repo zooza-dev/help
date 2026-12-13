@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/html/setting-the-price-on-a-course.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-08"
+last_converted: "2026-12-13"
 related_articles: ["payment-templates-creation","membership-fee-setup","late-bookings","payment-options","stripe-payments-faq","integrations-hub"]
 ---
 
@@ -71,12 +71,18 @@ If you choose **scheduled payments**, you must also select the **price type**:
 | Price type     | How it works                                                                                                                                                 | Best for                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | **Programme fee** | A fixed total price split into scheduled payments by the payment template. The client knows the full price upfront. Price = unit price x number of sessions. | Term-based programmes with a fixed start and end date (language programmes, swimming terms, dance terms).         |
-| **Membership** | A fixed recurring amount charged at a regular interval (e.g., monthly), regardless of how many sessions the client attends. No total price is calculated.    | Ongoing programmes with no fixed end date (football clubs, gyms, martial arts, "Netflix-style" subscriptions). |
+| **Membership** | A fixed recurring amount charged at a regular interval (e.g., monthly), regardless of how many sessions the client attends. The recurring figure comes from the **payment template**, not from the programme.    | Ongoing programmes with no fixed end date (football clubs, gyms, martial arts, "Netflix-style" subscriptions). |
 
 **Key differences:**
 
 - **Term payment** calculates the total from the unit price and session count. The payment template splits this total into scheduled payments.
-- **Membership** charges the unit price directly as the recurring fee. The total depends on how long the client stays enrolled.
+- **Membership** takes its recurring amount from the monthly (or quarterly, yearly) **payment template**. The unit price on the programme is still a price *per session* — Zooza uses it to work out part periods, and the booking form prices the whole term from it. The total a client ends up paying depends on how long they stay enrolled.
+
+> **So the recurring fee does not go in `Unit price`.** Put the monthly figure in the payment
+> template — in its block pricing, if parents choose how many days a week they come — and keep
+> `Unit price` as the per-session rate. Typing €69 in `Unit price` on a 47-session term prices
+> the term at €3,243 on the booking form. See
+> [Charge a monthly membership fee](membership-subscription-setup.md#do-not-put-the-monthly-fee-in-unit-price).
 - **A session you mark as non-billable is free under both.** An open lesson, a bonus date or a make-up session that you exclude from pricing is left out of the amount the client is charged — on the booking screen, in per-block instalments, and in a membership's prorated first payment alike.
 
 > One thing a non-billable session still does: if it is the **first** session of a block, the instalment for that block is still due on its date. The amount drops, the due date does not move.

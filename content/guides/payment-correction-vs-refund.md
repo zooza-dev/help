@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-09-05"
+last_converted: "2026-12-13"
 related_articles: ["edit-payment-on-booking","recording-an-administrative-refund","discount-code","payments-and-billing-faq"]
 ---
 
@@ -77,6 +77,48 @@ Common examples:
 If the original payment was made via Stripe, the refund is processed automatically through Stripe. For bank-transfer payments, the refund is recorded in Zooza but you must return the money manually from your bank account.
 
 <!-- REVIEW: Verify whether GoCardless payments can also be auto-refunded through Zooza or require manual bank action. -->
+
+## After a refund, the booking says the parent owes exactly what you refunded
+
+This is the single most common confusion about refunds, and the behaviour is deliberate.
+
+**A refund records money going back to the parent. It does not change what the booking
+costs.** The charge stays where it was, the payments received go down, and the difference
+is now an outstanding balance — equal, to the penny, to the amount you just returned.
+
+That is correct when the parent genuinely still owes it. It is wrong in the two cases where
+most refunds actually happen:
+
+| Why you refunded | What else has to happen |
+|---|---|
+| You cancelled sessions the parent had paid for | Lower the total charge by the same amount |
+| You are giving a discount the parent should have had | Lower the total charge by the discount |
+| The parent simply overpaid | Nothing — the charge was always right |
+
+Lower the charge by editing the total charge on the booking's **Payments** tab. Do it in the
+same sitting as the refund; a booking left half-corrected looks like an unpaid parent to
+every reminder, report and outstanding-amount figure in the account.
+
+> **Two identical refunds can look different on screen.** If one booking reads "paid" and
+> another reads "owing" after you did the same thing on both, the difference is usually that
+> one had its charge lowered and the other did not. Compare the total charge, not the
+> balance.
+
+## Zooza cannot refund a bank transfer
+
+Only money Zooza collected can be sent back by Zooza: a card payment through Stripe, or a
+Direct Debit through GoCardless. A transfer the parent made from their own bank arrived
+without Zooza involved, and it leaves the same way.
+
+**Unticking the payment in Zooza does not move any money.** It is a record, nothing more —
+the booking stops showing the payment and your bank balance is untouched. The parent is
+then owed money they have not received, and nothing in Zooza will tell you so.
+
+So for a transfer: send the money back from your bank account first, to the account it came
+from, and then record it in Zooza so the booking agrees with your bank.
+
+> This catches people most often after a cancellation: the booking is cancelled, the payment
+> is unmarked, the books balance — and a month later the parent asks where their money is.
 
 ## The client overpaid and is not getting the money back
 

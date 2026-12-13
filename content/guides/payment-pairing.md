@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: "legacy/0084_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-15"
+last_converted: "2026-12-13"
 ---
 
 # Payment Pairing for Bank Transfers & Direct Debit
@@ -289,7 +289,48 @@ change the format. See [Client management](../faq/client-management-faq.md).
 
 ### What happens if a client forgets the payment reference?
 
-The payment will not be paired automatically. You can manually assign it from **Sales & Payments → Payment reconciliation**.
+The payment is not paired on the reference. Assign it by hand from **Sales & Payments →
+Payment reconciliation** — and that is the last time you will have to, for that parent.
+
+### Do I have to pair the same parent by hand every month?
+
+**No. Pairing one payment by hand teaches Zooza the parent's bank account.**
+
+New in December 2026. When you pair a payment to a booking, Zooza records that payments from
+that account belong to that customer. The next payment from the same account with no usable
+reference is paired to them automatically, and it picks the booking the same way a payment
+carrying their customer number would.
+
+One manual pair is enough — there is nothing to switch on and no rule to write.
+
+| | |
+|---|---|
+| **When it is used** | The reference matches nothing, or there is no reference at all |
+| **What creates a rule** | Pairing a payment by hand, or pairing one during a CSV import |
+| **Where to see them** | **Payments → Payment reconciliation → AI Rules & Filters**, in its own searchable section |
+| **What it does not cover** | Product orders. Course bookings only. |
+
+> **An account two families pay from stops pairing itself.** Pair the same account to a second
+> customer and Zooza blocks that rule rather than guessing — the screen then lists every
+> customer it has been paired to, and those payments go back to being paired by hand. Shared
+> family accounts, employers and school-fee aggregators are the usual reason.
+
+A rule with no match for 18 months switches itself off, so an old parent's account does not
+sit there waiting to catch a stranger's payment. Viewing the list needs the company-settings
+permission.
+
+### Can I still rely on the payment reference?
+
+Yes, and you should — it remains the fastest and least ambiguous route. The learned accounts
+are a safety net for the parents who will never type a reference, not a replacement:
+
+- **A reference in the payment note** pairs immediately. For a standing order, ask the parent
+  to put their booking number in the note once and every monthly payment pairs itself.
+- **The QR code in the payment email** carries the reference, so there is nothing to type.
+
+> **The QR code has to be opened from inside the banking app**, with the app's own scanner —
+> not the phone's camera app. A camera-app scan commonly loses the reference, and you are back
+> to pairing by hand. Worth saying in so many words when you tell parents about QR payments.
 
 ### Do I need GoCardless if I already use bank transfers?
 
@@ -326,6 +367,26 @@ In these situations, Zooza does not attempt to re-pair the payment automatically
 You can always check the exact reason why a payment was not paired directly in the payment detail, in the field “Pairing process summary”.
 
 Solution: Such payments can be safely paired manually to the correct booking, typically using the *payment reference*.
+
+### My reconciliation queue has hundreds of unpaired payments. Is that a problem?
+
+**No, and you can leave them.** A payment that was not paired when it arrived stays **New**
+and is never paired later on its own. So if you have already recorded those payments on the
+bookings by hand, there is no risk of them being double-counted — the queue is a list of
+transactions Zooza saw and did not act on, not work waiting to happen.
+
+Clear them only if you want a tidy queue. Marking them **Ignore** is one at a time; there is
+no bulk action for it today.
+
+### Where did payments I never imported come from?
+
+Usually from a **bank connection**, not from a statement import. Connecting your bank account
+to Zooza through open banking lets Zooza read that account's incoming transactions from then
+on — **and roughly a week backwards from the day you connected it**, which is why a queue can
+have entries older than the connection.
+
+Check **Settings → Payment collection** to see whether an account is connected and when. If
+the transactions pre-date everything you recognise, that backfill is the explanation.
 
 ## Troubleshooting payment pairing failures
 

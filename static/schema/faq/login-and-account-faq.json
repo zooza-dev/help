@@ -150,6 +150,14 @@
     },
     {
       "@type": "Question",
+      "name": "Several parents say the profile \"throws them out\" — check your cookie banner first",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When it is one parent, it is their device: read the next answer. When it is several, on\nthe same website, it is almost always the cookie consent banner on that website, and the\nfix is on your side rather than ours.\n\nWhat happens. Staying signed in needs a handful of small cookies kept in the browser. A\nconsent banner — Usercentrics, Cookiebot, the built-in one in Wix or WordPress — deletes\nevery cookie it has not been told is necessary, and it does that on each page load, until\nthe visitor presses \"Accept all\". So the parent signs in successfully, the next click\nreloads the page, their login is wiped, and they land on the home page instead of wherever\nthey were going.\n\nWhat the parent sees. Not an error. They are simply \"thrown out\": the excuse form will\nnot submit, the make-up they chose never confirms, the login seems to have been ignored. It\nlooks exactly like a Zooza fault, which is why this reaches support as a bug report.\n\nHow to confirm it in two minutes. On your own site, in a fresh private window:\n\nIf the first works and the other two do not, it is the banner. Nothing else produces that\npattern.\n\nThe fix. In your consent tool, mark these cookies as necessary / essential on your\nown domain, so they survive without consent:\n\n- token and token-legacy\n- active_company and active_company-legacy\n- login\n\nThey are technical cookies that do nothing but hold the session. They carry no tracking and\nno advertising, which is what lets you classify them as strictly necessary.\n\nSending parents to zooza.site instead does not get round it. The links inside the\nprofile — class detail, absences, choosing a make-up — are generated centrally for every\nplace the profile is used, so they point at your website. The parent is sent back there\non the first click and the banner clears the cookies again. The only fix is the cookie\nclassification."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "A client signs in, and is immediately told they are not signed in",
       "acceptedAnswer": {
         "@type": "Answer",
