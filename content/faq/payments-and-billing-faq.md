@@ -534,6 +534,30 @@ Zooza does not have a dedicated **credit note** or **debit note** button. What i
 | **Smartbill** | Edit or delete in Smartbill | Supported in Smartbill | Supported in Smartbill |
 | **Számlázz** | Cannot modify — issue a cancellation (storno) invoice and reissue a new one | Storno invoice in Számlázz | Not applicable — issue a new invoice |
 
+### If you are VAT-registered, decide your credit-note process before you need it
+
+**This is the one to read if refunds are ever going to be part of your year.** The gap is
+not a bug and it is not going to close: Zooza processes the refund and leaves the accounting
+document to your accounting system, because what a valid credit note has to contain differs
+by country.
+
+It becomes expensive when it is dealt with late. A VAT-registered operator who refunds
+through the year and raises nothing at the time ends up with months of refunds posted as
+bulk entries, which then have to be unpicked into individual credit notes — a job an
+accountant charges for, and one you cannot safely do yourself afterwards because it
+double-counts the refund and the VAT.
+
+So, on the day you process your first refund:
+
+1. **Ask your accountant who raises the credit note** — you, in the invoicing system, or them.
+2. **Agree how they get told.** Zooza will not tell them. The refunds export from
+   **Settings → Billing & Payments → Invoices** is the practical handover.
+3. **Raise it per refund**, at the time, not in a batch at the quarter end.
+
+> **A read-only Xero connection cannot create credit notes.** If your plan is to automate
+> this against Xero — with an AI assistant or anything else — check that the connection has
+> write access first, or the plan will not work.
+
 ### The client cancelled and wants their money back — in what order?
 
 A refund usually needs three separate things doing, and only one of them happens in Zooza.
