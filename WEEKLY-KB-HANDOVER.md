@@ -1,20 +1,34 @@
 # Handover — the weekly knowledge-base run
 
 Written 2026-12-04, updated 2026-12-13. Everything below is true of the repo as
-of commit `ac0cae3` on `main`.
+of commit `5091f95` on `main`. **Commit SHAs from before 2026-12-13 no longer
+exist** — the history was rewritten that day, so any SHA quoted in older notes
+will not resolve.
 
-> **THIS REPOSITORY IS PUBLIC.** Found on 2026-12-13: 31 files under
-> `build/reports` held raw Intercom material — 141 customer email addresses with
-> names, booking numbers and what people wrote to support. `build/intake/` was
-> already excluded for that reason; the reports built from it were not, so every
-> weekly run published another batch. They are now untracked and gitignored
-> (`3609458`), but **they are still in the history** and need a proper purge plus
-> a cache drop from GitHub. That is Michal's call. Until then: never commit
-> anything under `build/reports` without grepping it for `@` first.
-
-Repo: `/Users/michaldodok/help`
-Live site: https://help.zooza.online — pages are `help.zooza.online/<area>/<slug>/`,
-**there is no `/help/` prefix** in the public URL even though the frontmatter uses one.
+> **THIS REPOSITORY IS PUBLIC.** On 2026-12-13 we found that the Intercom-derived
+> reports under `build/reports` had been committed every week since August, carrying
+> **130 real customer and franchise-owner email addresses** with names, booking
+> numbers and the text of what people wrote to support. `build/intake/` was already
+> excluded for exactly that reason; the reports built from it were not.
+>
+> **What was done** (2026-12-13): history rewritten with `git filter-repo` and
+> force-pushed to all five branches; 322 paths removed; the three client addresses
+> hardcoded in `weekly_prep.py` moved to a gitignored `email-senders.txt`. A fresh
+> clone of the public repo now shows **zero** of those paths and **zero** real
+> addresses, across the whole history.
+>
+> **What is NOT done, and needs Michal:** GitHub still serves the pre-rewrite
+> commits by SHA — verified after the push, `weekly-intake-2026-12-03.md` was still
+> retrievable at `5863b95`. And `refs/pull/1/head` cannot be rewritten by us. Both
+> need GitHub Support; the request is written and ready at
+> `help_backups/github-support-request-2026-12-13.md`.
+>
+> **The rule from now on:** never commit anything under `build/reports` without
+> grepping it for `@` first, and remember that a grep for email addresses is a floor —
+> names and booking numbers do not match it.
+>
+> Backups: `help_backups/help-pre-purge-2026-12-13.bundle` (full pre-rewrite history)
+> and `help_backups/untracked-2026-12-13/` (the 286 files removed from tracking).
 
 ---
 
@@ -276,10 +290,11 @@ Older carry-over, still unresolved:
 
 ## 9. What the last two commits did
 
-- `3609458` — untracked the 31 `build/reports` files holding raw Intercom
-  material and gitignored the patterns. Files are untouched on disk. Half a fix;
-  see the banner at the top.
-- `ac0cae3` — the 4-12 December week. 105 conversations, 72 answered by a human.
+- `d26034c` — untracked the 31 `build/reports` files holding raw Intercom material
+  and gitignored the patterns. The history rewrite later the same day finished the job.
+- `5091f95` — moved the sender allowlist out of `weekly_prep.py` and gitignored the
+  `build/app-map` capture directories.
+- `ac3306b` — the 4-12 December week. 105 conversations, 72 answered by a human.
   **Six published answers were wrong**, two of which the assistant had been
   repeating to customers: the make-up scope ("there is no setting" — there is,
   *Only the class the client is enrolled in*), the membership unit price
@@ -297,8 +312,8 @@ Older carry-over, still unresolved:
   `Cron\Payment_Reminders::COVERED_STATUSES`, `Report_Trainer` and the widget
   SDK's cookie names.
 
-Both pushed. `seo_check`, `validate_kb` and `npm run build` were all green at
-`ac0cae3`.
+All pushed and verified live on help.zooza.online. `seo_check`, `validate_kb` and
+`npm run build` were all green.
 
 Specs stamped `docs_communicated: "2026-12-13"`: api-v1 `ed34fa536` (five) and
 app `b34c75e6` (five). Dictionary: sdd-workflow `55e976d`.
