@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-08"
+last_converted: "2026-12-14"
 related_articles: ["trial-sessions", "trials-faq", "late-bookings", "pay-as-you-go-faq", "programme-settings"]
 ---
 
@@ -37,14 +37,16 @@ These settings apply to all programmes shown in that widget:
 |---|---|---|
 | **Displaying availability** | Do not show / Current status (e.g. 10/10) / Text information (e.g. available slots) | Controls what capacity information clients see on the class list |
 | **Text for the submit button** | Enrol / Enrol with obligation to pay / Log in | The label on the registration button |
-| **Show the price when a class has a payment plan** | Total programme price / Hide price | When a payment plan is set, choose whether to show the full price or hide it |
+| **Show the price in the class list when a class has a payment plan** | Total programme price / Hide price | Affects the **class list only**. Whichever you pick, a client who selects a payment plan then sees the total split into instalments — hiding it just keeps the full figure out of the browsing list |
+| **Programme list display** | Dropdown / Grid | How the programme list is rendered. A grid suits a handful of visual programmes; a dropdown suits a long list |
 | **Transfer the website visitor to the form** | Yes / No | If checked, visitors are automatically scrolled to the booking form |
 | **Hide field for discount codes** | Yes / No | Hides the discount code input on the form |
+| **Group rooms under one venue** | Yes / No | Clients pick a venue rather than a room, and the specific room is handled behind the scenes. For one address with several rooms the public does not need to choose between |
 | **Use CSS** | Yes / No | If enabled, the form automatically adapts to your website's styling; you can also add custom CSS |
 
 > **Note:** These are widget-level settings. If you have multiple widgets deployed on different pages, each widget can have its own configuration.
 
-![Screenshot — booking form settings](../../assets/images/booking-form-settings-01.png)
+![The booking form's widget settings: displaying availability, the submit button text, price display, programme list display and the discount code field](../../assets/images/booking-form-settings-01.png)
 
 ## Level 2 — Additional fields (what data to collect)
 

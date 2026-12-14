@@ -86,6 +86,42 @@ behaviour is changed after it is embedded.
 
 ![The Configure widgets screen listing Booking form, Calendar / Class, Profile, View videos, Sales form, Map and Contact form, each with an Edit button](../../assets/images/deploying-zooza-on-website-15.png)
 
+### Step 4 is a real check, not a reminder to look yourself
+
+**Zooza opens each widget's page and reads it.** Step 4 reports *All good*, or *N to fix* with
+one line per problem, graded **Not working**, **Check this** or **Tip**. The same check sits on
+each widget's own settings page under **Configure widgets**, with the time of the last run and a
+**Check again** button — which is the quicker place to use it while you are fixing one page.
+
+![A widget's settings page with its URL field and the check above the settings, reporting that every widget page loads and has the right code on it, with the time of the last check and a Check again button](../../assets/images/deploying-zooza-on-website-16.png)
+
+What it can tell you:
+
+| It says | What is wrong |
+|---|---|
+| The page doesn't load | The address 404s, times out, cannot be resolved, or redirects in a loop |
+| We couldn't find the widget's code on this page | The snippet was never pasted, or was pasted on a different page |
+| The code on this page belongs to a different widget installation | The snippet was copied from another site — copy it from your own Publish screen |
+| The widget or its loader script is on this page more than once | A duplicate paste. Remove the extra copy |
+| Some widgets point to a different website | Your widget addresses disagree with each other |
+| The website address should be your site's main address | Step 1 has a page path in it, not just the domain |
+| Your website uses http instead of https | Browsers will mark those pages as not secure |
+
+> **Wix and the npm package are a known blind spot.** On those, the code is inserted by
+> JavaScript after the page loads, so the check cannot see it and says so. That is not a fault
+> on your page — open it yourself and confirm the widget appears. The same applies if your
+> website blocks automated requests.
+
+**It can fix the commonest problem for you.** When widget addresses have drifted apart, Zooza
+offers to move every one of them to your website address, shows a before-and-after list under
+**Show the changes**, and only then applies it. If the address it proposes is the wrong one,
+correct step 1 first and run the check again.
+
+Each widget's settings also live behind **Configure widgets** — what the booking form shows
+before a client commits, what the calendar renders, and so on. See
+[Booking form settings](../guides/booking-form-settings.md).
+
+
 No website yet? You do not need one to start: Zooza's ready-made booking and profile links work on
 their own, in an email, on social media or in an Instagram bio. See
 [Publish (Widgets)](../reference/publish-widgets.md) for what each widget does.
