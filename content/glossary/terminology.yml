@@ -1525,6 +1525,9 @@ terms:
       the flag so the euro symbols go away, now takes those sessions out of the price.
       THE EURO / COIN SYMBOL IS THIS FLAG and now appears on nearly every session, which
       is correct and is not a misconfiguration.
+      CANCELLED SESSIONS. Cancelling a session does not make it free: it stays in the class
+      price until a make-up session replaces it, and then the charge moves to the make-up.
+      A cancelled session is free only when it is explicitly marked non-billable.
       LEGACY ZERO-PRICE SYMPTOM: classes built before 2026-12-01 with a number typed in
       and no session marked were deliberately left untouched and still calculate a price
       of 0. The fix is to bulk-mark their sessions billable from the sessions list, not
