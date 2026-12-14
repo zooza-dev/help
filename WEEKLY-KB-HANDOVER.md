@@ -227,10 +227,28 @@ Waiting on Michal (asked, not yet answered):
 4. Mine real customer phrasings from Intercom into `article-intents.yml`? Can be
    generated automatically; he wants to review them first. (The 2026-12-13 run
    added this week's phrasings to `terminology.yml` by hand instead — SK, CZ, RO.)
-5. Three screenshots are still missing, from 2026-12-06: the "Sessions are now
-   billable by default" notice, the booking form's "Pay the full amount / Pay
-   deposit" choice, and the invoicing settings radio group at
-   `#settings/invoice_settings`.
+5. Two screenshots are still missing, from 2026-12-06: the "Sessions are now
+   billable by default" notice, and the booking form's "Pay the full amount /
+   Pay deposit" choice. The third — the invoicing settings radio group — arrived
+   on 2026-12-14 and is published.
+
+### Screenshot round, 2026-12-14
+
+Eleven screenshots from the Playfulmotion demo company closed the whole 13
+December request list. Two of them disproved text published the day before —
+the Aliquot settings path (Price and payment, not Online registration) and the
+make-up "Per your choice" dimensions (three in-company, not four; the classes
+block is for partner companies). Both carry a dated correction note.
+
+Six behaviours were documented that nobody had asked about, each verified
+against `app/lib/str_en3.js`: the class end overriding a synced credit expiry,
+the per-client "Bank accounts we recognise" card, Split down payment invoice
+(HU/RO), a renewal plan resuming itself once the balance clears, orders whose
+payments sit on the linked booking, and the Publish step 4 diagnostics.
+
+**The lesson for next week: ask for the screen, not for the setting.** Every one
+of those six came from what was *around* the thing requested. A tight crop would
+have produced a correct page and taught nothing.
 
 Answered in the 4-12 December window, and now written up — do not re-ask these:
 
@@ -255,7 +273,9 @@ Agreed work, no decision needed — just not done yet:
   touched 13 November, while the published API-keys article sends readers to
   docs.zooza.online.
 - `deploying-zooza-on-website.md` still shows the old WordPress UI in its detailed
-  steps; steps 3 and 4 of the Publish wizard were collapsed in the screenshot.
+  steps. **The Publish wizard part is done** (2026-12-14): steps 2, 3 and 4 are
+  written up from fresh screenshots, including the step 4 diagnostics. Only the
+  WordPress plugin walkthrough further down the page is still on the old UI.
 
 Older carry-over, still unresolved:
 
