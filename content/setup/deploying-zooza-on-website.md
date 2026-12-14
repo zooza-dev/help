@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0080_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-04"
+last_converted: "2026-12-14"
 related_articles: ["publish-widgets", "customizing-widgets", "contact-form-on-your-website", "api-keys"]
 ---
 
@@ -50,9 +50,41 @@ below is yours:
 
 ![The Publish screen with its four steps and the choice between WordPress, Wix and any website](../../assets/images/publish-wizard.png)
 
+Step 2 is three cards, and picking one only changes the instructions you are given — the widgets
+themselves are identical.
+
+![Step 2 of the Publish wizard, How is your website built, offering WordPress, Wix and Any website](../../assets/images/deploying-zooza-on-website-13.png)
+
+### What step 3 actually gives you
+
+**Step 3 lists every widget separately, each with its own page URL and its own snippet.** They are
+not one block of code you paste once. Expand a widget to get its HTML and a **Copy** button, and
+**Customize embed code** to limit it to certain programmes or venues before you copy.
+
+![Step 3 of the Publish wizard with the embed method choice and the booking form's URL, HTML snippet and Customize embed code button](../../assets/images/deploying-zooza-on-website-14.png)
+
+Above the list, **Embed method** decides how the code loads:
+
+| Option | What it does |
+|---|---|
+| **Body only** | One snippet, pasted where the widget should appear. Simplest. |
+| **Head + body** | A second line goes in the page `<head>`, so the widget loads faster |
+
+The instructions alongside hold for any site builder: open the page in your editor, add an HTML or
+embed block where the widget should appear, paste the code, publish the page.
+
+> **Each widget needs its own page.** The URL shown next to a widget is where Zooza expects it to
+> live. You may embed the booking form as many times as you like, as long as at least one copy is on
+> the URL shown — change that address in the widget's settings, not by moving the embed.
+
 If you have more than one site, the **Publishing** selector at the top switches between them. The
 links at the bottom — **Configure widgets**, **Developers** and **Widget documentation** — are where
 you go once it is live.
+
+**Configure widgets** is the screen to come back to, since it is where each widget's look and
+behaviour is changed after it is embedded.
+
+![The Configure widgets screen listing Booking form, Calendar / Class, Profile, View videos, Sales form, Map and Contact form, each with an Edit button](../../assets/images/deploying-zooza-on-website-15.png)
 
 No website yet? You do not need one to start: Zooza's ready-made booking and profile links work on
 their own, in an email, on social media or in an Instagram bio. See

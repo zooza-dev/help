@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-14"
 related_articles: ["invoice-profiles-and-bank-accounts","creating-entry-passes","selling-products-during-booking","dynamic-tags"]
 ---
 
@@ -132,6 +132,13 @@ the courses did. That is what changed.
 invoice-profile model, where only the default applies to products. Ask support to move you
 across.
 
+The field is called **Invoice profile** and sits on the product's **Price and payment** card,
+with **Bank account** directly beneath it. Its default is **Inherit**, which follows the
+company default — the line above the field tells you which profile that currently resolves
+to, so you can see what inheriting means before you override it.
+
+![A product's Price and payment card with the Invoice profile field set to Inherit and a Bank account field below it](../../assets/images/orders-and-products-faq-01.png)
+
 > The picker is on the **product**, not on the order. An order inherits the profile of what
 > was sold.
 
@@ -147,6 +154,12 @@ tick to email it to the client. The invoice is created there and then, not queue
 > there, so an empty history does not mean the client got nothing. What settles it is the
 > client's own profile — the invoice is filed there either way, and they can download it
 > whenever they like.
+
+**If the order's Payments card says the money is handled elsewhere, that is why there is no
+button.** An order linked to a booking that pays for it shows *Payments related to this order
+are managed via the linked booking* and a **View payments** link instead of a payment list.
+There is nothing to invoice on the order, because the charge sits on the booking — generate
+the invoice from the booking and it covers the order with it.
 
 ## How do I link a product payment to a booking?
 

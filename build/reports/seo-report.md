@@ -1,6 +1,6 @@
 # SEO & AI Readiness Report
 
-**Generated:** 2026-12-13
+**Generated:** 2026-12-14
 
 ## Summary
 

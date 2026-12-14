@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-10-18"
+last_converted: "2026-12-14"
 related_articles: ["pay-as-you-go-programme", "pay-as-you-go-faq", "entry-pass-client-view", "linked-classes", "orders-and-products-faq"]
 ---
 
@@ -97,6 +97,19 @@ Billing is either on a **fixed day of the month** or on the **anniversary of the
 - **Removed** — passes already issued are unaffected; no further cycles are billed.
 
 > **It pauses itself.** A client who falls behind on payment stops receiving new packs, rather than quietly accumulating passes they have not paid for.
+
+**What a paused plan does and does not stop.** The order shows the pause, since when, and
+why — *the client has an unpaid balance* when Zooza paused it, *someone paused it by hand*
+when you did. While it is paused:
+
+- Nothing is billed on that plan and no further packs are issued **on that plan**.
+- Any other pass the same client renews on carries on as normal.
+- Passes they already hold stay usable — a pause does not take away what they bought.
+
+**A plan paused for an unpaid balance resumes on its own** once the balance is cleared. There
+is no button to press and nothing to remember; clearing the debt is the whole action.
+
+![An order for a renewing entry pass with its plan marked Paused: the date it paused, the reason, and a note that no further passes are issued on this plan until it resumes](../../assets/images/creating-entry-passes-01.png)
 
 > **It is a payment plan, not a subscription.** Zooza uses "subscription" for something else, and calling this one will send you to the wrong screen.
 

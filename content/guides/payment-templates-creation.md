@@ -11,7 +11,7 @@ status: published
 source_legacy_path: legacy/0086_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: true
-last_converted: "2026-12-13"
+last_converted: "2026-12-14"
 related_articles: ["price-and-payment-setup","membership-fee-setup","automatic-payment-reminders","session-payment-adjustments","billable-sessions","payments-and-billing-faq"]
 ---
 <!-- REVIEW: add all types of prepaid payment frequencies -->
@@ -436,7 +436,7 @@ block pricing. The moment you set a price per block count, the share method abov
 ### The four ways a part period can be priced
 
 The method is a per-programme choice, not something the template decides. Open the programme
-→ the **Online registration** tile → **Aliquot price calculation settings**:
+→ **Settings** → the **Price** tile → **Price and payment** → **Advanced settings**:
 
 | Option | What the part period costs |
 |---|---|
@@ -452,6 +452,11 @@ after on its normal date.
 
 Leaving it on is the safer default for cash flow; switching it off gives a lower, friendlier
 first charge. Either way the total over the term is the same.
+
+![Advanced settings on a programme's Price and payment screen: Late bookings, the four Aliquot price calculation options each with its explanation, the Include Initial Full Scheduled Payment switch and Payments are managed by registrant](../../assets/images/payment-templates-creation-36.png)
+
+> This article previously sent you to an **Online registration** tile for these settings.
+> They live under **Price and payment → Advanced settings**. Corrected 2026-12-14.
 
 
 ## Other template settings, template activation in programmes

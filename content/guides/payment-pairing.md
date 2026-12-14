@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: "legacy/0084_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-14"
 ---
 
 # Payment Pairing for Bank Transfers & Direct Debit
@@ -318,6 +318,14 @@ One manual pair is enough — there is nothing to switch on and no rule to write
 A rule with no match for 18 months switches itself off, so an old parent's account does not
 sit there waiting to catch a stranger's payment. Viewing the list needs the company-settings
 permission.
+
+**There is a second place to look, and it is the faster one day to day.** Every client's own
+page carries a **Bank accounts we recognise** card showing the accounts tied to that client,
+with a link through to the full list. If a parent asks why their transfer landed on the wrong
+child, or why it did not pair at all, open their client page first — the card either names the
+account or tells you plainly that none is recognised yet.
+
+![A client page in Zooza with the "Bank accounts we recognise" card, reading that no bank account is recognised for this client yet and that one is added when you pair a payment from it by hand or import it](../../assets/images/payment-pairing-05.png)
 
 ### Can I still rely on the payment reference?
 

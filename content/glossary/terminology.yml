@@ -6,7 +6,7 @@
 # ║  Edit there, then run: python3 scripts/sync_terminology.py      ║
 # ╚══════════════════════════════════════════════════════════════════╝
 #
-# Last synced: 2026-12-13
+# Last synced: 2026-12-14
 # Used by: scripts/normalize_terminology.py → build/terminology/dictionary.json
 #
 # Fields per term:
@@ -3846,9 +3846,9 @@ terms:
       incoming payment to a booking by hand, Zooza records that payments from that account
       belong to that customer, and pairs later payments from it automatically when they carry
       no usable reference. Listed under Payments → Payment reconciliation → AI rules &
-      filters.
+      filters, and per client on the client's own page as "Bank accounts we recognise".
     context:
-      admin: "Known payer account"
+      admin: "Known payer accounts (settings list) / Bank accounts we recognise (client page)"
       client: "(not shown to clients)"
     synonyms:
       - "known payer IBAN"
@@ -3891,6 +3891,12 @@ terms:
       instead. Started empty; no history was seeded, so an account that has never paired
       anything by hand has no rules yet. Answer "will I have to match payments every month?"
       with this, and with the reference/QR routes as the better habit.
+
+      2026-12-14 (screenshot-verified): the feature wears TWO labels in the UI and both are
+      canonical. The settings list is "Known payer accounts"; the card on an individual
+      client's page is "Bank accounts we recognise", with "Show in known payer accounts"
+      linking the two. Support answers about one parent should start from the client page,
+      not the settings list.
     public: true
 
   - id: product-stock

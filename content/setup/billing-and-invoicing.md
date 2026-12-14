@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/html/billing-settings.html"
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-11-20"
+last_converted: "2026-12-14"
 related_articles: ["invoice-profiles-and-bank-accounts", "invoice-number-series", "invoice-profile-overrides", "invoicing-overview", "szamlazz-invoices", "fakturoid-invoices", "xero-integration", "async-exports"]
 ---
 
@@ -71,6 +71,23 @@ Two things to know:
 
 - A single booking can produce multiple invoices (e.g., one per instalment, or deposit + final).
 - If a client pays 50 EUR now and 30 EUR later, each trigger fires separately.
+
+![The Invoice settings screen: the connected invoicing system, Enable automatic invoice generation, Which paid orders to invoice automatically, the two payment triggers and the Split down payment invoice switch](../../assets/images/billing-and-invoicing-15.png)
+
+### Split down payment invoice
+
+A third switch sits below the two triggers, off by default. **Leave it off unless your tax
+authority requires it.**
+
+Normally a down payment and the balance that follows end up on one invoice for the full
+amount. With **Split down payment invoice** on, paying the deposit issues an invoice for the
+deposit alone, and the rest is held back and invoiced when it is actually paid — one invoice
+per payment received.
+
+> **This exists for Hungary and Romania.** Their tax law requires a separate invoice for each
+> payment received. If you are not invoicing under rules like those, turning it on only
+> doubles the paperwork. Ask your accountant before changing it, and expect your invoice
+> numbering to carry more documents once you do.
 
 When automatic invoicing is off, no invoices are generated automatically. You can still generate invoices manually per booking (see [Manual invoice generation](#manual-invoice-generation) below).
 

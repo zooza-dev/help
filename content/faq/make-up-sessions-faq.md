@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-14"
 related_articles: ["matko-replacement-diagnostic","cancellation-log","replacement-hours-complete","capacity-and-extra-capacity"]
 ---
 
@@ -224,8 +224,19 @@ would be extended, shortened or left alone, and the earliest and latest expiry b
 after. It warns you if the change would expire anything immediately, shorten anybody's
 validity, or push an expiry past the end of its class.
 
+![The Update make-up sessions dialog: Apply current settings and Change expiry, a Preview button, the number of unused make-up sessions affected, and a note that the end of the class overrides the expiry set here](../../assets/images/make-up-sessions-faq-04.png)
+
+You have to tick **Apply current settings**, **Change expiry**, or both — previewing with
+neither simply asks you to choose one. **Confirm** stays out of reach until you have
+previewed.
+
 > **It only touches credits that are still live.** A credit that has already lapsed cannot be
 > brought back this way — run the sync *before* the deadline, not after.
+
+> **The end of the class still wins.** If the preview tells you that unused credits expire,
+> or transfer and are then valid for a set number of days, when their class ends, that
+> happens whatever expiry you set here. Extending a credit past its class end does not keep
+> it alive — change the programme's after-the-class setting instead.
 
 Use it the day you change your policy. Telling families "catch-ups are now valid for 180
 days" and leaving the old credits on the old expiry is what produces the weekend panic when
@@ -696,13 +707,20 @@ Yes, and more tightly than most people expect. The programme's **Make-ups** tile
 |---|---|
 | **Only the class the client is enrolled in** | Other sessions of their own class, and nothing else |
 | **In this programme only, but in all classes** | Any compatible class in the same programme |
-| **Per your choice** | What you pick: by programmes, by classes, by periods (billing periods), by venues |
+| **Per your choice** | What you pick: by programmes, by periods (billing periods), by venues |
 | *(nothing set)* | Every compatible session in your company |
 
 **Per your choice** is the one worth knowing about, because each dimension also has an
 "own" setting: *Only the programme the client enrolled for*, *Only the billing period the
 client enrolled for*, *Only the location the client enrolled for*. Those follow each
 client individually, so one setting covers your whole account without a list to maintain.
+
+![Restrictions on the use of make-up sessions: Availability settings with the three scope options, then separate blocks for billing periods, programmes and venues, each offering all, the client's own, or a chosen list](../../assets/images/make-up-sessions-faq-03.png)
+
+> **There is a fourth block, *Choose settings for classes*, and it is not a fourth
+> dimension.** It applies only to make-ups offered by partner companies, and decides
+> whether their sessions are available for selected classes or for every class in the
+> programme. It does nothing to make-ups inside your own company. Clarified 2026-12-14.
 
 > **This answer used to say there was no way to restrict make-ups to a client's own class.
 > That was wrong** — the setting is called *Only the class the client is enrolled in*, and

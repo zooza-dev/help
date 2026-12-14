@@ -8,7 +8,7 @@ tags: ["glossary", "terminology", "definitions"]
 status: "published"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-14"
 related_articles: ["getting-started-with-zooza", "settings-hub", "programme-settings"]
 ---
 
@@ -237,7 +237,7 @@ A person who teaches sessions and holds a login with a role that limits what the
 ### Known payer account
 A remembered link between a bank account and a customer. Pair one incoming payment to a booking by hand and Zooza pairs later payments from the same account to that customer by itself, for payments that carry no usable reference.
 
-Listed under **Payments → Payment reconciliation → AI rules & filters**. An account paired to a second customer is blocked rather than guessed at — shared family accounts and employers are common. See [Payment reconciliation](#payment-reconciliation).
+Listed under **Payments → Payment reconciliation → AI rules & filters**, and per client on the client's own page as **Bank accounts we recognise**. An account paired to a second customer is blocked rather than guessed at — shared family accounts and employers are common. See [Payment reconciliation](#payment-reconciliation).
 
 ---
 
