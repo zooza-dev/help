@@ -1,9 +1,6 @@
 {
  "carry_forward": {
-  "215476885404825": "2026-11-17",
-  "215476888089967": "2026-11-17",
   "215476888394394": "2026-12-01",
-  "215476925328444": "2026-11-19",
   "215476986739160": "2026-11-24",
   "215477101512457": "2026-12-01",
   "215477122308836": "2026-12-02",
@@ -14,12 +11,14 @@
   "215477254594795": "2026-12-12",
   "215477259615863": "2026-12-11",
   "215477272006886": "2026-12-12",
-  "215477272980702": "2026-12-12"
+  "215477272980702": "2026-12-12",
+  "215477284239187": "2026-12-13",
+  "215477285700699": "2026-12-14"
  },
- "last_run": "2026-12-13",
+ "last_run": "2026-12-20",
  "last_window": [
-  "2026-12-04",
-  "2026-12-12"
+  "2026-12-13",
+  "2026-12-19"
  ],
  "spec_baseline": [
   "api-v1/2026-02-06-buyloop-upgrade-model.md",
@@ -390,6 +389,23 @@
   "api-v1/2026-12-11-makeup-credit-sync-expiry.md",
   "api-v1/2026-12-11-roll-forward-write-guard.md",
   "api-v1/2026-12-12-customer-ai-chat-agent-poc.md",
+  "api-v1/2026-12-13-reschedule-window.md",
+  "api-v1/2026-12-14-gc-callback-declined-status.md",
+  "api-v1/2026-12-14-per-trainer-financial-access.md",
+  "api-v1/2026-12-15-replacement-terminology-unification.md",
+  "api-v1/2026-12-15-v3-payments.md",
+  "api-v1/2026-12-16-admin-clear-email-rejected-flag.md",
+  "api-v1/2026-12-17-ai-chat-mistral-provider-privacy.md",
+  "api-v1/2026-12-17-clear-500-errors.md",
+  "api-v1/2026-12-17-mandrill-rendered-body-reconciliation.md",
+  "api-v1/2026-12-17-messages-collection-performance.md",
+  "api-v1/2026-12-18-passkeys-native-apps.md",
+  "api-v1/2026-12-19-customer-data-delivery-for-backendless-apps.md",
+  "api-v1/2026-12-19-customer-sessions-collection.md",
+  "api-v1/2026-12-19-mobile-apps-rename.md",
+  "api-v1/2026-12-19-push-notifications-partner-apps.md",
+  "api-v1/2026-12-19-v3-message-jobs-and-passkeys.md",
+  "api-v1/2026-12-19-widget-customer-path-user-scope.md",
   "api-v1/API-20260516-001-RESUME.md",
   "api-v1/API-20260516-001-implementation-plan.md",
   "api-v1/API-20260706-001-implementation-plan.md",
@@ -741,6 +757,15 @@
   "app/2026-12-11-makeup-credit-sync-expiry.md",
   "app/2026-12-11-payment-detail-push-feedback-due-date.md",
   "app/2026-12-12-ai-chat-conversations-screen.md",
+  "app/2026-12-13-reschedule-window-settings.md",
+  "app/2026-12-14-google-form-responses-admin-usability.md",
+  "app/2026-12-14-instructor-booking-payments-grant.md",
+  "app/2026-12-15-replacement-terminology.md",
+  "app/2026-12-16-clear-email-rejected-flag.md",
+  "app/2026-12-17-email-rendered-copy-label.md",
+  "app/2026-12-19-developers-mobile-apps-passkeys.md",
+  "app/2026-12-19-mobile-app-push-notifications.md",
+  "app/2026-12-19-push-test-recipients.md",
   "app/APP-20260315-003-phase-3-handoff.md",
   "app/APP-20260319-001-phase-1-handoff.md",
   "app/APP-20260319-001-phase-2-handoff.md",
@@ -773,6 +798,8 @@
   "app/APP-20261208-005-implementation-plan.md",
   "app/APP-20261209-001-implementation-plan.md",
   "app/APP-20261212-001-implementation-plan.md",
+  "app/APP-20261217-001-implementation-plan.md",
+  "app/APP-20261219-001-implementation-plan.md",
   "app/SP-filter-system-analysis.md",
   "app/SP-filter-system-redesign.md",
   "app/SP-filter-system-v2.md",
@@ -855,6 +882,8 @@
   "widgets-v1/2026-12-11-inline-payment-request-state-check.md",
   "widgets-v1/2026-12-11-registration-thank-you-screen-renderer.md",
   "widgets-v1/2026-12-12-ai-chat-widget-poc.md",
+  "widgets-v1/2026-12-13-place-list-display-and-tile-renderer.md",
+  "widgets-v1/2026-12-13-reschedule-window.md",
   "widgets-v1/W1-20260602-001-implementation-plan.md",
   "widgets-v1/W1-20260610-001-implementation-plan.md",
   "widgets-v1/W1-20260701-003-implementation-plan.md",
@@ -871,6 +900,7 @@
   "widgets-v1/W1-20261123-001-implementation-plan.md",
   "widgets-v1/W1-20261211-001-implementation-plan.md",
   "widgets-v1/W1-20261211-002-implementation-plan.md",
-  "widgets-v1/W1-20261212-001-implementation-plan.md"
+  "widgets-v1/W1-20261212-001-implementation-plan.md",
+  "widgets-v1/W1-20261213-001-implementation-plan.md"
  ]
 }

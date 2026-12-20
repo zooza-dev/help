@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 ---
 
 # Payments and Billing FAQ
@@ -863,6 +863,37 @@ It cannot be undone — to start again you apply a plan, you do not resume the c
 Use the reset when the plan was applied by mistake and the figure it produced is wrong. Leave it off when the plan was right and the client is simply leaving — then the billed debt should stand.
 
 > **This is not the same as pausing.** A paused plan collects nothing but is still there and resumes; a cancelled one is finished.
+
+## What does pausing a payment plan do?
+
+**Nothing is collected, and the instalments move — they are not skipped and not collected in a
+lump on resume.** Use **Pause plan** on the booking's payment plan tab; **Resume plan** starts it
+again.
+
+| While paused | |
+|---|---|
+| Collection | Nothing is charged, including any card or Direct Debit collection |
+| An instalment that comes due | Moves one slot forward — to the plan's next billing date |
+| Reminders | None go out. They resume with the plan |
+| The parent's total | Unchanged. The schedule stretches, the amount does not shrink |
+
+So a month's pause on a monthly plan pushes every remaining instalment a month later. When you
+resume, collection continues from the next instalment, and the parent is never billed twice for
+the pause.
+
+> **Pausing past the end of the class loses the money.** Instalments that get shifted beyond the
+> class's last session are **cancelled**, not kept. On a class that ends in March, a pause long
+> enough to push February's instalment past March means that instalment is never collected. If
+> the class is ending soon, reschedule the individual payment instead of pausing the plan.
+
+**Zooza also pauses plans by itself** when the booking has an unpaid balance. That one says *the
+client has an unpaid balance* as its reason and **resumes on its own** once the balance is
+cleared — there is nothing to press. A pause you applied says *someone paused it by hand* and
+waits for you.
+
+> **There is no scheduled pause.** You cannot say "pause until 6 January"; you pause now and
+> resume when you want it running again. For a known break — a holiday shutdown — it is often
+> simpler to move the affected scheduled payments to the date you want them collected.
 
 ## Every instalment after the first says Cancelled and nobody cancelled them
 

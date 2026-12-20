@@ -166,6 +166,22 @@
     },
     {
       "@type": "Question",
+      "name": "When I email a group, can the parents see each other's addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — and not because they are in blind copy. Zooza does not use BCC at all. Every recipient\ngets their own separate email, addressed only to them. Nobody can see who else was written to,\nand no reply can go to the group.\n\nThis is also why a bulk send to 300 parents is 300 emails rather than one, and why personalised\ntags work in a group message at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Clients or Individual bookings — which should I send to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every bulk send asks this, and the answer changes what you can put in the message.\n\n\"Send a copy to the instructor\" needs Individual bookings. If the option is there but\ngreyed out, this is why: when a message goes once per client, Zooza cannot tell which\ninstructor belongs to that client — a parent may have children with three different\ninstructors. Switch the send to Individual bookings and it becomes available.\n\nThere is a separate switch, Send email also to users with additional access to booking, for\nthe second parent or guardian on a booking."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Why did a session reminder arrive at a different email address than the client's account email?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -201,15 +217,15 @@
       "name": "How do I troubleshoot emails not arriving for a specific client?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1. Go to the booking's Communication tab and check the sent email logs to confirm whether the email was sent by Zooza.\n2. Common causes for non-delivery:\n   - The client's mailbox is full (e.g., \"inbox out of storage space\" bounce).\n   - The client's email provider is filtering Zooza emails as spam.\n   - The client previously marked a Zooza email as unwanted.\n3. Ask the client to whitelist your sending address and check their spam/junk folder.\n\nZooza cannot override recipient-side filtering. If the logs confirm the email was sent, the issue is on the recipient's side."
+        "text": "1. Go to the booking's Communication tab and check the sent email logs to confirm whether the email was sent by Zooza.\n2. Common causes for non-delivery:\n   - The client's mailbox is full (e.g., \"inbox out of storage space\" bounce).\n   - The client's email provider is filtering Zooza emails as spam.\n   - The client previously marked a Zooza email as unwanted.\n3. Ask the client to whitelist your sending address and check their spam/junk folder.\n\nZooza cannot override recipient-side filtering. If the logs confirm the email was sent, the issue is on the recipient's side.\n\nCheck the client page for an \"Emails not delivered\" badge before anything else. If it is\nthere, Zooza is not even attempting delivery and nothing in the logs will say so — see\nA client says Zooza stopped emailing them\nbelow."
       }
     },
     {
       "@type": "Question",
-      "name": "A client's address is marked invalid (a cross on the client, but fine in the bookings list) — how do I clear it?",
+      "name": "A client says Zooza stopped emailing them — \"Emails not delivered\"",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You do not have to. The flag is set when delivery to that address fails, and it clears itself the next time a message is delivered there successfully.\n\nWhile it is set, the address is left out of recipient lists — which is why a bulk email to a class can quietly skip somebody. If you know the address is good (the client confirmed it, or their provider had an outage), send them a single message from the booking's Communication tab: once it lands, the flag goes and they are back in the lists.\n\nDo not swap the client to a different address just to get around it. That changes who the booking belongs to — see Client management FAQ."
+        "text": "Zooza has blocked that address, and it does not unblock itself. The client page shows an\nEmails not delivered badge with the date it started. Until it is cleared, that client gets no\nreminders, no payment requests and no bulk emails — which is why a send to a whole class can\nquietly skip one family.\n\nThis answer used to say the flag clears itself the next time a message is delivered, and\nthat you should send a single message from the Communication tab to shift it. Both were\nwrong. Zooza refuses to send to a blocked address, so there is no \"next delivery\" to clear\nit, and the manual send is refused too. Corrected 2026-12-20.\n\nFirst read why it was blocked, because only one of the reasons is yours to fix. Open the\nclient and the panel tells you:\n\n### Clearing it\n\nOpen the client → Client data correction → Clear and try again. New in December 2026 —\nbefore that you had to ask support.\n\nClear it after the client has fixed their mailbox, not before. If the mailbox is still full,\nthe very next email bounces and the address is blocked again — and then you have to wait.\n\nThe guards exist so nobody loops on a dead address:\n\n- 24 hours must pass from the block before you can clear it.\n- Seven days must pass between clears of the same address. The panel shows Available from\n  with the date.\n- Five clears per company per day.\n- Addresses blocked for a complaint, an unsubscribe or a non-existent mailbox are never\n  clearable — the button is simply not offered.\n\nDo not swap the client to a different address just to get around a block. That changes who\nthe booking belongs to — see Client management FAQ. Asking the\nclient for a working address and changing it deliberately is fine; doing it to dodge the flag\nis not.\n\nWhen you cannot clear it, say so to the client. A full mailbox, a spam complaint and a dead\naddress are all things only they can fix. Zooza blocking the address protects your sending\nreputation — if it kept emailing an address that bounces, every other parent's email would start\nlanding in spam."
       }
     }
   ]

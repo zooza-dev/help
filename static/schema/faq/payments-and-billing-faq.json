@@ -510,6 +510,14 @@
     },
     {
       "@type": "Question",
+      "name": "What does pausing a payment plan do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is collected, and the instalments move — they are not skipped and not collected in a\nlump on resume. Use Pause plan on the booking's payment plan tab; Resume plan starts it\nagain.\n\nSo a month's pause on a monthly plan pushes every remaining instalment a month later. When you\nresume, collection continues from the next instalment, and the parent is never billed twice for\nthe pause.\n\nPausing past the end of the class loses the money. Instalments that get shifted beyond the\nclass's last session are cancelled, not kept. On a class that ends in March, a pause long\nenough to push February's instalment past March means that instalment is never collected. If\nthe class is ending soon, reschedule the individual payment instead of pausing the plan.\n\nZooza also pauses plans by itself when the booking has an unpaid balance. That one says the\nclient has an unpaid balance as its reason and resumes on its own once the balance is\ncleared — there is nothing to press. A pause you applied says someone paused it by hand and\nwaits for you.\n\nThere is no scheduled pause. You cannot say \"pause until 6 January\"; you pause now and\nresume when you want it running again. For a known break — a holiday shutdown — it is often\nsimpler to move the affected scheduled payments to the date you want them collected."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Every instalment after the first says Cancelled and nobody cancelled them",
       "acceptedAnswer": {
         "@type": "Answer",

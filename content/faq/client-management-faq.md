@@ -12,7 +12,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-12-04"
+last_converted: "2026-12-20"
 ---
 
 
@@ -99,6 +99,24 @@ The new child record is linked to the same parent account. The parent can then u
 > **Note:** Adding a child here creates the attendee profile only. You still need to create a separate booking for the child in whichever class or programme they are joining.
 
 ![Add child to existing registration](../../assets/images/client-management-faq-03.png)
+
+## A parent says "registration unsuccessful" when adding a second child
+
+**Check whether one of the children they selected is already in that class.** Zooza refuses to
+book a child into a class they already hold a live place in, and a parent enrolling two children
+in one go usually ticks both — including the one who is already enrolled.
+
+What "already holds a place" covers: enrolled, waitlisted, a trial that has not finished, and
+late bookings. A cancelled or deleted booking does not block, and neither does a trial that has
+already been settled.
+
+**Tell the parent to submit again with only the new child selected.** Nothing is wrong with their
+account or their email address — the guard is per child, not per account, and the other child
+goes through on their own.
+
+> This only applies to bookings a parent makes through the booking form. Enrolling someone from
+> the admin side is not blocked, which is why you can add the same child yourself and see no
+> error.
 
 ## How does Client ID work across franchise accounts?
 

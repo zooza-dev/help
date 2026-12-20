@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-08"
+last_converted: "2026-12-20"
 related_articles: ["make-up-sessions-faq", "booking-faq"]
 ---
 
@@ -167,3 +167,23 @@ When the waitlist is disabled, clients only see sessions that currently have a f
 ### Where can I see who is on the make-up waitlist?
 
 The make-up session waitlist for a specific session is visible in the session's attendance detail. When a client joins the queue, they appear in the attendees list with a waitlist status.
+
+### Parents get the "a place has come free" email, click it, and nothing happens
+
+**A white screen after clicking the confirmation link almost always means the Zooza booking form
+is no longer on your website.** The waitlist link does not confirm the place by itself — it hands
+the parent to the booking form to complete it. If the page that used to hold the form now
+redirects somewhere else, or the form was removed during a redesign or a move to another booking
+system, the parent arrives at a page with nothing to confirm.
+
+What makes this hard to spot is that everything upstream keeps working: the queue fills, the
+place comes free, the email goes out. Only the last click fails, and it fails silently.
+
+**To fix it, put the Zooza booking form back on the address the widget points at.** It does not
+have to be a page in your menu — a hidden page is enough. Then open **Team & Settings → Publish**
+and point the booking form at that address.
+
+> **This is worth knowing before you move booking systems.** Running Zooza for attendance and
+> make-ups while sending new bookings elsewhere does not work as a halfway house: the waitlist,
+> the make-up confirmation and the client profile all need the Zooza form deployed somewhere. See
+> [Publishing Zooza on your website](../setup/deploying-zooza-on-website.md).

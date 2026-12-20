@@ -101,17 +101,37 @@ def fetch_conversations(token: str, created_after: int) -> list[dict]:
     return conversations
 
 
+# Intercom resets the connection now and then on a long run. Without a retry a
+# single reset ends the whole fetch, and because the watermark is only written at
+# the end, the next run starts from scratch. Five tries with a widening pause.
+def get_with_retry(url: str, headers: dict, tries: int = 5) -> dict:
+    for attempt in range(tries):
+        try:
+            resp = requests.get(url, headers=headers, timeout=60)
+        except requests.exceptions.RequestException as e:
+            if attempt == tries - 1:
+                print(f"giving up after {tries} tries ({e})")
+                return {}
+            time.sleep(2 ** attempt)
+            continue
+        if resp.status_code == 200:
+            return resp.json()
+        # 429 and 5xx are worth another go; anything else is a real answer.
+        if resp.status_code != 429 and resp.status_code < 500:
+            return {}
+        if attempt == tries - 1:
+            return {}
+        time.sleep(2 ** attempt)
+    return {}
+
+
 def fetch_conversation_detail(token: str, conv_id: str) -> dict:
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
         "Intercom-Version": "2.11",
     }
-    url = f"{API_BASE}/conversations/{conv_id}"
-    resp = requests.get(url, headers=headers)
-    if resp.status_code == 200:
-        return resp.json()
-    return {}
+    return get_with_retry(f"{API_BASE}/conversations/{conv_id}", headers)
 
 
 def fetch_tickets(token: str, created_after: int) -> list[dict]:
@@ -170,11 +190,7 @@ def fetch_ticket_detail(token: str, ticket_id: str) -> dict:
         "Accept": "application/json",
         "Intercom-Version": "2.11",
     }
-    url = f"{API_BASE}/tickets/{ticket_id}"
-    resp = requests.get(url, headers=headers)
-    if resp.status_code == 200:
-        return resp.json()
-    return {}
+    return get_with_retry(f"{API_BASE}/tickets/{ticket_id}", headers)
 
 
 def save_conversation(conv: dict, date_str: str):
@@ -241,6 +257,14 @@ def main():
         created = conv.get("created_at", 0)
         date_str = datetime.fromtimestamp(created, tz=timezone.utc).strftime("%Y-%m-%d")
 
+        existing = INGEST_DIR / date_str / f"conversation-{conv_id}.json"
+        if existing.exists():
+            print(f"  [{i+1}/{len(conversations)}] {conv_id} already on disk, skipped")
+            touched = conv.get("updated_at") or created
+            if touched > newest_ts:
+                newest_ts = touched
+            continue
+
         print(f"  [{i+1}/{len(conversations)}] detail {conv_id}...", end=" ", flush=True)
         detail = fetch_conversation_detail(token, conv_id)
         if detail:
@@ -262,6 +286,14 @@ def main():
         ticket_id = ticket.get("id", "unknown")
         created = ticket.get("created_at", 0)
         date_str = datetime.fromtimestamp(created, tz=timezone.utc).strftime("%Y-%m-%d")
+
+        existing = INGEST_DIR / date_str / f"ticket-{ticket_id}.json"
+        if existing.exists():
+            print(f"  [{i+1}/{len(tickets)}] ticket {ticket_id} already on disk, skipped")
+            touched = ticket.get("updated_at") or created
+            if touched > newest_ts:
+                newest_ts = touched
+            continue
 
         print(f"  [{i+1}/{len(tickets)}] ticket detail {ticket_id}...", end=" ", flush=True)
         detail = fetch_ticket_detail(token, ticket_id)

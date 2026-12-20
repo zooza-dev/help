@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-10-10"
+last_converted: "2026-12-20"
 related_articles: ["notifications-center", "sending-email-sms", "message-templates", "email-delivery-troubleshooting"]
 ---
 
@@ -219,7 +219,34 @@ In step 2 of the email send flow (the recipient review step), you can expand the
 
 Unchecking a recipient only affects this single send — it does not affect their subscription status or future sends.
 
-![Screenshot — email communication faq](../../assets/images/email-communication-faq-01.png)
+![The recipient review step of a bulk email send, with the recipient list expanded and individual recipients tickable](../../assets/images/email-communication-faq-01.png)
+
+## When I email a group, can the parents see each other's addresses?
+
+**No — and not because they are in blind copy.** Zooza does not use BCC at all. Every recipient
+gets their own separate email, addressed only to them. Nobody can see who else was written to,
+and no reply can go to the group.
+
+This is also why a bulk send to 300 parents is 300 emails rather than one, and why personalised
+tags work in a group message at all.
+
+## Clients or Individual bookings — which should I send to?
+
+Every bulk send asks this, and the answer changes what you can put in the message.
+
+| | **Clients** | **Individual bookings** |
+|---|---|---|
+| A parent with three children in three classes gets | one email | three emails |
+| Booking-specific tags (`COURSE_PRICE`, `VARIABLE_SYMBOL`, `COURSE_NAME`…) | **not available** | available |
+| Best for | general announcements — a holiday closure, a price change | anything about a particular class or payment |
+
+> **"Send a copy to the instructor" needs Individual bookings.** If the option is there but
+> greyed out, this is why: when a message goes once per client, Zooza cannot tell which
+> instructor belongs to that client — a parent may have children with three different
+> instructors. Switch the send to **Individual bookings** and it becomes available.
+
+There is a separate switch, **Send email also to users with additional access to booking**, for
+the second parent or guardian on a booking.
 
 ## Why did a session reminder arrive at a different email address than the client's account email?
 
@@ -264,13 +291,60 @@ The reminder system fires once when the scheduled send time arrives. If the sess
 
 Zooza cannot override recipient-side filtering. If the logs confirm the email was sent, the issue is on the recipient's side.
 
-## A client's address is marked invalid (a cross on the client, but fine in the bookings list) — how do I clear it?
+**Check the client page for an "Emails not delivered" badge before anything else.** If it is
+there, Zooza is not even attempting delivery and nothing in the logs will say so — see
+[A client says Zooza stopped emailing them](#a-client-says-zooza-stopped-emailing-them--emails-not-delivered)
+below.
 
-You do not have to. The flag is set when delivery to that address fails, and it clears itself the next time a message is delivered there successfully.
+## A client says Zooza stopped emailing them — "Emails not delivered"
 
-While it is set, the address is left out of recipient lists — which is why a bulk email to a class can quietly skip somebody. If you know the address is good (the client confirmed it, or their provider had an outage), send them a single message from the booking's **Communication** tab: once it lands, the flag goes and they are back in the lists.
+**Zooza has blocked that address, and it does not unblock itself.** The client page shows an
+**Emails not delivered** badge with the date it started. Until it is cleared, that client gets no
+reminders, no payment requests and no bulk emails — which is why a send to a whole class can
+quietly skip one family.
 
-Do not swap the client to a different address just to get around it. That changes who the booking belongs to — see [Client management FAQ](client-management-faq.md).
+> **This answer used to say the flag clears itself the next time a message is delivered, and
+> that you should send a single message from the Communication tab to shift it. Both were
+> wrong.** Zooza refuses to send to a blocked address, so there is no "next delivery" to clear
+> it, and the manual send is refused too. Corrected 2026-12-20.
+
+**First read why it was blocked**, because only one of the reasons is yours to fix. Open the
+client and the panel tells you:
+
+| What it says | What it means | Can you clear it? |
+|---|---|---|
+| The mailbox is refusing our emails, usually because it is full | A soft bounce — the commonest case by far | **Yes**, once the client has made space |
+| This email address doesn't exist | A typo, or a closed account | No. Get a different address |
+| The client marked our emails as spam | A complaint | No. Only the client can undo it; get a different address |
+| The client unsubscribed | They opted out | No. Get a different address |
+| Our email provider is refusing to deliver | Something at the provider | No. Contact support |
+
+### Clearing it
+
+**Open the client → Client data correction → Clear and try again.** New in December 2026 —
+before that you had to ask support.
+
+Clear it *after* the client has fixed their mailbox, not before. If the mailbox is still full,
+the very next email bounces and the address is blocked again — and then you have to wait.
+
+The guards exist so nobody loops on a dead address:
+
+- **24 hours** must pass from the block before you can clear it.
+- **Seven days** must pass between clears of the same address. The panel shows *Available from*
+  with the date.
+- **Five clears per company per day.**
+- Addresses blocked for a complaint, an unsubscribe or a non-existent mailbox are never
+  clearable — the button is simply not offered.
+
+> **Do not swap the client to a different address just to get around a block.** That changes who
+> the booking belongs to — see [Client management FAQ](client-management-faq.md). Asking the
+> client for a working address and changing it deliberately is fine; doing it to dodge the flag
+> is not.
+
+**When you cannot clear it, say so to the client.** A full mailbox, a spam complaint and a dead
+address are all things only they can fix. Zooza blocking the address protects your sending
+reputation — if it kept emailing an address that bounces, every other parent's email would start
+landing in spam.
 
 ## Related
 

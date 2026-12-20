@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0030_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-06"
+last_converted: "2026-12-20"
 related_articles: ["loyalty-sibling-discount", "linked-classes", "booking-faq", "payments-and-billing-faq", "scheduled-registration-cancellation"]
 ---
 
@@ -32,6 +32,31 @@ How to set up the Add Person option and where to set it to link payments automat
 ![How to set up the Add Person option and where to set it to link payments automatically...](../../assets/images/linked-registrations-01.png)
 
 However, if you register your children or yourself in two different classes/programmes and therefore fill in two booking forms, the system will not combine such bookings. However, you can pair them manually and they will continue to function as related.
+
+## Reading the payment section when bookings are linked
+
+This is the part that most often sends people to support, usually with the words "neither I nor
+my accountant can make sense of it". It is not complicated once you know what you are looking at.
+
+**One booking pays for the group. It is marked with the money sign** at the top of the booking
+detail, where the interlinked bookings are listed. That booking is where the money lives: the
+debt, the payments received and the balance all sit on it.
+
+| On the paying booking | On the other booking |
+|---|---|
+| *Pays for itself* and *Pays for #…* | *Paid by #…* |
+| The real balance for the whole group | A balance of 0.00 |
+
+**So a zero balance on a child's booking does not mean their place is paid for.** It means that
+booking is not the one holding the money. To see what the family actually owes, open the booking
+with the money sign.
+
+**To record a payment, add it to the paying booking** — not to the child's. Adding it to the
+wrong one is the usual cause of "the payment is in Zooza but the balance did not move".
+
+**To split them again**, open the table on the paying booking, use the three dots on the row you
+want to separate, and set that booking to pay for itself. From then on each parent's booking
+carries its own debt and its own balance.
 
 ## Link related bookings
 

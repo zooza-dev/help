@@ -46,6 +46,14 @@
     },
     {
       "@type": "Question",
+      "name": "A parent says \"registration unsuccessful\" when adding a second child",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check whether one of the children they selected is already in that class. Zooza refuses to\nbook a child into a class they already hold a live place in, and a parent enrolling two children\nin one go usually ticks both — including the one who is already enrolled.\n\nWhat \"already holds a place\" covers: enrolled, waitlisted, a trial that has not finished, and\nlate bookings. A cancelled or deleted booking does not block, and neither does a trial that has\nalready been settled.\n\nTell the parent to submit again with only the new child selected. Nothing is wrong with their\naccount or their email address — the guard is per child, not per account, and the other child\ngoes through on their own.\n\nThis only applies to bookings a parent makes through the booking form. Enrolling someone from\nthe admin side is not blocked, which is why you can add the same child yourself and see no\nerror."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How does Client ID work across franchise accounts?",
       "acceptedAnswer": {
         "@type": "Answer",

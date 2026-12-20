@@ -16,7 +16,7 @@ status: published
 source_legacy_path: legacy/0044_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 related_articles: ["tracking-billable-sessions","payment-templates-creation","outstanding-amount","price-and-payment-setup","programmes-timetables-sessions-faq"]
 ---
 
@@ -143,6 +143,23 @@ or not:
 Cancelled sessions are not counted as delivered.
 
 See [Tracking billable sessions](viewing-billable-sessions.md) for where each of those appears.
+
+## I created a class today, the price is set, and it still shows 0
+
+Open the class's sessions and look at the **Billable** switch on each one. **If none of them is
+billable, the class price is 0** — whatever number sits in the price field. The price field is
+not the price; it is the amount spread across the billable sessions, and nothing spread across
+nothing is nothing.
+
+When you change it, the price field does not need touching. Turn the sessions billable and the
+class shows the figure you already entered.
+
+> **New sessions are billable on their own.** You never have to switch it on — only off, and
+> only when a session genuinely should not be paid for. The commonest way to land here is
+> unticking Billable during setup, on the assumption it had to be set deliberately.
+
+This catches people out most often on a short class with two or three sessions, where one wrong
+tick wipes the whole price rather than a fraction of it.
 
 ## If your class still shows a price of 0
 
