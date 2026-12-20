@@ -260,7 +260,7 @@ The free account gives you access to the full Zooza feature set up to the Free p
 
 ## Is there a Zooza mobile app to download?
 
-Zooza is a web application — there is no native app to download from the App Store or Google Play. You access it through a browser at **zooza.app**. This is intentional:
+**Not a Zooza-branded one.** Zooza is a web application; you access it through a browser at **zooza.app**, and there is nothing to download from the App Store or Google Play. This is intentional:
 
 - **No installation required** — parents and instructors can open the app immediately on any device or browser without going through an app store.
 - **Always up to date** — web updates deploy instantly. There is no "please update your app" friction.
@@ -280,6 +280,21 @@ You can add it to your phone's home screen so it behaves like an app:
 3. Tap **Add to Home screen**.
 
 The icon will appear on your home screen and the app will open in full-screen mode.
+
+### But a company can have its own app built on Zooza
+
+**New in December 2026, and a different thing entirely.** If you commission a native app for
+your own clients, you register it under **Developers → Connect → Mobile apps**. Doing so gives
+it two things the web app cannot offer:
+
+- **Passkey sign-in** — face, fingerprint or screen lock instead of a login code. For a parent
+  who hits the code step every time, this removes it.
+- **Push notifications** — you upload your own Apple push key or Firebase file, send a test to
+  confirm it works, and staff can then push messages to your app's users.
+
+This is commissioned development, not a setting. Only the account owner can register and manage
+mobile apps. If you are weighing it up, the honest question is whether your parents would
+install anything at all — for most providers a link in an email still reaches more people.
 
 ## I cannot log in, and no code arrives
 

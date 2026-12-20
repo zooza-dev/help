@@ -368,6 +368,33 @@ It also skips certificate verification deliberately: this machine's Python has
 no usable CA bundle and an earlier check reported every page as unreachable for
 that reason alone.
 
+## 7c. The cross-check, and where it got to
+
+The productive pattern is **a published claim that Zooza cannot do something**,
+because it expires silently when a feature ships and nothing flags it. A plain
+grep for the broad phrasing returns ~431 lines, most of them about banks,
+browsers or Google. Narrowed to claims about a missing **Zooza** capability:
+
+    grep -rn -iE "there is no (setting|option|built-in|global|per-|native|way)|no built-in|Zooza does not (have|support|offer)|does not currently support|there is currently no|no setting (to|that|for)|cannot be configured" content/ --include=*.md
+
+That gives **53**. As of 2026-12-20, **17 checked, 4 were wrong** — a hit rate
+worth repeating, so work through the rest in batches.
+
+Do **not** try to automate the match by grepping the claim's keywords against
+`app/lib/str_en3.js`. It was tried on 2026-12-20 and every line came back as a
+candidate, because ordinary English words appear somewhere in 12,000 lines of
+UI strings. Read the claim, decide whether it is plausibly stale, then check
+that one thing properly.
+
+Wrong so far: the make-up scope, per-instructor payments, entry-pass renewal,
+and push notifications / native apps (the same claim in three articles).
+
+Held on checking: credit notes (the spec is **on_hold**, so "no credit note
+button" is still right), pay-rate visibility for instructors, make-up-only
+sessions, cancellation penalties, revision history, cross-class attendance,
+discounts on entry passes, editing an issued invoice, exclusive block
+selection, hiding the instructor row, and template access for instructors.
+
 ## 8. House rules that will bite you
 
 - **Write plainly.** No internal vocabulary in anything Michal reads — not

@@ -8,7 +8,7 @@ tags: ["glossary", "terminology", "definitions"]
 status: "published"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-14"
+last_converted: "2026-12-20"
 related_articles: ["getting-started-with-zooza", "settings-hub", "programme-settings"]
 ---
 
@@ -269,9 +269,14 @@ An ongoing programme type with a recurring fixed charge and no fixed end date (m
 ---
 
 ### Mobile access and notifications
-Zooza is a web app. There is no native mobile app to download and **no push notifications** — none exist and none are planned. What reaches people instead is email, SMS or WhatsApp.
+Zooza itself is a web app: there is no Zooza-branded app in the App Store or Google Play, and what reaches your clients from Zooza is email, SMS or WhatsApp.
 
-Any page can be bookmarked to a phone's home screen from the browser — the admin app, or a parent's own profile. It then opens full-screen like an app, but it installs nothing and sends nothing.
+Any page can be bookmarked to a phone's home screen from the browser — the admin app, or a parent's own profile. It then opens full-screen like an app, but it installs nothing.
+
+**A company can build its own native app on Zooza, and since December 2026 that app can send push notifications.** The app is registered under **Developers → Connect → Mobile apps**; users sign in to it with a passkey, and the company uploads its own Apple key or Firebase file so Zooza can send to its users' phones. This is for companies who commission an app, not something you switch on. See [Mobile apps](#mobile-app-built-on-zooza).
+
+### Mobile app built on Zooza
+A native iOS or Android app a company builds on top of Zooza and registers under **Developers → Connect → Mobile apps**. Registering it lets people sign in with a passkey — face, fingerprint or screen lock instead of a code — and lets staff send **push notifications** to its users once the company's own Apple or Firebase credentials are uploaded and tested. Distinct from the Zooza web app, which nobody downloads.
 
 ---
 

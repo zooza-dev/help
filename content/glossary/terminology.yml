@@ -3849,6 +3849,56 @@ terms:
       hand. Say this explicitly when telling operators to rely on QR codes.
     public: true
 
+  - id: mobile-app-on-zooza
+    canonical_en: "Mobile app built on Zooza"
+    category: "platform"
+    definition: >
+      A native iOS or Android app a company builds on top of Zooza and registers under
+      Developers -> Connect -> Mobile apps. Registering it lets that app's users sign in with a
+      passkey (face, fingerprint or screen lock instead of a code), and lets staff send push
+      notifications to them once the company's own Apple push key or Firebase file is uploaded
+      and tested. It is not a Zooza-branded app: Zooza itself stays a web app with nothing to
+      download from the App Store or Google Play.
+    context:
+      admin: "Mobile apps"
+      client: "(the company's own app, under its own name)"
+    synonyms:
+      - "passkey app"
+      - "partner mobile app"
+      - "native app"
+    translations:
+      sk: "Mobilná aplikácia postavená na Zooze"
+      cz: "Mobilní aplikace postavená na Zooze"
+      de: "Auf Zooza aufgebaute mobile App"
+      ro: "Aplicație mobilă construită pe Zooza"
+      hu: "Zoozára épülő mobilalkalmazás"
+      pl: "Aplikacja mobilna zbudowana na Zoozie"
+    intent_keywords:
+      en: ["is there a zooza app", "download the app", "app store", "google play",
+           "push notifications", "notify parents on their phone", "native app", "passkey login"]
+      sk: ["ma zooza aplikaciu", "stiahnut aplikaciu", "push notifikacie",
+           "upozornenia do telefonu", "prihlasenie odtlackom"]
+      cz: ["ma zooza aplikaci", "stahnout aplikaci", "push notifikace"]
+      ro: ["exista aplicatie zooza", "notificari push"]
+    do_not_confuse_with:
+      - term: "Home-screen bookmark"
+        reason: >
+          Adding zooza.app or a parent profile to a phone's home screen creates a BOOKMARK. It
+          opens full-screen with an icon, installs nothing and can never send a notification.
+          Customers asking "is there an app?" usually mean this, and the answer is still that
+          they do not need one.
+    ai_notes: >
+      Shipped 2026-12-19 (API-20261218-001 passkeys, API-20261219-001 push, API-20261219-002
+      renamed the passkey_apps registry to mobile_apps, APP-20261219-001/002/003). Push phase 1
+      is MANUAL ONLY: a staff user sends a push to one or many users through the message-job
+      pipeline. No automations send push, there is no fallback to email, and push does not
+      appear in the /messages timeline. The company supplies its own Apple key / Firebase file;
+      Zooza does not provide credentials. Only the account owner can register or manage a mobile
+      app. BEFORE 2026-12-19 the help said flatly that push notifications "do not exist and none
+      are planned" in three places (glossary, login FAQ, add-zooza-app-to-phone) — all corrected
+      2026-12-20. Zooza still has NO Zooza-branded consumer app, so "is there a Zooza app to
+      download?" is still answered no.
+    public: true
   - id: known-payer-account
     canonical_en: "Known payer account"
     category: "payments"

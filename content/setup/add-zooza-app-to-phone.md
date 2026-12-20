@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0071_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-06-01"
+last_converted: "2026-12-20"
 ---
 
 
@@ -45,9 +45,15 @@ So the honest answer to "is there an app?" is usually: you do not need one, ever
 
 **If they still want quick access**, send them their profile address — the page on your website where the profile widget lives — and the three steps above. What they get is a **bookmark** that opens full-screen with your icon. Close enough to an app for most people, and it puts their bookings and payments one tap away.
 
-## Zooza does not send push notifications
+## A home-screen bookmark does not send push notifications
 
-There are none, and none are planned. Adding a page to the home screen creates a **bookmark** — a shortcut that opens full-screen with an icon. It does not install anything and it does not send anything. Nothing appears on the lock screen.
+Adding a page to the home screen creates a **bookmark** — a shortcut that opens full-screen with an icon. It does not install anything and it does not send anything. Nothing appears on the lock screen.
+
+> **This answer used to say push notifications do not exist and none are planned.** Since
+> December 2026 they do exist, for companies who have had their own native app built and
+> registered it under **Developers → Connect → Mobile apps**. What has not changed is the point
+> of this page: a bookmark is not that app, and nothing you do on a phone's home screen turns it
+> into one. Corrected 2026-12-20.
 
 What Zooza does send:
 
@@ -57,7 +63,7 @@ What Zooza does send:
 | **SMS** | Messages you send from Communication |
 | **WhatsApp** | Conversations and templates, if you have the integration — see [WhatsApp integration](whatsapp-integration.md) |
 
-If a parent wants to be told about sessions and payments on their phone, WhatsApp or SMS is the answer, not a push notification.
+If a parent wants to be told about sessions and payments on their phone, WhatsApp or SMS is the answer — unless you have commissioned a native app of your own, which is the only route to a push notification. See [Is there a Zooza mobile app to download?](../faq/login-and-account-faq.md#is-there-a-zooza-mobile-app-to-download).
 
 ## Log out on mobile
 

@@ -251,6 +251,10 @@ No. Zooza does not have a general undo or revision history feature. Changes take
 
 To fix a mistake, you need to manually redo the correct action (e.g., bulk edit sessions back to the correct time, restore an archived item, re-enter a payment adjustment).
 
+> **Deleting is the exception.** Deleted bookings, classes and several other records go to the
+> **Trash** and can be restored from there — so a deletion is not the one-way door an edit is.
+> See [Trash and restore](../guides/trash-and-restore.md) before you redo anything by hand.
+
 ## I changed the time on one session but it changed on many (or all) sessions — how do I fix it?
 
 This happens when the edit was applied using **Bulk Edit** — which updates all selected sessions at once — rather than editing a single session inline.

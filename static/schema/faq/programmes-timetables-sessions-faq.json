@@ -201,7 +201,7 @@
       "name": "Is there an undo button in Zooza?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Zooza does not have a general undo or revision history feature. Changes take effect immediately and cannot be automatically reversed.\n\nTo fix a mistake, you need to manually redo the correct action (e.g., bulk edit sessions back to the correct time, restore an archived item, re-enter a payment adjustment)."
+        "text": "No. Zooza does not have a general undo or revision history feature. Changes take effect immediately and cannot be automatically reversed.\n\nTo fix a mistake, you need to manually redo the correct action (e.g., bulk edit sessions back to the correct time, restore an archived item, re-enter a payment adjustment).\n\nDeleting is the exception. Deleted bookings, classes and several other records go to the\nTrash and can be restored from there — so a deletion is not the one-way door an edit is.\nSee Trash and restore before you redo anything by hand."
       }
     },
     {
