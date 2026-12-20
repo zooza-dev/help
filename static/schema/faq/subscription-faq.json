@@ -41,7 +41,7 @@
       "name": "How do I cancel my Zooza subscription?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Go to your name → Subscription → Manage subscription and follow the cancellation steps in the billing portal. If you have trouble, contact Zooza support."
+        "text": "Go to your name → Subscription → Manage subscription and follow the cancellation steps in the billing portal. If you have trouble, contact Zooza support.\n\n### There is no \"Manage subscription\" button, so I cannot cancel\n\nCheck whether you are paying anything at all. The button only appears when there is a paid\nsubscription to manage. On the Free plan — up to 10 clients — there is nothing to cancel,\nnothing is charged, and no button is shown. The commonest version of this question comes from\nsomeone who believes they are being billed and is not.\n\nIf that is your situation, you have two choices:\n\nExport anything you want to keep before you ask for deletion, because deletion is final.\nBookings, clients and payments all export from their own lists.\n\nIf you are on a paid plan and the button still does not appear, keep scrolling — it sits\nunderneath the plan tiles, which is the step most people miss. See\nWhere do I find my Zooza subscription invoice?\nabove for the screenshot."
       }
     }
   ]

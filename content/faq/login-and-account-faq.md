@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 related_articles: ["instructor-access-faq","managing-instructors","user-roles","add-zooza-app-to-phone","passkey-login"]
 ---
 
@@ -291,6 +291,24 @@ Check **Settings → General → Access** for which address is registered as you
 
 > **Zooza never says whether an address exists.** Type any address and the screen says a code has been sent, whether or not the account is real. That is deliberate — telling an attacker which addresses are registered is a gift — but it does mean "it says it sent a code and nothing came" is also what you see when the address was simply never an account here.
 
+
+## The code field shows an email address, and then a red error with no text
+
+**The phone filled the field in, not Zooza.** On a phone, the login code box sits where a
+browser expects a password, so the keyboard's autofill drops the saved email address into it.
+The person then submits an email address where a numeric code should be, and gets a refusal
+with no message to explain it.
+
+**What to tell them:** clear the field completely, then type the code from the email by hand.
+Not paste over the top of it — clear it first, because some keyboards leave the old value
+behind.
+
+It is worth sending them a screenshot of the code box with the right thing in it, because the
+screen looks correct to someone who has not noticed what was filled in.
+
+> **The real fix is to stop using codes on that device.** Set up a passkey (fingerprint or face)
+> once and the code step disappears for good on that phone. For a parent who hits this every
+> time they log in, that is the answer rather than better instructions.
 
 ## Several parents say the profile "throws them out" — check your cookie banner first
 

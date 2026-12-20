@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/html/setting-the-price-on-a-course.html"
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 related_articles: ["payment-templates-creation","membership-fee-setup","late-bookings","payment-options","stripe-payments-faq","integrations-hub"]
 ---
 
@@ -250,6 +250,28 @@ its own right, and it is the one being bought that shows up in the link.
 > 0,00 and confirm it, so nothing warns you. Open your own registration link after
 > setting up a class and read the price back — it is the fastest check there is, and
 > it catches this before a parent does.
+
+**Since December 2026 there is a third level to check, and it is the one people miss:**
+
+3. **The sessions.** The class price is made up of its **billable** sessions. If every session
+   in the class is marked non-billable, the class calculates as 0 no matter what is typed in the
+   price field. New sessions are billable by default, so this comes from somebody unticking it
+   during setup. See [Billable sessions](billable-sessions.md).
+
+### The price is set, but the client never sees it
+
+Two different symptoms with two different causes — the difference is whether the **email** also
+omits the price.
+
+| What you see | Cause |
+|---|---|
+| No price in the class list, but the price **is** on the confirmation email and the booking | **Show the price in the class list when a class has a payment plan** is set to *Hide price*. This is a display choice; the money is correct. See [Booking form settings](booking-form-settings.md) |
+| No price **anywhere** — not in the form, not in the email, and the booking owes nothing | The price really is 0. Work through the three levels above, starting with the sessions |
+
+> **Read the booking, not the form.** Open a booking made through the link and look at what it
+> owes. If it owes the right amount, you have a display setting; if it owes nothing, you have a
+> pricing problem. That one check separates the two in seconds and is faster than hunting
+> through settings.
 
 ### The payment step is blank on the booking form
 

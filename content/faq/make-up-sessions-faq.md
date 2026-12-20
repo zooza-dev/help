@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-14"
+last_converted: "2026-12-20"
 related_articles: ["matko-replacement-diagnostic","cancellation-log","replacement-hours-complete","capacity-and-extra-capacity"]
 ---
 
@@ -243,7 +243,7 @@ days" and leaving the old credits on the old expiry is what produces the weekend
 a term ends. The 180 days are counted **from the day the credit was created**, which is the
 day the absence or cancellation was recorded — not from the day you changed the setting.
 
-If you would rather deal with one booking, you can still expire or delete a single credit by hand. See *How do I delete or expire a make-up credit?* below.
+If you would rather deal with one booking, you can change, extend or delete a single credit by hand. See *How do I change, extend or delete one client's make-up credit?* below.
 
 ## Can make-up credits carry over to the next billing period?
 
@@ -303,12 +303,26 @@ The validity window is the deadline for **booking** the make-up session — not 
 
 The only other timing rule: make-up sessions only appear as bookable options **4 days before** the target class's start date. So if the client wants to book a session that starts the following month, it will not appear in their list until 4 days before.
 
-## How do I delete or expire a make-up credit?
+## How do I change, extend or delete one client's make-up credit?
 
-Go to the booking detail page. Scroll to the **Credits** section at the bottom. Click **Show all credits** to see every credit on that booking. Find the make-up credit you want to remove, click the **More** button next to it, and either:
+Go to the booking detail page. Scroll to the **Credits** section at the bottom. Click **Show all credits** to see every credit on that booking. Find the make-up credit, click the **More** button next to it, and either:
 
-- Change the expiration date to a past date (to let it expire), or
-- Click the **Delete** button to remove it entirely.
+- **Change the expiration date.** Forward to give that client longer, or back to a past date to let it expire.
+- **Delete** it outright.
+
+So there are three levels, and it is worth knowing which one you want before you start:
+
+| You want to change | Use |
+|---|---|
+| One client's credit | The **More** button on that credit, here |
+| Every unused credit on one programme | The programme's **Make-ups** tile → *Restrictions on the use of make-up sessions* |
+| Every unused credit in the company | **Settings → Make-up sessions** |
+
+> **Once a credit has expired, you cannot bring it back.** The expiry field on a lapsed credit
+> does not revive it, and neither does the bulk sync — it only touches credits that are still
+> live. If a batch has already lapsed and the client should not have lost them, either grant
+> free session credits in their place, or write to support, who can restore the originals.
+> Either way, change the expiry **before** the deadline rather than after.
 
 ## What happens to unused make-ups when I cancel a booking?
 

@@ -11,7 +11,7 @@ status: published
 source_legacy_path: legacy/0086_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: true
-last_converted: "2026-12-14"
+last_converted: "2026-12-20"
 related_articles: ["price-and-payment-setup","membership-fee-setup","automatic-payment-reminders","session-payment-adjustments","billable-sessions","payments-and-billing-faq"]
 ---
 <!-- REVIEW: add all types of prepaid payment frequencies -->
@@ -365,6 +365,26 @@ deliberate.
 To put it back, edit the **upcoming** instalment to the correct figure. From there the months
 after it copy the corrected amount.
 
+#### How do I change a membership price from now on?
+
+**Edit the next instalment to the new amount. That is the whole job.** Every month after it
+copies the figure, so one edit changes the price for good without touching the plan or the
+template.
+
+A worked example, because this is asked in exactly this shape: a client pays 545 a month, and
+from December they should pay 450. Open the plan, set the **December** instalment to 450, save.
+January 2027 and every month after it will be 450. Months already processed keep what they were
+charged — they are history, and changing them would not take money back anyway.
+
+| You want | Do this |
+|---|---|
+| A new price from a given month | Edit that month's instalment. Later months follow |
+| One month cheaper, then back to normal | Edit that month, **then edit the month after it back** — otherwise the discount sticks |
+| A different plan entirely | Apply a different payment template, rather than editing figures |
+
+> **The second row is the one that goes wrong.** A one-off reduction looks finished when you
+> save it, and it quietly becomes the new price.
+
 ### A plan starts on the day the booking was made
 
 Not on the day the class starts. A parent who books three weeks before the first session
@@ -432,6 +452,32 @@ accounts can get different answers to the same question.
 
 So "sessions times the price" *is* the right explanation — but only when you are not using
 block pricing. The moment you set a price per block count, the share method above takes over.
+
+### My plan has one more instalment than I expected
+
+A class running February to June, billed on the 1st, and the preview shows **six** instalments
+rather than five. Nothing is wrong, and the reason is worth knowing before you set up a term.
+
+**If the billing day does not fall exactly on the day the plan starts, the first period is a
+part period — and a part period is an instalment in its own right.** A plan that begins on
+25 January with billing on the 1st runs 25 January → 1 February as its first period, and then
+1 February, 1 March, 1 April, 1 May and 1 June. Six.
+
+| Plan starts | Billing day | Instalments Feb–Jun |
+|---|---|---|
+| **1 February** | 1st | 5 — the start lands on the billing day, so no part period |
+| 25 January, or any other date | 1st | 6 — the stub from the start to 1 February is the first one |
+
+So the lever is the **plan's start date**, not the template. Start it on the billing day and the
+extra instalment disappears; start it anywhere else and you get a part period whose price
+depends on your proration setting (below).
+
+> **Always read the preview before you apply a plan to a whole term.** It shows the number of
+> instalments and the first and last dates. Checking one booking there takes a minute; finding
+> out from a parent in March that everyone has an extra payment does not.
+
+Note that this is a different thing from **Include Initial Full Scheduled Payment**, which adds
+a *full* period to the first charge rather than creating an extra instalment.
 
 ### The four ways a part period can be priced
 

@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 related_articles: ["payment-pairing","inbound-payments","outstanding-amount","reports-dashboard"]
 ---
 
@@ -157,7 +157,7 @@ Each payment card shows:
 |---|---|
 | `Amount` | Payment amount. |
 | `Payment reference` | Reference number. |
-| `Date of receipt` | When payment was received. |
+| `Date of receipt` | When the money was credited. See *Which date is which* below — it is not always the bank's own date. |
 | `Source` | "Manual input", "Zooza", "Bank import", etc. |
 | **Show in booking details** | Link to the related booking. |
 | `Transaction type` | E.g. "Payment by bank transfer", "Credit". |
@@ -167,6 +167,31 @@ Each payment card shows:
 | `Created by` | User who recorded the payment. |
 | `Payment category` | E.g. "Programmes". |
 | `Note` | Additional notes. |
+
+#### Which date is which
+
+Open a payment and there are up to three dates. They answer different questions, and treating
+them as one is how reconciliations end up disagreeing with a bank statement.
+
+| Field | What it is |
+|---|---|
+| `Date created` | When the record appeared in Zooza |
+| `Date payment sent` | When the payer's bank sent it |
+| `Date of receipt` | When it was credited |
+
+> **The two bank dates are only real when the bank told us.** That happens for payments arriving
+> through the **GoCardless** integration and for payments **imported from a CSV statement**.
+
+**For a payment paired from a bank notification email, all of them are the same date**, because
+banks send those emails the moment the money lands and the email usually carries no date of its
+own — so Zooza records the moment it arrived. In practice that is right; the exception is a
+transfer that crosses midnight, which is rare.
+
+**If you need the bank's own dates for your accounting, import the statement** rather than
+relying on the email parser. The email route pairs faster, the CSV route carries the dates.
+
+> **The payments export has every field except the class.** Cross-reference it with the bookings
+> export when you need the class on the same row.
 
 Pagination shows total pages and results count.
 

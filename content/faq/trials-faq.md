@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-08"
+last_converted: "2026-12-20"
 related_articles: ["trial-sessions", "trials-daily-business", "booking-form-settings", "sending-email-sms", "booking-faq"]
 ---
 
@@ -272,6 +272,31 @@ When a client books a trial, the system can reserve a spot in the **class-wide**
 **Workaround:** Go to **Programme → Settings** → the **Trial** tile → **Trial settings** and configure trial bookings to use **extra capacity** only. This ensures that trial reservations never consume spots intended for paying clients. The trial client is added on top of the normal capacity limit instead of inside it.
 
 If you prefer to keep the current setting, you will need to manage overbooking manually — for example, by contacting the trial client and moving them to a different session that still has available spots. <!-- REVIEW: confirm "extra capacity" setting label matches current UI -->
+
+## Can I set a deadline for using up a multi-session trial?
+
+**No — there is no "use your trial sessions within N days" setting.** A client who buys a
+four-session trial can spread those four sessions over as long as the class runs, and nothing
+expires them.
+
+The nearest lever is **Sessions shown in Form → By number of days**, and it is worth
+understanding what it actually does: it limits **how far ahead the booking form offers dates**,
+counted from the moment the client is choosing. Set 10 days and someone booking on 12 January is
+offered sessions up to 22 January. It stops a parent booking a trial three months out; it does
+not stop them taking three months to use four sessions.
+
+What providers do instead, in order of how often it works:
+
+1. **Sell a shorter trial.** Most of the pressure comes from a four-session trial; one or two
+   sessions rarely drifts.
+2. **Use the trial automation.** It will not expire the sessions, but it moves the booking to
+   **Trial lost** after a set number of days once the trial has ended, so your list stops
+   showing people who quietly stopped coming.
+3. **Say it in the programme description.** "Trial sessions to be used within four weeks" with
+   a note on the booking form is what most people fall back on, and it is honest about being a
+   rule you enforce rather than one Zooza enforces.
+
+See [Trial sessions](../setup/trial-sessions.md#sessions-shown-in-form) for the field itself.
 
 ## Can I stop someone who already had a trial from booking another one?
 

@@ -150,6 +150,14 @@
     },
     {
       "@type": "Question",
+      "name": "The code field shows an email address, and then a red error with no text",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The phone filled the field in, not Zooza. On a phone, the login code box sits where a\nbrowser expects a password, so the keyboard's autofill drops the saved email address into it.\nThe person then submits an email address where a numeric code should be, and gets a refusal\nwith no message to explain it.\n\nWhat to tell them: clear the field completely, then type the code from the email by hand.\nNot paste over the top of it — clear it first, because some keyboards leave the old value\nbehind.\n\nIt is worth sending them a screenshot of the code box with the right thing in it, because the\nscreen looks correct to someone who has not noticed what was filled in.\n\nThe real fix is to stop using codes on that device. Set up a passkey (fingerprint or face)\nonce and the code step disappears for good on that phone. For a parent who hits this every\ntime they log in, that is the answer rather than better instructions."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Several parents say the profile \"throws them out\" — check your cookie banner first",
       "acceptedAnswer": {
         "@type": "Answer",
