@@ -334,6 +334,21 @@ Older carry-over, still unresolved:
 - Communication → History shows a Slovak `Prijaté` in the `Status` column.
 - Three privacy questions about the images on the history page.
 
+## 7b. Verifying a publish — use the script, do not guess the URL
+
+`python3 scripts/verify_live.py 'content/faq/trials-faq.md=some phrase' --wait`
+
+**The live URL is neither the slug nor the content folder.** Docusaurus files an
+article under its own area, so `content/guides/dynamic-tags.md` is served at
+`/communication/dynamic-tags/` and `content/reference/programme-settings.md` at
+`/programmes/programme-settings-reference/`. Guessing produced false "missing"
+reports two weeks running, each one looking like a broken deploy. The script
+reads the URL off `build/exports/docusaurus/dist`, so run the build first.
+
+It also skips certificate verification deliberately: this machine's Python has
+no usable CA bundle and an earlier check reported every page as unreachable for
+that reason alone.
+
 ## 8. House rules that will bite you
 
 - **Write plainly.** No internal vocabulary in anything Michal reads — not
