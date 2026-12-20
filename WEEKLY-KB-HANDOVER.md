@@ -97,17 +97,26 @@ job fails harmlessly; ignore it.
 
 `scripts/intake/.weekly_state.json` is the watermark. It says:
 
-- last run: **2026-12-13**, window **2026-12-04 → 2026-12-12**
-- **15 conversations carried forward** — nobody has answered these, so they stay
-  in the queue. Oldest is 2026-11-17. They reappear automatically on the next
-  prep run.
+- last run: **2026-12-20**, window **2026-12-13 → 2026-12-19**
+- **14 conversations carried forward** — nobody has answered these, so they stay
+  in the queue. Oldest is 2026-11-24. They reappear automatically on the next
+  prep run. Three aged out after four weeks on 2026-12-20 and were dropped:
+  `215476885824...` (iPhone forward, no question), `215476888089967` (where a
+  discount code was used, re-asked 5x), `215476925328444` (BBBA dashboard
+  report problems, a Word document was promised).
 
 Raw Intercom conversations are on disk at
 `/Users/michaldodok/help_ingest/intercom/<YYYY-MM-DD>/conversation-<id>.json`,
-complete through **2026-12-12**.
+complete through **2026-12-19**.
 
 Run the fetch first and pass `--no-fetch` to the prep — the reasons are above. A
 nine-day window took about seven minutes in the background on 2026-12-13.
+
+**`fetch_intercom.py` can now be re-run safely (2026-12-20).** Intercom reset the
+connection mid-run and the whole fetch died with nothing kept, because the
+watermark is only written at the end. The script now retries a failed request
+five times with a widening pause, and skips any conversation or ticket already on
+disk — so if it dies again, just run it again and it picks up where it stopped.
 
 `INTERCOM_TOKEN` lives in `/Users/michaldodok/help/.env`. `.env` and
 `build/intake/zooza-session.json` are credentials and must never be committed.
@@ -258,6 +267,46 @@ Answered in the 4-12 December window, and now written up — do not re-ask these
   Written into `payment-templates-creation.md` and the dictionary.
 - `COURSE_*` vs `EVENT_*`: the rule is in `dynamic-tags.md`, including the
   cancellation-confirmation case. Closed.
+
+### The 13-19 December week
+
+Numbers to read carefully: the prep reports 114 conversations, but **46 of them
+are the Christmas mailshot of 16 December** (16 admin-initiated emails plus 28
+conversation shells with no source at all). The real figure is **43
+customer-initiated conversations**. Check `source.delivered_as` before quoting a
+weekly total — a campaign inflates it and makes a quiet week look busy.
+
+**The strongest repeat signals, in order:**
+
+1. **API keys and exports — four separate conversations**, and the oldest has
+   been waiting 18 days. People are finding the Developers tab, asking what it
+   costs, and being told new keys are not being issued by hand. Meanwhile the
+   published API-keys article still sends readers to docs.zooza.online and
+   `api-docs` is stale. **This is now the biggest documentation gap we have.**
+   One customer (LaPortella) is leaving for another system on 1 January and
+   wants a full export; the export limits in the UI did not let them.
+2. **Email delivery blocks** — written up this week, including the correction.
+3. **Payment section on linked bookings is unreadable** — two separate
+   customers, independently, one of them escalating. Written up, but the help
+   can only explain a screen that is genuinely hard to read.
+
+**Verified and written up this week** — see the commit for the list. One
+correction: the blocked-email answer was wrong in a way that sent people to do
+something the API refuses.
+
+**Not written up, needs verifying first:** a support answer stated that
+membership plans create the next instalment only after the previous one has been
+processed, and that a plan applied with a start date in the past leaves its most
+recent instalment showing *Scheduled* until the overnight run. Plausible and it
+matched the customer's symptom, but it could not be found in the code in the
+time available. Do not publish it until somebody has.
+
+**Specs:** 31 implemented and not yet communicated, none of them documented.
+The user-facing ones are the reschedule window (API/APP/W1-20261213), per-trainer
+access to booking payments (API/APP-20261214 — this one has breaking changes to
+who may invite team members, and will generate tickets), the self-service email
+unblock (done), the unrendered-email label (API-20261217-002/003), and the place
+list grid in the registration widget (W1-20261213-001).
 
 Agreed work, no decision needed — just not done yet:
 
