@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-12-14"
+last_converted: "2026-12-20"
 ---
 
 # Programme Settings
@@ -344,6 +344,29 @@ Controls attendance tracking and session rescheduling.
 |---|---|
 | `Allow rescheduling of sessions` | Lets clients reschedule their own sessions (respects instructor availability). |
 | `Automatically approve requests for session rescheduling` | Auto-approves reschedule requests. If disabled, the instructor must approve each request. |
+| `A session can be rescheduled only once` | A session a client has already moved cannot be moved again. |
+| `Limit rescheduling in` | `days` or `months` — which of the two fields below applies. |
+| `Clients can reschedule a session up to N days from its original date` | **Days mode.** Counts both ways, so the session can move earlier by the same amount. |
+| `Clients can reschedule a session up to the end of N months from its original date` | **Months mode.** From the start of the Nth month before the session's month to the end of the Nth month after it. |
+| `Clients can reschedule a session that is no more than N days from today` | How far ahead a session may be for the client to start moving it. Empty = no limit. `0` = only on the session's own day. |
+| `Instructors must follow the same limits (owners, assistants and main instructors are exempt)` | Off by default. See below. |
+
+**Worked examples.**
+
+| Setting | A session on | Can move to |
+|---|---|---|
+| 30 **days** | 15 March | 13 February – 14 April |
+| 1 **month** | 3 January | 1 December – 28 February |
+
+Past dates are never offered, whatever the window says.
+
+**The defaults are 30 days and 30 days ahead**, which is exactly how Zooza behaved before these
+fields existed — so nothing changed for anyone until they touch the settings.
+
+> **The instructor switch is narrower than it looks.** With it on, the limits apply to
+> instructors, external instructors and receptionists in three places: approving a client's
+> request, changing a session's date, and cancelling a session with a replacement date. Owners,
+> assistants and main instructors are never limited.
 
 > If both make-up sessions and rescheduling are enabled, a warning appears: clients can both cancel and request a make-up, which may cause confusion.
 

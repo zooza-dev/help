@@ -6,7 +6,7 @@
 # ║  Edit there, then run: python3 scripts/sync_terminology.py      ║
 # ╚══════════════════════════════════════════════════════════════════╝
 #
-# Last synced: 2026-12-14
+# Last synced: 2026-12-20
 # Used by: scripts/normalize_terminology.py → build/terminology/dictionary.json
 #
 # Fields per term:
@@ -1356,6 +1356,14 @@ terms:
       expiry (fixed date / recount from created / extend by N days). Always previews counts, the expiry
       range and warnings first. It only touches credits still live — a lapsed credit cannot be revived,
       so run it BEFORE the deadline. Expiry is still counted from the day the credit was created.
+      2026-12-20 (API-20261215-001, CHECKED — DO NOT "FIX" THE HELP): the code now uses `replacement`
+      as the only identifier — column values, wire values, translation KEYS, CSS classes, the
+      `course_features` filter token (`has_make_ups` became `has_replacements`) and the published
+      `attendance.type` value (`make_up` became `replacement`). User-facing ENGLISH is explicitly out
+      of that spec's scope: the app still says "Make-ups", "Has make-up sessions", "Attendance and
+      make-ups", and this stays the canonical English term in help articles, emails and marketing.
+      So a translation key named `*__replacements__*` rendering the words "make-up session" is
+      CORRECT and is not a missed rename. Verified against app/lib/str_en3.js on 2026-12-20.
     public: true
 
   - id: transferred-make-up-session

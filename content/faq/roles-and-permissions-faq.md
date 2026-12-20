@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-06"
+last_converted: "2026-12-20"
 related_articles: ["role-selection-guide", "instructor-access-and-roles-faq", "add-instructors", "settings-hub", "king-of-a-group"]
 ---
 
@@ -31,13 +31,19 @@ roles; the map in the app is the one that matches the build you are actually run
 Zooza offers six predefined roles with different levels of access:
 
 - **Owner** — full access to all features and settings.
-- **Assistant** — broad administrative access including programmes, classes, calendar, clients, bookings, and limited payments (can add payments but cannot adjust prices, issue invoices, or manage payment templates). Can add team members and locations in Settings.
+- **Assistant** — broad administrative access including programmes, classes, calendar, clients, bookings, and limited payments (can add payments but cannot adjust prices, issue invoices, or manage payment templates). Can add team members (any role except owner) and locations in Settings. Cannot edit an owner's card.
 - **Main instructor** — can view and edit all classes and sessions across instructors, manage attendance, see their own clients and bookings, upload documents, and communicate with their clients. Cannot access Programmes, Programme Settings, or the Settings section.
 - **Instructor** — can take attendance on their own classes, view their own clients and bookings, add payments, and communicate with their clients. Does not have access to other administrative sections.
 - **External instructor** — attendance-only access. Can see their calendar sessions and record attendance. Cannot see client contact details, move or copy bookings, or work with payments.
 - **Receptionist** — limited to viewing the current day's sessions, recording attendance (arrived/absent), and adding cash payments. Cannot see client contact details, move bookings, or communicate with clients.
 
 For the full comparison table, go to **Settings --> Team --> Access** and refer to the role matrix displayed below the add-user form. See also: [User roles](../guides/user-roles.md).
+
+> **Who may invite a team member changed in December 2026.** Owners can invite anyone; assistants
+> anyone but an owner; main instructors an instructor only. Instructors, external instructors and
+> receptionists can no longer invite anybody — they could before. See
+> [Who can add a team member?](../guides/user-roles.md#who-can-add-a-team-member) if somebody
+> reports losing the ability.
 
 ## Which role should I assign to an instructor who also handles bookings?
 

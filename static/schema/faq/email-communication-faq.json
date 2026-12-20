@@ -177,7 +177,7 @@
       "name": "Clients or Individual bookings — which should I send to?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every bulk send asks this, and the answer changes what you can put in the message.\n\n\"Send a copy to the instructor\" needs Individual bookings. If the option is there but\ngreyed out, this is why: when a message goes once per client, Zooza cannot tell which\ninstructor belongs to that client — a parent may have children with three different\ninstructors. Switch the send to Individual bookings and it becomes available.\n\nThere is a separate switch, Send email also to users with additional access to booking, for\nthe second parent or guardian on a booking."
+        "text": "Every bulk send asks this, and the answer changes what you can put in the message.\n\n\"Send a copy to the instructor\" needs Individual bookings. If the option is there but\ngreyed out, this is why: when a message goes once per client, Zooza cannot tell which\ninstructor belongs to that client — a parent may have children with three different\ninstructors. Switch the send to Individual bookings and it becomes available.\n\nThere is a separate switch, Send email also to users with additional access to booking, for\nthe second parent or guardian on a booking.\n\nSee Sending email and SMS for the copy checkboxes in full,\nincluding what is left out of a copy."
       }
     },
     {

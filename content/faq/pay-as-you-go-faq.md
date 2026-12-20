@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-09-27"
+last_converted: "2026-12-20"
 related_articles: ["pay-as-you-go-programme", "creating-entry-passes", "entry-pass-client-view", "session-booking-reminder", "booking-form-settings"]
 ---
 
@@ -141,15 +141,30 @@ was never limited to a class in the first place.
 
 ## Can I set up a recurring membership that automatically gives clients a new set of credits on a cycle (e.g. 8 visits every 35 days)?
 
-Zooza does not have a native auto-renewing credit subscription on a custom cycle. There is no built-in mechanism to automatically grant a new entry pass every N days tied to a Stripe subscription.
+**Yes — give the entry pass a renewal plan.** Each cycle issues a fresh pack and bills for it
+like any other purchase. It is native; no Stripe subscription product and no custom work.
 
-The closest alternative is an **Entry Pass**:
-- You define a pass (e.g. 8 entries).
-- Clients purchase it manually (through their profile or at checkout).
-- Entries are deducted each time they book a session.
-- When the pass runs out, they purchase a new one.
+Set it on the entry pass itself. One payment plan can serve several passes, and the pass tells
+you its cadence in words — for example *"Bills from the purchase date, a whole pack each cycle"*.
 
-If you want recurring billing for the pass (so clients are charged automatically on a schedule), this requires setting up a **Stripe subscription product** that issues the pass on renewal — which is a custom configuration. Contact Zooza support to discuss whether this is possible for your setup.
+| | |
+|---|---|
+| **Cycles available** | Monthly, quarterly, half-yearly, yearly |
+| **Billing date** | A fixed day of the month, **or** the anniversary of the purchase |
+| **What each cycle does** | Issues a whole new pack and charges for it |
+| **If the client falls behind** | The plan pauses itself — no new packs until the balance is cleared, and passes they already hold stay usable |
+
+> **An arbitrary day count is the part that does not exist.** "Eight visits every 35 days" cannot
+> be set up, because the cycle follows calendar periods rather than a number of days. If 35 days
+> matters more than the calendar, monthly is the nearest fit; if the pack size matters more,
+> leave it as a one-off purchase the client repeats.
+
+> **This answer used to say Zooza has no native auto-renewing credit subscription and pointed at
+> a custom Stripe subscription product. That was wrong** — renewal plans on entry passes do
+> exactly this. Corrected 2026-12-20.
+
+See [Creating entry passes](../guides/creating-entry-passes.md#renewal) for the full setup and
+what happens when a plan is removed or switched off.
 
 See [Creating entry passes](../guides/creating-entry-passes.md) for how to configure entry passes.
 

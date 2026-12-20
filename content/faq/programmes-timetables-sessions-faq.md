@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-11-20"
+last_converted: "2026-12-20"
 related_articles: ["classes-list", "payments-and-billing-faq", "creating-a-class", "programme-settings", "billable-sessions"]
 ---
 
@@ -493,6 +493,39 @@ If you cannot find a class and suspect it belongs to an archived programme:
 2. Open the archived programme to view its classes directly.
 
 This change only affects admin pickers and list views (e.g. when assigning classes for make-up sessions or scheduling). The widget already excluded archived programme classes and is not affected.
+
+## How far ahead can a parent move a session? (New in December 2026)
+
+**You decide now, per programme.** Until December 2026 two 30-day rules were fixed in the code;
+they are now settings under the programme's **Attendance** tile, and they still default to 30
+days, so nothing moved for anyone who leaves them alone.
+
+Two separate questions, two separate fields:
+
+| The question | The field |
+|---|---|
+| **How far** may they move it? | *Limit rescheduling in* — `days` or `months` — plus the number |
+| **How soon** may they start? | *Clients can reschedule a session that is no more than N days from today* |
+
+The second one catches people out. It is not about the new date — it is about how far in the
+future the *original* session is. Set it to 7 and a parent can only rearrange next week's
+classes, not the whole term in January. Leave it empty for no limit, or set `0` to allow it only
+on the day itself.
+
+**Days counts both ways.** A 30-day window on a 15 March session allows anything from
+13 February to 14 April — not just the month after. If you want a strictly forward-looking rule,
+there is no setting for it; use **months** instead, which is anchored to whole calendar months.
+
+Past dates are never offered, whatever you set.
+
+> **Your instructors are not limited by default.** Switch on *Instructors must follow the same
+> limits* if staff have been moving sessions outside the rules you set for parents. It covers
+> approving a client's request, changing a session's date, and cancelling a session with a
+> replacement date. Owners, assistants and main instructors are always exempt, so you can still
+> fix anything by hand.
+
+See [Programme settings → Allow Session Reschedule](../reference/programme-settings.md#allow-session-reschedule)
+for the full field list and worked examples.
 
 ## Related
 

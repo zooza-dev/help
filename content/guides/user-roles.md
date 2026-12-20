@@ -11,7 +11,7 @@ status: published
 source_legacy_path: legacy/0067_Welcome to Zooza.html
 source_language: en
 needs_screenshot_replacement: false
-last_converted: "2026-10-24"
+last_converted: "2026-12-20"
 related_articles: ["managing-instructors","role-selection-guide","roles-and-permissions-faq","instructor-rate-reward"]
 ---
 
@@ -289,6 +289,53 @@ Owners, assistants and receptionists keep everything.
 Available since **8 September 2026**. This is a company-wide setting: it applies to every
 instructor at once, unlike the per-person options in
 [Add instructors and manage their access](managing-instructors.md).
+
+### Letting one instructor see payments while the rest cannot
+
+**New in December 2026.** The switch above is all-or-nothing, which was the wrong shape for the
+common case: one instructor who also runs a venue and takes the money there, while everyone else
+should see none of it.
+
+Turn **Allow instructors to see financial information** *off*, then open the instructor in
+**Settings → Team** and switch on **Access to payments on bookings**.
+
+| What it grants | What it does not |
+|---|---|
+| Seeing and managing the payments **on a booking** | The **Payments** section stays out of their menu |
+| | Reports stay hidden |
+| | Exports stay hidden |
+
+Three things to know before you rely on it:
+
+- **It does nothing while the company switch is on.** The screen says so: every instructor can
+  already see payments, so turn the company switch off first and then choose people one by one.
+- **Only the Instructor and Main instructor roles can hold it.** Owners and assistants always see
+  booking payments anyway; external instructors and receptionists cannot be granted it.
+- **Changing that person's role removes the access.** Promote or demote someone and you have to
+  grant it again — deliberately, so a role change never quietly carries money access with it.
+  Save a role change first, then set the access.
+
+## Who can add a team member?
+
+**This changed in December 2026 and is stricter than it was.** If somebody on your team could
+invite people last month and cannot now, this is why — it is not a fault.
+
+| Role | May invite |
+|---|---|
+| **Owner** | Anyone, any role |
+| **Assistant** | Anyone except an owner |
+| **Main instructor** | An instructor only (so the quick form when creating a class still works) |
+| **Instructor, External instructor, Receptionist** | Nobody — they could before, and now cannot |
+
+Two related tightenings, same change:
+
+- A **receptionist can no longer edit other staff members' cards.**
+- An **assistant can no longer edit an owner.**
+- Granting individual permissions is **owner only.**
+
+> **"This person is already in the company" when you try to invite them.** They hold a role other
+> than instructor, which is why they are not in the Instructors list. Find them in
+> **Settings → Access** and change their role there instead of inviting them again.
 
 ## Quick-reference: role capabilities comparison
 

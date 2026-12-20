@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: ""
 source_language: "en"
 needs_screenshot_replacement: false
-last_converted: "2026-12-04"
+last_converted: "2026-12-20"
 related_articles: ["login-and-account-faq","managing-instructors","user-roles","role-selection-guide","labels","async-exports"]
 ---
 
@@ -157,22 +157,36 @@ choose a date range.
 
 ## Can one instructor take payments while another cannot?
 
-No. **Allow instructors to see financial information** in **Settings → General → Access**
-is company-wide: switch it on and every instructor can see client money and add payments;
-switch it off and none of them can. There is no per-person and no per-class version of it.
+**Yes, since December 2026.** This used to be the one thing you could not do, and the answer
+below used to say so.
 
-Nor does promoting somebody help. The **main instructor** role does not come with payment
-visibility — several providers have tried that route expecting it to, and it does not work
-that way.
+1. Turn **Allow instructors to see financial information** **off** in
+   **Settings → General → Access**. While it is on, every instructor sees payments and the
+   per-person setting has nothing to do.
+2. Open the instructor in **Settings → Team** and switch on **Access to payments on bookings**.
 
-So the choice is the blunt one: either all your instructors handle money or none do. If
-you need one person taking cash at the door, the usual answer is to give that person an
-**assistant** or **receptionist** role rather than an instructor one, and accept that they
-then see more than just their own class.
+They can then see and manage the payments **on bookings**. The **Payments** section, reports and
+exports stay closed to them, so it is genuinely narrower than making somebody an assistant.
 
-> **Tell us if this is wrong for you.** The setting is company-wide because every provider
-> we have seen so far does it all-or-nothing. A real case for per-instructor or per-class
-> payment access is worth sending to support — that is how the setting would get split.
+| | |
+|---|---|
+| **Roles that can hold it** | Instructor, Main instructor |
+| **Roles that already have it** | Owner, Assistant — always |
+| **Roles that cannot be granted it** | External instructor, Receptionist |
+| **Survives a role change?** | **No.** Change the role and the access is removed; grant it again afterwards |
+
+> **This answer used to read "No… the choice is the blunt one: either all your instructors handle
+> money or none do", and recommended giving the person an assistant or receptionist role
+> instead. That is no longer the best advice** — the per-person grant exists and shows them far
+> less. Corrected 2026-12-20.
+
+Promoting somebody still does not help by itself: the **main instructor** role does not come
+with payment visibility. It is the per-person setting that grants it, not the role.
+
+**Per-class access still does not exist.** The grant is per person, not per class, so an
+instructor who has it sees the payments on every booking they can already open. If you need one
+person handling money for one venue only, say so to support — that is the next split, and the
+per-person grant exists because providers asked for this one.
 
 ## An archived class is still appearing in the instructor's report — why?
 

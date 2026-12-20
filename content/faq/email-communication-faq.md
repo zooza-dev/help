@@ -248,6 +248,9 @@ Every bulk send asks this, and the answer changes what you can put in the messag
 There is a separate switch, **Send email also to users with additional access to booking**, for
 the second parent or guardian on a booking.
 
+See [Sending email and SMS](../guides/sending-email-sms.md) for the copy checkboxes in full,
+including what is left out of a copy.
+
 ## Why did a session reminder arrive at a different email address than the client's account email?
 
 Each registration has an optional **additional notification email** field. When this field is set, session reminders and certain automated notifications go to that address — not to (or in addition to) the client's main account email.

@@ -355,6 +355,14 @@
         "@type": "Answer",
         "text": "Zooza now excludes classes from archived programmes from admin list views and pickers by default. This keeps working views clean — archived programmes are not part of your active schedule.\n\nIf you cannot find a class and suspect it belongs to an archived programme:\n\n1. Go to Programmes and switch the filter to show Archived programmes.\n2. Open the archived programme to view its classes directly.\n\nThis change only affects admin pickers and list views (e.g. when assigning classes for make-up sessions or scheduling). The widget already excluded archived programme classes and is not affected."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How far ahead can a parent move a session? (New in December 2026)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You decide now, per programme. Until December 2026 two 30-day rules were fixed in the code;\nthey are now settings under the programme's Attendance tile, and they still default to 30\ndays, so nothing moved for anyone who leaves them alone.\n\nTwo separate questions, two separate fields:\n\nThe second one catches people out. It is not about the new date — it is about how far in the\nfuture the original session is. Set it to 7 and a parent can only rearrange next week's\nclasses, not the whole term in January. Leave it empty for no limit, or set 0 to allow it only\non the day itself.\n\nDays counts both ways. A 30-day window on a 15 March session allows anything from\n13 February to 14 April — not just the month after. If you want a strictly forward-looking rule,\nthere is no setting for it; use months instead, which is anchored to whole calendar months.\n\nPast dates are never offered, whatever you set.\n\nYour instructors are not limited by default. Switch on Instructors must follow the same\nlimits if staff have been moving sessions outside the rules you set for parents. It covers\napproving a client's request, changing a session's date, and cancelling a session with a\nreplacement date. Owners, assistants and main instructors are always exempt, so you can still\nfix anything by hand.\n\nSee Programme settings → Allow Session Reschedule\nfor the full field list and worked examples."
+      }
     }
   ]
 }

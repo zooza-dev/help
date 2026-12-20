@@ -11,7 +11,7 @@ status: "published"
 source_legacy_path: "legacy/0005_Welcome to Zooza.html"
 source_language: "en"
 needs_screenshot_replacement: true
-last_converted: "2026-12-13"
+last_converted: "2026-12-20"
 related_articles: ["message-templates", "edit-session-notification-template", "sending-email-sms", "automatic-payment-reminders"]
 ---
 
@@ -291,23 +291,25 @@ Why it hides: `COURSE_PLACE` is the venue on the **class**, `EVENT_PLACE` is the
 
 ### A raw tag in the email history is usually not a raw tag in the email
 
-Worth knowing before you go looking for a bug. You open **Communication → History**, and a
-sent email's subject reads `|EVENT_DATE|` instead of a date. The client got the date.
+You open a sent email and the subject reads `|EVENT_DATE|` instead of a date. **The client
+almost certainly got the date.** What you are looking at is the template Zooza sent to the mail
+provider, not the copy that was delivered.
 
-**Why the history shows it unresolved.** The history records the subject as the message was
-queued. It is overwritten with the subject as actually delivered when the mail provider
-reports back on it — and the first thing it reports is the client **opening** the email. So:
+**Zooza now tells you which one you are reading.** Since December 2026, expanding a sent email
+shows a note above the body when the delivered copy is not what is on screen:
 
-| State of the email | What the history shows in Subject |
+| The note | What it means |
 |---|---|
-| Sent, not yet opened | The template's subject, tag unresolved |
-| Opened by the client | The real subject, with the date filled in |
+| *This is the original template, with merge tags not filled in. The copy the client received was not available yet when this page loaded.* | Zooza is still fetching it. Close the email and open it again in a minute. |
+| *This is the original template, with merge tags not filled in. The copy the client received is not available.* | It will never arrive — read the template and the booking to work out what the client saw. |
+| No note at all | **This is the delivered copy.** A raw tag here is a real problem. |
 
-A column full of raw tags therefore tells you about your open rate, not about your templates.
+So the rule is simple: **a note means do not trust the tags on screen; no note means do.**
 
-**How to settle it for a particular email.** Open the message in the history and read the
-body: if the tags there are filled in, the send was fine. Or ask the client what the subject
-line said.
+> **Before December 2026 the delivered copy was only fetched once the client opened the email**,
+> so a column full of raw tags told you about your open rate rather than your templates. Zooza
+> now fetches it for every sent email and retries if the first attempt fails. Emails sent before
+> that change may still show the template with no copy to replace it. Updated 2026-12-20.
 
 ### Session-context tags in manual sends
 
