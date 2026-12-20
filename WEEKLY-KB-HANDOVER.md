@@ -294,12 +294,31 @@ weekly total — a campaign inflates it and makes a quiet week look busy.
 correction: the blocked-email answer was wrong in a way that sent people to do
 something the API refuses.
 
+**Every conversation in the window was read, not sampled** (2026-12-20, second
+pass). The sampled pass missed eight topics, six of them never answered
+anywhere and two written down but phrased as warnings rather than as the
+question a customer asks — which is why the bot cited no source for them. When
+the bot cites nothing but the fact exists, suspect the framing before assuming
+a gap.
+
 **Not written up, needs verifying first:** a support answer stated that
 membership plans create the next instalment only after the previous one has been
 processed, and that a plan applied with a start date in the past leaves its most
 recent instalment showing *Scheduled* until the overnight run. Plausible and it
 matched the customer's symptom, but it could not be found in the code in the
 time available. Do not publish it until somebody has.
+
+**Four bug reports nobody has answered.** They are not help items and they are
+not in the carry list for much longer, so they need a person:
+
+- `215477272980702` — a student missing from a session detail but present in
+  attendance (12 Dec, 8 days).
+- `215476986739160` — sessions disappear from attendance after editing a hidden
+  session (24 Nov, 26 days, the oldest thing in the queue).
+- `215477122308836` — refusing a cross-branch registration transfer throws an
+  error on MyBrain Academy Online, requests 26, 30 and 51 (2 Dec, 18 days).
+- The client's "next session" in attendance shows their own class session rather
+  than the make-up they hold.
 
 **Specs:** 31 implemented and not yet communicated, none of them documented.
 The user-facing ones are the reschedule window (API/APP/W1-20261213), per-trainer
